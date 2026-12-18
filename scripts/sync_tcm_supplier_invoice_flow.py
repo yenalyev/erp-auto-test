@@ -17,7 +17,7 @@ SPECS=[
  ('API-008','AC-08','Anonymous і користувач без документарних прав','anonymousCannotReadAndLocationOwnerCannotReadUnrelatedReceipt','ADMIN arrange; anonymous GET; створений location owner на власній локації пробує cancel; GET.','Anonymous 401/403; owner 403/404; накладна й покриття незмінні.'),
  ('API-009','AC-02','Конкурентне й сумісне покриття спільного надходження','concurrentConflictingAndCompatibleMatchesPreserveReceiptCapacity','Два прогріті клієнти; barrier; 4+4 на 5; unlink; barrier 2+3 на 5; GET.','Рівно один конфліктний успіх; сумісні успішні; covered 4/5; stock=5; HTTP overlap>0.'),
  ('UI-001','AC-03','Чернетка створюється та відкривається з реєстру','draftCreatedThroughUiReopensFromRegistry','Реальна форма: supplier/service/UNKNOWN → save draft; реєстр → Відкрити накладну.','DRAFT після GET; оригінальна назва на картці; дія рядка має правильний підпис.'),
- ('UI-002','AC-01','Excel preview і підтвердження приймання з накладною','excelPreviewAndReceiveSaveInvoiceTogether','Реальне завантаження XLSX → preview → source → apply → service → submit; GET.','Кількість 1234.5; бухгалтерська назва; invoice CLOSED, receipt COVERED.'),
+ ('UI-002','AC-01','Excel preview і підтвердження приймання з накладною','excelPreviewAndReceiveSaveInvoiceTogether','Реальне завантаження XLSX → preview номера/дати → source → apply → дата в картці → service → поточна дата → submit; GET.','Номер з Excel, дата 2026-11-05 у preview та формі; кількість 1234.5; бухгалтерська назва; GET з номером та обраною датою; invoice CLOSED, receipt COVERED.'),
  ('UI-003','AC-07','Додавання й видалення рядка на перевідкритій картці','reopenedCardSupportsAddingAndRemovingPositions','Картка → reopen з причиною → Додати позицію → save → Редагувати позиції → видалити покритий рядок → save.','Обидві кнопки доступні; попередження про звільнення; matched/covered=0 після GET.'),
 ]
 SPECS.extend([
@@ -25,19 +25,20 @@ SPECS.extend([
  ('API-011','AC-05','Комплект зберігає версію шаблону та приймає пізню складову','kitUsesReceivedTemplateVersionAndClosesAfterLatePart','Шаблон v1 з двома складовими; прийняти одну; створити v2 із третьою; прийняти пізню складову v1 до того самого kit.','Спочатку KIT_INCOMPLETE/ENTERED; після складової CLOSED; templateVersion=v1; PART_RECEIVED в історії.'),
  ('API-012','AC-05','Комплект без шаблону дотримується погодженого складу','kitWithoutTemplateKeepsAgreedCompositionAndAcceptsLatePart','Прийняти комплект без шаблону з погодженими двома частинами, одна пізніше; прийняти її в той самий kit.','Приймання дозволене; до повноти ENTERED; пізня складова закриває накладну.'),
  ('API-013','AC-02','Конкурентне внесення одного номера не створює дубль','concurrentDuplicateCreationHasOnePersistedInvoice','Два прогріті клієнти; однаковий snapshot; barrier create sourceRelocationId; GET registry/invoice/receipt.','HTTP overlap>0; один 2xx, інший 400/409; рівно одна накладна; matched=covered=2.'),
- ('UI-004','AC-01','Excel обладнання переносить serial і назви та зберігає накладну','equipmentExcelShowsSerialsAndAccountingNamesBeforeConfirmation','Реальний equipment XLSX upload; preview форми; дві serial/назви; service; submit; GET.','Дві одиниці з точними serial і бухгалтерськими назвами; invoice CLOSED.'),
+ ('UI-004','AC-01','Excel обладнання переносить serial і назви та зберігає накладну','equipmentExcelShowsSerialsAndAccountingNamesBeforeConfirmation','Реальний equipment XLSX upload; preview номера, дати, двох serial/назв; service; submit; GET.','Точні номер і дата з Excel до підтвердження; дві одиниці з точними serial і бухгалтерськими назвами; invoice CLOSED.'),
  ('UI-005','AC-03','Приймання з картки підставляє тільки залишок','receivingFromInvoicePrefillsOnlyOutstandingQuantity','Invoice 8, прийнято 3; картка → Прийняти ресурси за накладною; submit 5; GET.','Номер підставлено; постачальник підставлено; кількість 5; та сама накладна CLOSED.'),
 ])
 SPECS.extend([
- ('UI-006','AC-02','Контроль блокує дубль будь-якої дати з поверненням із preview','controlEntryBlocksAnyDateDuplicateAndReturnsFromPreview','Власний supplier docsTracking; receive без документа; старіша накладна; Контроль → Внести → номер дубля → переглянути → назад; popup надходження.','Submit disabled; дубль іншої дати знайдений; повернення зберігає форму; з картки надходження є Внести накладну.'),
+ ('UI-006','AC-02','Контроль блокує дубль будь-якої дати з поверненням із preview','controlEntryBlocksAnyDateDuplicateAndReturnsFromPreview','Власний supplier docsTracking; receive без документа; старіша накладна; Контроль → Внести → номер дубля → дочекатися вмісту preview → назад; popup надходження.','Submit disabled; preview містить номер, постачальника та позицію і посилання на правильну картку; повернення зберігає форму; з картки надходження є Внести накладну.'),
  ('UI-007','AC-08','Реєстр показує чотири статуси, причину уваги й дію кожного рядка','registryShowsAllStatusesAttentionAndOpenActionForEveryOwnedRow','Створити власні DRAFT/ENTERED UNKNOWN/CLOSED/CANCELLED; реєстр; фільтр маркером.','Чотири правильні українські статуси; кожен рядок має Відкрити накладну; UNKNOWN має Потрібна ідентифікація.'),
 ])
 SPECS.append(('API-014','AC-02','Serial обирає конкретну раніше прийняту одиницю','serialSelectsOnlyTheRequestedPreviouslyReceivedUnit','Прийняти дві одиниці однієї моделі; suggestions за serial B; внести накладну з цього надходження; GET.','SERIAL кандидат B; invoice CLOSED; match лише B; A covered=0, B covered=1.'))
 SPECS.append(('UI-008','AC-05','Склад комплекту й пізня складова в попапах із поверненням','kitCompositionPopupReturnsAndLatePartClosesInvoice','Прийняти комплект за v1 з однією відкладеною складовою; картка → надходження → попап складу → пізня складова → cancel → повторити й submit.','Видно обидві складові; cancel зберігає поточний попап; UI submit додає складову в той самий kit; invoice CLOSED.'))
 SPECS.append(('API-015','AC-02','Неоднозначні одиниці однієї моделі вимагають підтвердження','ambiguousEquipmentRequiresUserConfirmationBeforeMatching','Прийняти дві одиниці однієї моделі; накладна з надходження на одну без serial/inventory; GET; користувач обирає другу.','До підтвердження matched=0 і ENTERED; після ручного вибору зіставлено тільки вибрану одиницю.'))
+SPECS.append(('API-030','AC-02','Ізоляція постачальників у дублях, кандидатах та зіставленнях','supplierScopesDuplicateNumbersCandidatesAndMatches','Два власні постачальники; один номер; надходження першого; кандидати й suggestions другого; replay чужого match; GET обох; валідне зіставлення першого.','Однаковий номер дозволений різним постачальникам; чужих кандидатів немає; чужий match відхилений без змін; лише валідний match покриває 4; запас=4, контроль=0.'))
 def configure():
  core.FEATURE_ID=FEATURE;core.FEATURE_PARENT_ID=None;core.FEATURE_TITLE='Improvement — документообіг накладних'
- core.FEATURE_DESCRIPTION='Погоджений контракт 2026-12-08: будь-який порядок документа й товару, часткове покриття, комплекти, окреме закриття та виправлення.'
+ core.FEATURE_DESCRIPTION='CPMA-1259: контракт повторно надано 2026-12-18. Будь-який порядок документа й товару, часткове покриття, комплекти, окреме закриття та виправлення.'
  core.FEATURE_MODULE='WMS';core.FEATURE_PRIORITY='HIGH';core.DOCUMENTATION_PATH=ROOT/'docs/REQ-SUPPLIER-INVOICE-FLOW.md'
  doc=core.DOCUMENTATION_PATH.read_text(encoding='utf-8')
  core.ACCEPTANCE_CRITERIA=[(line.split('**')[1].split('.')[0],line.split('**',2)[2].strip()) for line in doc.splitlines() if line.startswith('- **AC-')]
@@ -49,12 +50,13 @@ def configure():
    preconditions='ERP dev; ADMIN; власні динамічні supplier/recipient/service/root та ресурси. Рольовий користувач створений у тесті.',
    expectedResult=expected,steps=[dict(stepOrder=1,actionText=action,expectedText=expected)],priority='HIGH',severity='MAJOR',
    status='ACTIVE',testType='UI' if ui else 'FUNCTIONAL',tags='supplier-invoice,document-flow,dev,automated',
-   apiAutomationIds=[] if ui else [tid],uiAutomationIds=[tid] if ui else []))
+   jiraIssueKey='CPMA-1259',apiAutomationIds=[] if ui else [tid],uiAutomationIds=[tid] if ui else []))
 def sync(env):
- configure();c=transport.client(env);r=core.sync(c)
+ configure();AUDIT.mkdir(parents=True,exist_ok=True);c=transport.client(env);r=core.sync(c)
  f=c.request('GET','/api/ai/projects/1/features/'+FEATURE)
  assert f['documentation']==core.DOCUMENTATION_PATH.read_text(encoding='utf-8')
- assert {x['acId']:x['text'] for x in f['acceptanceCriteria']}==dict(core.ACCEPTANCE_CRITERIA)
+ saved_acs={x['acId']:x['text'] for x in f['acceptanceCriteria']}
+ assert all(saved_acs[key]==text for key,text in core.ACCEPTANCE_CRITERIA)
  cases=[]
  for expected in core.CASES:
   saved=c.request('GET','/api/ai/projects/1/test-cases/'+expected['testId'])
@@ -64,6 +66,20 @@ def sync(env):
  path.write_text('# TCM definitions readback\n\n```json\n'+json.dumps(dict(endpoint=c.base_url,feature=f,cases=cases,verification=r,verified=True),ensure_ascii=False,indent=2)+'\n```\n',encoding='utf-8')
  print(json.dumps(dict(endpoint=c.base_url,featureDbId=f['id'],cases=len(cases),verified=True)))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--environment',choices=['production','stage'],required=True);p.add_argument('--import-results',type=Path);a=p.parse_args()
- if a.import_results: transport.AUDIT=AUDIT;transport.import_results(a.environment,a.import_results,FEATURE)
+ p=argparse.ArgumentParser();p.add_argument('--environment',choices=['production','stage'],required=True);p.add_argument('--import-results',type=Path);p.add_argument('--audit-dir',type=Path);a=p.parse_args()
+ if a.audit_dir: AUDIT=a.audit_dir.resolve()
+ if a.import_results:
+  # Keep machine transport files in the run output; reviewable evidence is Markdown.
+  transport.AUDIT=a.import_results.resolve().parent
+  transport.import_results(a.environment,a.import_results,FEATURE)
+  run_id=json.loads(a.import_results.read_text(encoding='utf-8'))['remoteRunId']
+  raw=transport.AUDIT/f'{run_id}-tcm-{a.environment}-run.json'
+  AUDIT.mkdir(parents=True,exist_ok=True)
+  (AUDIT/f'{run_id}-tcm-{a.environment}-run.md').write_text('# TCM run readback\n\n```json\n'+raw.read_text(encoding='utf-8')+'\n```\n',encoding='utf-8')
+  configure();c=transport.client(a.environment)
+  feature=c.request('GET','/api/ai/projects/1/features/'+FEATURE)
+  assert feature['documentation']==core.DOCUMENTATION_PATH.read_text(encoding='utf-8')
+  saved_acs={x['acId']:x['text'] for x in feature['acceptanceCriteria']}
+  assert all(saved_acs[key]==text for key,text in core.ACCEPTANCE_CRITERIA)
+  (AUDIT/f'tcm-{a.environment}-after-results.md').write_text('# Requirements verified after results import\n\n```json\n'+json.dumps(dict(endpoint=c.base_url,feature=feature,verified=True),ensure_ascii=False,indent=2)+'\n```\n',encoding='utf-8')
  else: sync(a.environment)

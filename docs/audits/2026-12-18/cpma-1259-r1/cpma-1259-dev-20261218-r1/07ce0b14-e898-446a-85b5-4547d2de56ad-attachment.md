@@ -1,0 +1,5 @@
+# EQUIPMENT_CATEGORY_DELETE
+
+```
+
+```

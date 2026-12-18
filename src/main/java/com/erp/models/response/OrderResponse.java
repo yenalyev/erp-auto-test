@@ -18,6 +18,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class OrderResponse {
     private Long id;
+    private String rota;
     private OrderState state;
     private SimpleEntityResponse storage;
     private SimpleEntityResponse gatheringStorage;

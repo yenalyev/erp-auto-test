@@ -71,5 +71,10 @@ public class TransportRequestsPage extends BasePage {
         page.getByRole(AriaRole.COMBOBOX).last().fill(name);
         page.getByRole(AriaRole.OPTION).filter(new Locator.FilterOptions().setHasText(name)).click();page.keyboard().press("Escape");
     }
+    @Step("Search the manager {side} filter through its real input: {name}")
+    public void searchManagerLocation(String side,String name){
+        testId("logistics-filter-"+side).click();
+        testId("logistics-filter-"+side+"-search").fill(name);
+    }
     public void select(long id){page.locator("[data-testid='logistics-row-"+id+"']:visible").first().click();assertThat(page.locator("[data-testid='logistics-details']:visible")).isVisible();}
 }

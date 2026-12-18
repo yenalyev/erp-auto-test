@@ -1,0 +1,5 @@
+# SUPPLIER_RECEIPT_DOCUMENTS
+
+```
+{"relocationId":34079,"supplier":{"id":19234,"name":"invoice-import-control-loc_1797579915243_T3"},"recipient":{"id":19233,"name":"invoice-import-recipient-loc_1797579914909_T3"},"date":"2026-12-18","invoiceNumber":"INV-REL-fe0c6ee4-37c9-4c71-8e80-c033100fed36","summary":{"status":"COVERED","docsRequired":false,"covered":4.00000,"received":4.00000,"links":[{"invoiceId":274,"number":"IP4d4ed2fbc882-together","status":"CLOSED","amount":4.00000}]},"lines":[{"kind":"RESOURCE","batchId":"ddad91b8-077a-4672-9b5a-327fcb433cab","batchName":"IP4d4ed2fbc882-c77254ef-ebac-4d07-aff2-3e0ec140d170","equipmentId":null,"inventoryNumber":null,"resourceId":18829,"equipmentModelId":null,"itemName":"IP4d4ed2fbc882 Alpha","unit":"шт","received":4.00000,"covered":4.00000,"links":[{"matchId":131,"invoiceId":274,"invoiceLineId":321,"number":"IP4d4ed2fbc882-together","status":"CLOSED","amount":4.00000}],"serialNumber":null,"accResourceId":null,"kit":null}],"openInvoices":[]}
+```

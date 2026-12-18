@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-18T09:26:02 EET" name="Surefire suite" finished-at="2026-12-18T09:27:06 EET" duration-ms="64613">
+    <groups>
+    </groups>
+    <test started-at="2026-12-18T09:26:02 EET" name="Surefire test" finished-at="2026-12-18T09:27:06 EET" duration-ms="64613">
+      <class name="com.erp.tests.ui.DisassembleComponentBatchUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:25:53 EET" name="globalSetup" finished-at="2026-12-18T09:26:02 EET" duration-ms="8582" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:26:02 EET" name="baseTestClassSetup" finished-at="2026-12-18T09:26:02 EET" duration-ms="83" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:26:02 EET" name="arrange" finished-at="2026-12-18T09:26:20 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="17848" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:26:20 EET" name="testSetup" finished-at="2026-12-18T09:26:20 EET" duration-ms="162" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="uiCreatesAndReopensSeparateComponentBatches()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:26:20 EET" name="uiCreatesAndReopensSeparateComponentBatches" finished-at="2026-12-18T09:26:52 EET" duration-ms="31966" status="FAIL">
+          <exception class="com.microsoft.playwright.TimeoutError">
+            <message>
+              <![CDATA[Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Розбір").setExact(true))
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Розбір").setExact(true))
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:52)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.clickImpl(FrameImpl.java:252)
+at com.microsoft.playwright.impl.FrameImpl.lambda$click$8(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LoggingSupport.lambda$withLogging$0(LoggingSupport.java:36)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:35)
+at com.microsoft.playwright.impl.FrameImpl.click(FrameImpl.java:243)
+at com.microsoft.playwright.impl.LocatorImpl.click(LocatorImpl.java:175)
+at com.microsoft.playwright.Locator.click(Locator.java:2493)
+at com.erp.pages.DisassembleCreateFormPage.openFromJournal(DisassembleCreateFormPage.java:18)
+at com.erp.tests.ui.DisassembleComponentBatchUiTest.lambda$uiCreatesAndReopensSeparateComponentBatches$2(DisassembleComponentBatchUiTest.java:63)
+at io.qameta.allure.Allure.lambda$step$0(Allure.java:113)
+at io.qameta.allure.Allure.lambda$step$1(Allure.java:127)
+at io.qameta.allure.Allure.step(Allure.java:181)
+at io.qameta.allure.Allure.step(Allure.java:125)
+at io.qameta.allure.Allure.step(Allure.java:112)
+at com.erp.tests.ui.DisassembleComponentBatchUiTest.uiCreatesAndReopensSeparateComponentBatches(DisassembleComponentBatchUiTest.java:62)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.TimeoutError: Error {
+  message='Timeout 30000ms exceeded.
+  name='TimeoutError
+  stack='TimeoutError: Timeout 30000ms exceeded.
+    at ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\progress.js:75:26)
+    at Frame.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\frames.js:1021:23)
+    at FrameDispatcher.click (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\frameDispatcher.js:159:30)
+    at FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\dispatcher.js:94:40)
+    at DispatcherConnection.dispatch (C:\Users\gigam\AppData\Local\Temp\playwright-java-9770770841251106055\package\lib\server\dispatchers\dispatcher.js:361:39)
+}
+Call log:
+-   - waiting for getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Розбір").setExact(true))
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:254)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 50 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.TimeoutError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiCreatesAndReopensSeparateComponentBatches -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:26:53 EET" name="uiTestTeardown" finished-at="2026-12-18T09:26:53 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:26:53 EET" name="testTeardown" finished-at="2026-12-18T09:26:53 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:26:53 EET" name="cleanup" finished-at="2026-12-18T09:27:06 EET" duration-ms="12964" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[UI component batch cleanup] 
+Expecting empty but was: ["java.lang.AssertionError: 
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [UI component batch cleanup] 
+Expecting empty but was: ["java.lang.AssertionError: 
+Expecting actual:
+  400
+to be in:
+  [200, 204]
+"]
+at com.erp.tests.ui.DisassembleComponentBatchUiTest.cleanup(DisassembleComponentBatchUiTest.java:46)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:27:06 EET" name="classTeardown" finished-at="2026-12-18T09:27:06 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@708f018e]" started-at="2026-12-18T09:27:06 EET" name="globalTeardown" finished-at="2026-12-18T09:27:07 EET" duration-ms="237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.DisassembleComponentBatchUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

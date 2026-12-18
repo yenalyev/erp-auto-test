@@ -171,6 +171,33 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
         access.ensureGrants(actors.getLast(),List.of(),List.of(permissions),GrantScopeKind.LOCATION,location);
         verifyLastActorPermissions(location,true,permissions);
     }
+    @Step("Create actual Керівник локації role scoped only to owned service A")
+    public UserRole serviceLocationHead(PlaywrightSessionProvider browser) {
+        return locationHead(browser,serviceA.getId(),UserRole.DYNAMIC_GLOBAL_ACTOR);
+    }
+    @Step("Create actual Керівник локації role scoped only to owned location {locationId}")
+    public UserRole locationHead(PlaywrightSessionProvider browser,Long locationId,UserRole slot) {
+        assertThat(Set.of(serviceA.getId(),serviceB.getId(),equipment.data.targetId,equipment.data.controlId)).contains(locationId);
+        var location=services.getById(UserRole.ADMIN,locationId);
+        var actor=users.createBusinessActor(browser,BusinessRole.BUSINESS_UNIT_OWNER,List.of(location));
+        actors.add(actor.userId());
+        var grants=access.grants(actor.userId(),false);
+        assertThat(grants).hasSize(1);
+        assertThat(grants.getFirst().getRole().getName()).isEqualTo(UserFixture.BUSINESS_UNIT_OWNER_ROLE_NAME);
+        assertThat(grants.getFirst().getScopeKind()).isEqualTo(GrantScopeKind.LOCATION);
+        assertThat(grants.getFirst().getStorage().getId()).isEqualTo(locationId);
+        assertThat(grants.getFirst().getPermissionKey()).isNull();
+        var role=access.roleByName(UserFixture.BUSINESS_UNIT_OWNER_ROLE_NAME);
+        try {Allure.addAttachment("Location head role and grants","application/json",new com.fasterxml.jackson.databind.ObjectMapper()
+                .writeValueAsString(Map.of("actorId",actor.userId(),"role",role,"grants",grants,"assignedLocation",location,
+                        "serviceEffective",access.effective(actor.userId(),locationId),
+                        "physicalEffective",access.effective(actor.userId(),equipment.data.targetId))),".json");}
+        catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new RuntimeException(e);}
+        for(Long control:List.of(equipment.data.targetId,serviceA.getId(),serviceB.getId()))
+            if(!control.equals(locationId))verifyLastActorPermissions(control,false,"equipment.update");
+        boundRoles.add(slot);
+        apiExecutor.setSessionForRole(slot,actor.username(),actor.password());apiExecutor.sessionCookies(slot);return slot;
+    }
     @Step("Read effective role prerequisites on owned location {location}: granted={granted}")
     public void verifyLastActorPermissions(Long location,boolean granted,String... permissions) {
         Map<String,Boolean> actual=new LinkedHashMap<>();

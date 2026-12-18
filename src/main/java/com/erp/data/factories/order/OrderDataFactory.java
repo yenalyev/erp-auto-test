@@ -35,6 +35,7 @@ public final class OrderDataFactory {
     public static OrderRequest buildOrderRequest(Long storageId, Long resourceId, double quantity) {
         return OrderRequest.builder()
                 .storageId(storageId)
+                .rota("Рота 1")
                 .needBy(defaultNeedBy())
                 .lines(List.of(line(resourceId, quantity)))
                 .build();
@@ -45,6 +46,7 @@ public final class OrderDataFactory {
         resourceQuantities.forEach((resourceId, qty) -> lines.add(line(resourceId, qty)));
         return OrderRequest.builder()
                 .storageId(storageId)
+                .rota("Рота 1")
                 .needBy(defaultNeedBy())
                 .lines(lines)
                 .build();

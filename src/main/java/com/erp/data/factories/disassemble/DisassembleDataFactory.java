@@ -50,6 +50,7 @@ public final class DisassembleDataFactory {
                         .resourceId(outputUsage.getResource().getId())
                         .amount(outputUsage.getAmount())
                         .totalAmount(actualTotalProduced)
+                        .batchNumber(batchNumber)
                         .build()
         );
         List<ResourceUsageRequest> inputs = techMap.getInput().stream()

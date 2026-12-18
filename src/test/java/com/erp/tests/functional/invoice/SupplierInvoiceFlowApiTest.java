@@ -20,6 +20,43 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
     @BeforeMethod(alwaysRun=true) public void arrangeInvoiceFlow() { d=new SupplierInvoiceFlowFixture(testContext,apiExecutor); d.arrange(); }
     @AfterMethod(alwaysRun=true) public void cleanupInvoiceFlow() { if(d!=null) d.cleanup(); }
 
+    @Test @TestCaseId("TC-SIF-API-030")
+    @Description("CPMA-1259 AC-02: the same number is valid for different dynamically created suppliers. "
+            + "Candidates and suggestions exclude the other supplier's receipt; replaying its real match entry "
+            + "is rejected without changing either invoice or receipt. Matching the rightful invoice then covers only its receipt.")
+    public void supplierScopesDuplicateNumbersCandidatesAndMatches() {
+        long receipt=d.receive(4);
+        String number=d.marker()+"-supplier-scope";
+        long own=d.create(d.request(number,true,List.of(d.line(4))));
+        var candidate=d.candidates(own,d.lineId(own)).getFirst();
+        assertThat(number(candidate.get("relocationId"))).isEqualTo(receipt);
+        var otherSupplier=d.catalog.createSupplier();
+        var duplicate=ok(apiExecutor.executeWithQueryParams(SUPPLIER_INVOICE_DUPLICATE,UserRole.ADMIN,
+                Map.of("supplierId",otherSupplier.getId(),"number",number)));
+        assertThat(duplicate.jsonPath().getBoolean("exists")).isFalse();
+        var request=d.request(number,true,List.of(d.line(4)));
+        request.put("supplierId",otherSupplier.getId());
+        long other=d.create(request),otherLine=d.lineId(other);
+        var ownBefore=d.get(own).jsonPath().getMap("");
+        var otherBefore=d.get(other).jsonPath().getMap("");
+        var receiptBefore=d.documents(receipt).jsonPath().getMap("");
+        assertThat(d.candidates(other,otherLine)).isEmpty();
+        var suggestions=ok(d.call(SUPPLIER_INVOICE_SUGGESTIONS,Map.of("supplierId",otherSupplier.getId(),
+                "lines",List.of(Map.of("key","scope","kind","RESOURCE","resourceId",d.catalog.resource.getId(),"outstanding",4)))));
+        assertThat(suggestions.jsonPath().getList("receipts")).isEmpty();
+        assertThat(d.match(other,otherLine,candidate,4).statusCode()).isIn(400,409);
+        assertThat(d.get(own).jsonPath().getMap("")).isEqualTo(ownBefore);
+        assertThat(d.get(other).jsonPath().getMap("")).isEqualTo(otherBefore);
+        assertThat(d.documents(receipt).jsonPath().getMap("")).isEqualTo(receiptBefore);
+        ok(d.match(own,d.lineId(own),candidate,4));
+        assertThat(d.get(own).jsonPath().getDouble("matched")).isEqualTo(4);
+        assertThat(d.documents(receipt).jsonPath().getString("summary.status")).isEqualTo("COVERED");
+        assertThat(d.get(other).jsonPath().getMap("")).isEqualTo(otherBefore);
+        assertThat(d.catalog.stock(d.recipient(),d.catalog.resource.getId())).isEqualTo(4);
+        assertThat(d.catalog.stock(otherSupplier.getId(),d.catalog.resource.getId())).isZero();
+        d.isolation();
+    }
+
     @Test(groups="supplier-invoice-new-model") @TestCaseId("TC-SIF-API-024")
     @Description("AC-11: real multipart request sends equipmentModelName instead of equipmentModelId. GET verifies model, document name, serial and sibling; entered document reuses the normalized name without changing stock.")
     public void newModelPersistsAndExistingNameIsReused() {
@@ -543,7 +580,7 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
     public void equipmentSerialAndAccountingNamePersistWithInvoice() {
         String serial=d.marker()+"-SN-1",name=d.marker()+" прилад";
         var unit=new LinkedHashMap<String,Object>(Map.of("name",name,"categoryId",d.category(),
-                "serialNumber",serial,"inventoryNumber",d.marker()+"-INV-1","provider","FUND","invoiceLineIndex",0,
+                "serialNumber",serial,"inventoryNumber",d.marker()+"-INV-1","provider","VOLUNTEER","invoiceLineIndex",0,
                 "accResourceId",name));
         var invoice=d.receiptInvoice(d.marker()+"-equipment",List.of(Map.of("kind","UNKNOWN","accResourceId",name,
                 "amount",1,"units",List.of(Map.of("serialNumber",serial)))));
@@ -586,7 +623,7 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
     @Test @TestCaseId("TC-SIF-API-012")
     @Description("AC-05: комплект без шаблону використовує погоджений склад і приймає пізнішу складову. Відомий дефект dev 2026-12-08: receive повертає 400, бо очікування складової дозволено лише із шаблоном. Очікується успішне приймання.")
     public void kitWithoutTemplateKeepsAgreedCompositionAndAcceptsLatePart() {
-        var card=Map.<String,Object>of("name",d.marker()+" без шаблону","templateAction","KEEP","provider","FUND","kits",List.of(kit()));
+        var card=Map.<String,Object>of("name",d.marker()+" без шаблону","templateAction","KEEP","provider","VOLUNTEER","kits",List.of(kit()));
         var line=Map.<String,Object>of("kind","UNKNOWN","accResourceId",d.marker()+" без шаблону","amount",1,
                 "units",List.of(Map.of("serialNumber",d.marker()+"-KIT")));
         var received=d.equipmentReceipt(List.of(),List.of(card),d.receiptInvoice(d.marker()+"-no-template",List.of(line)));
@@ -635,8 +672,8 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
     public void serialSelectsOnlyTheRequestedPreviouslyReceivedUnit() {
         String name=d.marker()+" модель";
         var units=d.equipmentReceipt(List.of(
-                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-A","provider","FUND"),
-                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-B","provider","FUND")),List.of(),null);
+                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-A","provider","VOLUNTEER"),
+                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-B","provider","VOLUNTEER")),List.of(),null);
         long first=units.jsonPath().getLong("equipments[0].id"),second=units.jsonPath().getLong("equipments[1].id");
         var models=ok(apiExecutor.executeWithQueryParams(EQUIPMENT_MODELS_GET_PAGE,UserRole.ADMIN,Map.of("modelName",name)));
         long model=models.jsonPath().getLong("content[0].id");
@@ -659,8 +696,8 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
     public void ambiguousEquipmentRequiresUserConfirmationBeforeMatching() {
         String name=d.marker()+" ambiguous model";
         var received=d.equipmentReceipt(List.of(
-                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-ONE","provider","FUND"),
-                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-TWO","provider","FUND")),List.of(),null);
+                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-ONE","provider","VOLUNTEER"),
+                Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-TWO","provider","VOLUNTEER")),List.of(),null);
         long second=received.jsonPath().getLong("equipments[1].id");
         long receipt=new com.erp.fixtures.EquipmentFixture(testContext,apiExecutor).findEquipmentReceiveRelocationId(UserRole.ADMIN,d.recipient(),second);
         long model=ok(apiExecutor.executeWithQueryParams(EQUIPMENT_MODELS_GET_PAGE,UserRole.ADMIN,Map.of("modelName",name))).jsonPath().getLong("content[0].id");

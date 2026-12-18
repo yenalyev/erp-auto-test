@@ -1,7 +1,7 @@
 param(
     [string]$JavaHome = 'C:\Users\gigam\.jdks\corretto-21.0.9',
     [string]$RunId = ('transport-requests-dev-' + (Get-Date -Format 'yyyyMMdd-HHmmss')),
-    [ValidateSet('transport-requests', 'transport-request-visibility', 'framework', 'location-region-archive')]
+    [ValidateSet('transport-requests', 'transport-request-visibility', 'transport-request-role', 'framework', 'location-region-archive')]
     [string]$Suite = 'transport-requests',
     [string]$BuildId = 'transport-compile-r1',
     [string]$TestSelection = '',

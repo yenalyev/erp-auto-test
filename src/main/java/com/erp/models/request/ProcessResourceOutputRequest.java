@@ -15,4 +15,10 @@ public class ProcessResourceOutputRequest {
     private Long resourceId;
     private Double amount;
     private Double totalAmount;
+    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    private String batchNumber;
+
+    public ProcessResourceOutputRequest(Long resourceId, Double amount, Double totalAmount) {
+        this(resourceId, amount, totalAmount, null);
+    }
 }

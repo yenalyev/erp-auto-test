@@ -31,6 +31,7 @@ public class DisassembleFixture extends BaseFixture {
 
     private final TechnologicalMapFixture techMapFixture;
     private final ZoneId zone;
+    private final Map<Long, Long> createdRecords = new java.util.LinkedHashMap<>();
 
     public DisassembleFixture(TestContext testContext, ApiExecutor apiExecutor) {
         this(testContext, apiExecutor, ZoneId.systemDefault());
@@ -128,6 +129,8 @@ public class DisassembleFixture extends BaseFixture {
                 request,
                 String.valueOf(storageId));
         validateSuccess(response, "Create disassemble batch=" + batchNumber);
+        response.jsonPath().getList("", DisassembleItemResponse.class)
+                .forEach(item -> createdRecords.put(item.getId(), storageId));
         return response;
     }
 
@@ -167,12 +170,27 @@ public class DisassembleFixture extends BaseFixture {
 
     @Step("API: DELETE disassemble {id}")
     public Response deleteRaw(UserRole role, long id, long storageId) {
-        return apiExecutor.execute(
+        Response response = apiExecutor.execute(
                 ApiEndpointDefinition.DISASSEMBLE_DELETE,
                 role,
                 null,
                 id,
                 storageId);
+        if (response.statusCode() >= 200 && response.statusCode() < 300) createdRecords.remove(id);
+        return response;
+    }
+
+    @Step("Прибрати всі записи розбору, створені цією fixture")
+    public void cleanupCreatedRecords() {
+        java.util.List<String> failures = new java.util.ArrayList<>();
+        for (var entry : new java.util.ArrayList<>(createdRecords.entrySet())) {
+            try {
+                Response response = deleteRaw(UserRole.ADMIN, entry.getKey(), entry.getValue());
+                if (response.statusCode() < 200 || response.statusCode() >= 300)
+                    failures.add(entry.getKey() + ": HTTP " + response.statusCode());
+            } catch (RuntimeException failure) { failures.add(failure.toString()); }
+        }
+        org.assertj.core.api.Assertions.assertThat(failures).as("Owned disassemble cleanup").isEmpty();
     }
     public double getProducedSummaryAmount(long storageId, UserRole role, long resourceId) {
         Response history = getOperationHistoryToday(storageId, role);

@@ -5,6 +5,7 @@
   "type": "object",
   "properties": {
     "id": { "type": "integer" },
+    "rota": { "type": ["string", "null"], "enum": ["Рота 1", "Рота 2", "Рота 3", "Рота 4", null] },
     "state": {
       "type": "string",
       "enum": ["NEW", "IN_PROGRESS", "READY_TO_DELIVER", "IN_DELIVERY", "MERGED", "DONE", "CANCELLED"]

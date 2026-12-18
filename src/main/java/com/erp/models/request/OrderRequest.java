@@ -18,6 +18,7 @@ import java.time.LocalDate;
 public class OrderRequest {
     private Long storageId;
     private Long destinationFlyPointId;
+    private String rota;
     private LocalDate needBy;
     @Builder.Default
     private List<OrderLineRequest> lines = new ArrayList<>();

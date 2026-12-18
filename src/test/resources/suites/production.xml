@@ -22,6 +22,7 @@
             <class name="com.erp.tests.functional.production_order.ProductionOrderApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionGroupApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest"/>
+            <class name="com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest"/>
             <class name="com.erp.tests.functional.production.ProductionShiftExportApiTest"/>
             <class name="com.erp.tests.functional.shift.ShiftCrudApiTest"/>
@@ -42,6 +43,7 @@
             <class name="com.erp.tests.ui.ProductionEmptyInputsUiTest"/>
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
             <class name="com.erp.tests.ui.DisassembleJournalUiTest"/>
+            <class name="com.erp.tests.ui.DisassembleComponentBatchUiTest"/>
             <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>
             <class name="com.erp.tests.ui.ProductionShiftExportUiTest"/>
             <class name="com.erp.tests.ui.PlanningShiftSyncUiTest"/>

@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="3" passed="1" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-18T10:06:14 EET" name="Surefire suite" finished-at="2026-12-18T10:08:12 EET" duration-ms="118782">
+    <groups>
+    </groups>
+    <test started-at="2026-12-18T10:06:14 EET" name="Surefire test" finished-at="2026-12-18T10:08:12 EET" duration-ms="118782">
+      <class name="com.erp.tests.ui.DisassembleComponentBatchUiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:06:05 EET" name="globalSetup" finished-at="2026-12-18T10:06:14 EET" duration-ms="8900" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:06:14 EET" name="baseTestClassSetup" finished-at="2026-12-18T10:06:14 EET" duration-ms="69" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:06:14 EET" name="arrange" finished-at="2026-12-18T10:06:40 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="26329" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:06:40 EET" name="testSetup" finished-at="2026-12-18T10:06:40 EET" duration-ms="354" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="uiCreatesAndReopensSeparateComponentBatches()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:06:41 EET" name="uiCreatesAndReopensSeparateComponentBatches" finished-at="2026-12-18T10:06:59 EET" duration-ms="18625" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiCreatesAndReopensSeparateComponentBatches -->
+        <test-method is-config="true" signature="cleanupMethodRecords()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:01 EET" name="cleanupMethodRecords" finished-at="2026-12-18T10:07:02 EET" duration-ms="381" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMethodRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:02 EET" name="uiTestTeardown" finished-at="2026-12-18T10:07:02 EET" duration-ms="16" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:02 EET" name="testTeardown" finished-at="2026-12-18T10:07:02 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:02 EET" name="testSetup" finished-at="2026-12-18T10:07:02 EET" duration-ms="167" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="uiDeleteEditedDisassemblyRestoresStockAndCancelChangesNothing()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:02 EET" name="uiDeleteEditedDisassemblyRestoresStockAndCancelChangesNothing" finished-at="2026-12-18T10:07:36 EET" duration-ms="33954" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 2 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 2 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:645:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:630:14
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\frameDispatcher.js:107:85)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) to be visible
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 2 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 2 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:645:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:630:14
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\frameDispatcher.js:107:85)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) to be visible
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+at com.erp.pages.UnitManagementPage.waitForResourceInTable(UnitManagementPage.java:472)
+at com.erp.pages.UnitManagementPage.searchAndWaitForResource(UnitManagementPage.java:484)
+at com.erp.tests.ui.DisassembleComponentBatchUiTest.assertStockOnUi(DisassembleComponentBatchUiTest.java:174)
+at com.erp.tests.ui.DisassembleComponentBatchUiTest.uiDeleteEditedDisassemblyRestoresStockAndCancelChangesNothing(DisassembleComponentBatchUiTest.java:229)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 2 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 2 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:645:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:630:14
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\frameDispatcher.js:107:85)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) to be visible
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiDeleteEditedDisassemblyRestoresStockAndCancelChangesNothing -->
+        <test-method is-config="true" signature="cleanupMethodRecords()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:36 EET" name="cleanupMethodRecords" finished-at="2026-12-18T10:07:36 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMethodRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:36 EET" name="uiTestTeardown" finished-at="2026-12-18T10:07:36 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:36 EET" name="testTeardown" finished-at="2026-12-18T10:07:36 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:36 EET" name="testSetup" finished-at="2026-12-18T10:07:36 EET" duration-ms="142" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="uiEditKeepsComponentBatchesAndRecalculatesStock()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:36 EET" name="uiEditKeepsComponentBatchesAndRecalculatesStock" finished-at="2026-12-18T10:07:58 EET" duration-ms="21744" status="FAIL">
+          <exception class="com.microsoft.playwright.PlaywrightException">
+            <message>
+              <![CDATA[Error {
+  message='Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 4 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-first"))
+    3) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+    4) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-second-_1797581195237_T1 5.25 шт"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 4 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-first"))
+    3) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+    4) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-second-_1797581195237_T1 5.25 шт"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:645:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:630:14
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\frameDispatcher.js:107:85)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) to be visible
+]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.microsoft.playwright.PlaywrightException: Error {
+  message='Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 4 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-first"))
+    3) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+    4) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-second-_1797581195237_T1 5.25 шт"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 4 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-first"))
+    3) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+    4) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-second-_1797581195237_T1 5.25 шт"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:645:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:630:14
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\frameDispatcher.js:107:85)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) to be visible
+
+at com.microsoft.playwright.impl.WaitableResult.get(WaitableResult.java:56)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:132)
+at com.microsoft.playwright.impl.Connection.sendMessage(Connection.java:130)
+at com.microsoft.playwright.impl.ChannelOwner.sendMessage(ChannelOwner.java:118)
+at com.microsoft.playwright.impl.FrameImpl.waitForSelectorImpl(FrameImpl.java:1060)
+at com.microsoft.playwright.impl.LocatorImpl.lambda$waitForImpl$8(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LoggingSupport.withLogging(LoggingSupport.java:47)
+at com.microsoft.playwright.impl.ChannelOwner.withLogging(ChannelOwner.java:97)
+at com.microsoft.playwright.impl.LocatorImpl.waitForImpl(LocatorImpl.java:634)
+at com.microsoft.playwright.impl.LocatorImpl.waitFor(LocatorImpl.java:630)
+at com.erp.pages.UnitManagementPage.waitForResourceInTable(UnitManagementPage.java:472)
+at com.erp.pages.UnitManagementPage.searchAndWaitForResource(UnitManagementPage.java:484)
+at com.erp.tests.ui.DisassembleComponentBatchUiTest.assertStockOnUi(DisassembleComponentBatchUiTest.java:174)
+at com.erp.tests.ui.DisassembleComponentBatchUiTest.uiEditKeepsComponentBatchesAndRecalculatesStock(DisassembleComponentBatchUiTest.java:196)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeSingleClass(TestNGDirectoryTestSuite.java:102)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:91)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: com.microsoft.playwright.impl.DriverException: Error {
+  message='Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 4 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-first"))
+    3) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+    4) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-second-_1797581195237_T1 5.25 шт"))
+
+  name='Error
+  stack='Error: Error: strict mode violation: locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) resolved to 4 elements:
+    1) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-control-_1797581195612_T1 7 шт"))
+    2) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-first"))
+    3) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-white">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-input"))
+    4) <tr data-slot="table-row" class="data-[state=selected]:bg-muted border-b transition-colors hover:bg-blue-50 bg-gray-50">…</tr> aka getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("dis-components-fb4dd41c-second-_1797581195237_T1 5.25 шт"))
+
+    at CRExecutionContext.evaluateWithArguments (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\chromium\crExecutionContext.js:79:33)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async evaluateExpression (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\javascript.js:229:12)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:645:22
+    at async Frame.retryWithProgressAndTimeouts (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:934:24)
+    at async C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\frames.js:630:14
+    at async ProgressController.run (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\progress.js:79:22)
+    at async FrameDispatcher.waitForSelector (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\frameDispatcher.js:107:85)
+    at async LongStandingScope._race (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\utils\manualPromise.js:96:14)
+    at async FrameDispatcher._handleCommand (C:\Users\gigam\AppData\Local\Temp\playwright-java-18390200537015930717\package\lib\server\dispatchers\dispatcher.js:96:14)
+}
+Call log:
+-   - waiting for locator("table").filter(new Locator.FilterOptions().setHas(locator("thead th").filter(new Locator.FilterOptions().setHasText("Ресурс")))).locator("tbody tr").filter(new Locator.FilterOptions().setHas(locator("td:nth-child(2)"))).filter(new Locator.FilterOptions().setHasText("dis-components-fb4dd41c-")) to be visible
+
+at com.microsoft.playwright.impl.Connection.dispatch(Connection.java:259)
+at com.microsoft.playwright.impl.Connection.processOneMessage(Connection.java:211)
+at com.microsoft.playwright.impl.ChannelOwner.runUntil(ChannelOwner.java:130)
+... 43 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.microsoft.playwright.PlaywrightException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiEditKeepsComponentBatchesAndRecalculatesStock -->
+        <test-method is-config="true" signature="cleanupMethodRecords()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:59 EET" name="cleanupMethodRecords" finished-at="2026-12-18T10:07:59 EET" duration-ms="363" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupMethodRecords -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:59 EET" name="uiTestTeardown" finished-at="2026-12-18T10:07:59 EET" duration-ms="10" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:59 EET" name="testTeardown" finished-at="2026-12-18T10:07:59 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:07:59 EET" name="cleanup" finished-at="2026-12-18T10:08:12 EET" duration-ms="13453" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:08:12 EET" name="classTeardown" finished-at="2026-12-18T10:08:12 EET" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.ui.DisassembleComponentBatchUiTest@4f4c88f9]" started-at="2026-12-18T10:08:13 EET" name="globalTeardown" finished-at="2026-12-18T10:08:13 EET" duration-ms="417" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.ui.DisassembleComponentBatchUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

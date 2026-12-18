@@ -42,36 +42,61 @@ public class DisassembleCrudApiTest extends BaseFunctionalTest {
     private TechnologicalMapResponse techMap;
     private long inputResourceId;
     private long outputResourceId;
+    private long parentId;
+    private long sourceId;
+    private final java.util.List<Long> ownedLocations = new java.util.ArrayList<>();
+    private final java.util.List<Long> ownedResources = new java.util.ArrayList<>();
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     public void setupDisassembleTests() {
         fixture = new DisassembleFixture(testContext, apiExecutor);
         storageFixture = new StorageFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
-        resourceFixture.prepareContext();
+        resourceFixture.fetchSharedUnit(1);
+        resourceFixture.fetchSharedResourceCategory();
+        parentId = storageFixture.createRootStorage("dis-crud-parent-").getId();
+        ownedLocations.add(parentId);
+        sourceId = storageFixture.createSupplierStorage("dis-crud-source-").getId();
+        ownedLocations.add(sourceId);
 
         StorageResponse isolated = storageFixture.createProductionStorage(
-                storageFixture.resolveParentUnit().getId(), "dis-crud-");
+                parentId, "dis-crud-");
+        ownedLocations.add(isolated.getId());
         ResourceResponse input = resourceFixture.createUniqueResource("dis-in-");
+        ownedResources.add(input.getId());
         ResourceResponse output = resourceFixture.createUniqueResource("dis-out-");
+        ownedResources.add(output.getId());
         storageId = isolated.getId();
         techMap = fixture.createDisassembleTechMapAs(
                 UserRole.ADMIN, storageId, List.of(input, output));
         inputResourceId = input.getId();
         outputResourceId = output.getId();
-        fixture.seedInputStock(UserRole.ADMIN, storageId, inputResourceId);
     }
 
     @AfterClass(alwaysRun = true)
     public void cleanupIsolatedStorage() {
-        if (storageFixture != null) {
-            storageFixture.deactivateTrackedStorages(UserRole.ADMIN);
-        }
+        java.util.List<String> failures = new java.util.ArrayList<>();
+        cleanupStep(() -> { if (fixture != null) fixture.cleanupCreatedRecords(); }, failures);
+        cleanupStep(() -> { if (techMap != null) assertThat(new com.erp.fixtures.TechnologicalMapFixture(testContext, apiExecutor)
+                .deactivateTechMap(UserRole.ADMIN, techMap.getId(), storageId).statusCode()).isBetween(200, 299); }, failures);
+        cleanupStep(() -> { if (storageFixture != null) storageFixture.deactivateTrackedStorages(UserRole.ADMIN); }, failures);
+        for (Long id : ownedLocations) cleanupStep(() -> assertThat(storageFixture.getById(UserRole.ADMIN, id).getActive())
+                .as("Archived CRUD location %s", id).isFalse(), failures);
+        for (Long id : ownedResources) cleanupStep(() -> {
+            assertThat(resourceFixture.deactivate(UserRole.ADMIN, id).statusCode()).isBetween(200, 299);
+            assertThat(resourceFixture.getById(UserRole.ADMIN, id).getActive()).isFalse();
+        }, failures);
+        assertThat(failures).as("CRUD cleanup").isEmpty();
+    }
+
+    private void cleanupStep(Runnable step, java.util.List<String> failures) {
+        try { step.run(); } catch (RuntimeException | AssertionError error) { failures.add(error.toString()); }
     }
 
     @BeforeMethod(alwaysRun = true)
     public void seedInputStock() {
-        fixture.seedInputStock(UserRole.ADMIN, storageId, inputResourceId);
+        com.erp.data.factories.relocation.RelocationStockSeeder.receiveFromSupplier(apiExecutor, UserRole.ADMIN,
+                sourceId, storageId, java.util.Map.of(inputResourceId, 100.0));
     }
 
     @Test(priority = 10)
@@ -113,7 +138,7 @@ public class DisassembleCrudApiTest extends BaseFunctionalTest {
         ProductionStockAssertions.StockSnapshot beforeUpdate = ProductionStockAssertions.capture(
                 apiExecutor, storageId, UserRole.ADMIN, tracked, "перед update");
         Response updated = fixture.updateRaw(
-                UserRole.ADMIN, id, storageId, techMap, 2.0, 2.0, items.getFirst().getBatchNumber());
+                UserRole.ADMIN, id, storageId, techMap, 2.0, 2.0, items.getFirst().getOutputs().getFirst().getBatchNumber());
         assertThat(updated.statusCode()).isIn(200, 204);
         ProductionStockAssertions.StockSnapshot afterUpdate = ProductionStockAssertions.capture(
                 apiExecutor, storageId, UserRole.ADMIN, tracked, "після update");
@@ -172,7 +197,7 @@ public class DisassembleCrudApiTest extends BaseFunctionalTest {
         Response created = fixture.createAs(UserRole.ADMIN, storageId, techMap, 1.0, 1.0,
                 "dis-005-" + System.currentTimeMillis() % 1_000_000);
         long id = created.jsonPath().getList("", DisassembleItemResponse.class).getFirst().getId();
-        String batchNumber = fixture.getById(UserRole.ADMIN, id, storageId).getBatchNumber();
+        String batchNumber = fixture.getById(UserRole.ADMIN, id, storageId).getOutputs().getFirst().getBatchNumber();
         ProductionStockAssertions.StockSnapshot before = ProductionStockAssertions.capture(
                 apiExecutor, storageId, UserRole.ADMIN, tracked, "перед зміною розбору");
 
@@ -218,8 +243,10 @@ public class DisassembleCrudApiTest extends BaseFunctionalTest {
     @Description("Розбір на одній локації не змінює залишки предмета й компонента на іншій.")
     public void disassembleDoesNotChangeAnotherLocationStock() {
         StorageResponse other = storageFixture.createProductionStorage(
-                storageFixture.resolveParentUnit().getId(), "dis-other-");
-        fixture.seedInputStock(UserRole.ADMIN, other.getId(), inputResourceId);
+                parentId, "dis-other-");
+        ownedLocations.add(other.getId());
+        com.erp.data.factories.relocation.RelocationStockSeeder.receiveFromSupplier(apiExecutor, UserRole.ADMIN,
+                sourceId, other.getId(), java.util.Map.of(inputResourceId, 100.0));
         Set<Long> tracked = Set.of(inputResourceId, outputResourceId);
         ProductionStockAssertions.StockSnapshot before = ProductionStockAssertions.capture(
                 apiExecutor, other.getId(), UserRole.ADMIN, tracked, "інша локація до розбору");

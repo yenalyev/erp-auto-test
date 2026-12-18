@@ -185,6 +185,7 @@
             <class name="com.erp.tests.functional.production_order.ProductionOrderApiTest"/>
             <class name="com.erp.tests.functional.production_order.ProductionGroupApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest"/>
+            <class name="com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest"/>
             <class name="com.erp.tests.functional.disassemble.DisassembleExcelExportApiTest"/>
             <class name="com.erp.tests.functional.production.ProductionShiftExportApiTest"/>
             <class name="com.erp.tests.functional.shift.ShiftCrudApiTest"/>
@@ -393,6 +394,7 @@
             <class name="com.erp.tests.ui.ResourceBatchScopeUiTest"/>
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
             <class name="com.erp.tests.ui.DisassembleJournalUiTest"/>
+            <class name="com.erp.tests.ui.DisassembleComponentBatchUiTest"/>
             <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>
             <class name="com.erp.tests.ui.ProductionShiftExportUiTest"/>
             <class name="com.erp.tests.ui.PlanningShiftSyncUiTest"/>
@@ -576,6 +578,7 @@
             <class name="com.erp.tests.ui.OrderFiltersTest"/>
             <class name="com.erp.tests.ui.OrderMergeTest"/>
             <class name="com.erp.tests.ui.OrderCreateEditUiTest"/>
+            <class name="com.erp.tests.ui.OrderRotaTest"/>
             <class name="com.erp.tests.ui.OrderDetailUiTest"/>
             <class name="com.erp.tests.ui.OrderBookingUiTest"/>
             <class name="com.erp.tests.ui.OrderFreeStockUiTest"/>
@@ -691,6 +694,7 @@
             <class name="com.erp.tests.ui.TransportRequestUiTest"/>
             <class name="com.erp.tests.functional.logistics.TransportRequestVisibilityApiTest"/>
             <class name="com.erp.tests.ui.TransportRequestVisibilityUiTest"/>
+            <class name="com.erp.tests.ui.TransportRequestRoleTest"/>
         </classes>
     </test>
 </suite>

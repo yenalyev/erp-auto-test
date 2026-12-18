@@ -1,0 +1,5 @@
+# SUPPLIER_RECEIPT_DOCUMENTS
+
+```
+{"relocationId":34090,"supplier":{"id":19322,"name":"invoice-import-control-loc_1797580500264_T3"},"recipient":{"id":19321,"name":"invoice-import-recipient-loc_1797580499767_T3"},"date":"2026-12-18","invoiceNumber":"INV-REL-0f8d2d2e-f997-4686-b0a1-8068e0400872","summary":{"status":"COVERED","docsRequired":false,"covered":2.00000,"received":2.00000,"links":[{"invoiceId":302,"number":"IPdad64de4936c-card-fields","status":"ENTERED","amount":2.00000}]},"lines":[{"kind":"RESOURCE","batchId":"1629fbc0-75d1-4d68-ae22-806a1a3c66ea","batchName":"IPdad64de4936c-61e542e5-270d-4e9b-b44b-db1c5fc1022a","equipmentId":null,"inventoryNumber":null,"resourceId":18871,"equipmentModelId":null,"itemName":"IPdad64de4936c Alpha","unit":"шт","received":2.00000,"covered":2.00000,"links":[{"matchId":142,"invoiceId":302,"invoiceLineId":355,"number":"IPdad64de4936c-card-fields","status":"ENTERED","amount":2.00000}],"serialNumber":null,"accResourceId":null,"kit":null}],"openInvoices":[]}
+```

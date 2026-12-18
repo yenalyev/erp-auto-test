@@ -967,6 +967,28 @@ public class UnitManagementPage extends BasePage {
         return this;
     }
 
+    /** Exact names are required when several owned resources share the same long run prefix. */
+    @io.qameta.allure.Step("UI: точний залишок ресурсу {resourceName} = {expected}")
+    public UnitManagementPage assertExactResourceAmountVisible(String resourceName, double expected) {
+        Locator row = exactResourceRow(resourceName);
+        PlaywrightAssertions.assertThat(row).hasCount(1);
+        row.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        double actual = parseAmountFromCellText(row.locator("td").nth(columnIndexByHeader(AMOUNT_HEADER)).innerText());
+        io.qameta.allure.Allure.addAttachment("UI stock exact resource", resourceName + " = " + actual);
+        org.assertj.core.api.Assertions.assertThat(actual).as("UI stock of exact resource %s", resourceName)
+                .isCloseTo(expected, org.assertj.core.api.Assertions.within(0.0001));
+        return this;
+    }
+
+    public boolean isExactResourceVisibleInTable(String resourceName) {
+        return exactResourceRow(resourceName).count() > 0;
+    }
+
+    private Locator exactResourceRow(String resourceName) {
+        return stockTableBodyRows().filter(new Locator.FilterOptions()
+                .setHas(page.getByText(resourceName.trim(), new Page.GetByTextOptions().setExact(true))));
+    }
+
     static double parseAmountFromCellText(String cellText) {
         if (cellText == null || cellText.isBlank()) {
             return 0.0;

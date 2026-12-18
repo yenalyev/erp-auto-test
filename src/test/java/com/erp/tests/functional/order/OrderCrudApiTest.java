@@ -66,7 +66,7 @@ public class OrderCrudApiTest extends OrderApiTestBase {
         Response emptyLines = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_POST_CREATE,
                 REQUESTER,
-                OrderRequest.builder().storageId(requesterStorageId).needBy(OrderDataFactory.defaultNeedBy())
+                OrderRequest.builder().storageId(requesterStorageId).rota("Рота 1").needBy(OrderDataFactory.defaultNeedBy())
                         .lines(List.of()).build());
         assertThat(emptyLines.statusCode()).isEqualTo(400);
 
@@ -74,7 +74,7 @@ public class OrderCrudApiTest extends OrderApiTestBase {
         Response missingStorage = apiExecutor.execute(
                 ApiEndpointDefinition.ORDER_POST_CREATE,
                 REQUESTER,
-                OrderRequest.builder().needBy(OrderDataFactory.defaultNeedBy())
+                OrderRequest.builder().rota("Рота 1").needBy(OrderDataFactory.defaultNeedBy())
                         .lines(List.of(OrderDataFactory.line(resourceId, 1.0))).build());
         assertThat(missingStorage.statusCode()).isIn(400, 403);
     }
@@ -94,6 +94,7 @@ public class OrderCrudApiTest extends OrderApiTestBase {
     public void testCreateDuplicateResourceInLinesReturns400() {
         OrderRequest request = OrderRequest.builder()
                 .storageId(requesterStorageId)
+                .rota("Рота 1")
                 .needBy(OrderDataFactory.defaultNeedBy())
                 .lines(List.of(
                         OrderDataFactory.line(resourceId, 1.0),

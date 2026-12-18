@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="7" passed="7" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T17:54:11 EET" name="Surefire suite" finished-at="2026-12-17T17:55:06 EET" duration-ms="55668">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T17:54:11 EET" name="Surefire test" finished-at="2026-12-17T17:55:06 EET" duration-ms="55668">
+      <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:53:56 EET" name="globalSetup" finished-at="2026-12-17T17:54:11 EET" duration-ms="14382" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:11 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:54:11 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:11 EET" name="setupFunctionalContext" finished-at="2026-12-17T17:54:11 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="setupDisassembleTests()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:11 EET" name="setupDisassembleTests" finished-at="2026-12-17T17:54:39 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="27722" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupDisassembleTests -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:39 EET" name="testSetup" finished-at="2026-12-17T17:54:39 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:39 EET" name="seedInputStock" finished-at="2026-12-17T17:54:39 EET" duration-ms="500" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="createDisassembleAdjustsStock()[pri:10, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:39 EET" name="createDisassembleAdjustsStock" finished-at="2026-12-17T17:54:42 EET" duration-ms="2278" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDisassembleAdjustsStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:42 EET" name="testTeardown" finished-at="2026-12-17T17:54:42 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:42 EET" name="testSetup" finished-at="2026-12-17T17:54:42 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:42 EET" name="seedInputStock" finished-at="2026-12-17T17:54:42 EET" duration-ms="409" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="updateDisassembleAdjustsStock()[pri:15, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:42 EET" name="updateDisassembleAdjustsStock" finished-at="2026-12-17T17:54:44 EET" duration-ms="1670" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- updateDisassembleAdjustsStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:44 EET" name="testTeardown" finished-at="2026-12-17T17:54:44 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:44 EET" name="testSetup" finished-at="2026-12-17T17:54:44 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:44 EET" name="seedInputStock" finished-at="2026-12-17T17:54:44 EET" duration-ms="534" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="deleteDisassembleRestoresInput()[pri:20, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:44 EET" name="deleteDisassembleRestoresInput" finished-at="2026-12-17T17:54:46 EET" duration-ms="1747" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteDisassembleRestoresInput -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:46 EET" name="testTeardown" finished-at="2026-12-17T17:54:46 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:46 EET" name="testSetup" finished-at="2026-12-17T17:54:46 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:46 EET" name="seedInputStock" finished-at="2026-12-17T17:54:47 EET" duration-ms="505" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="createDisassembleAddsProducedComponent()[pri:30, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:47 EET" name="createDisassembleAddsProducedComponent" finished-at="2026-12-17T17:54:48 EET" duration-ms="1189" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDisassembleAddsProducedComponent -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:48 EET" name="testTeardown" finished-at="2026-12-17T17:54:48 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:48 EET" name="testSetup" finished-at="2026-12-17T17:54:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:48 EET" name="seedInputStock" finished-at="2026-12-17T17:54:48 EET" duration-ms="513" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="updateDisassembleRecalculatesBothStocks()[pri:31, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:48 EET" name="updateDisassembleRecalculatesBothStocks" finished-at="2026-12-17T17:54:50 EET" duration-ms="1899" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- updateDisassembleRecalculatesBothStocks -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:50 EET" name="testTeardown" finished-at="2026-12-17T17:54:50 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:50 EET" name="testSetup" finished-at="2026-12-17T17:54:50 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:50 EET" name="seedInputStock" finished-at="2026-12-17T17:54:51 EET" duration-ms="482" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="deleteDisassembleReversesBothStocks()[pri:32, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:51 EET" name="deleteDisassembleReversesBothStocks" finished-at="2026-12-17T17:54:53 EET" duration-ms="2097" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteDisassembleReversesBothStocks -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:53 EET" name="testTeardown" finished-at="2026-12-17T17:54:53 EET" duration-ms="28" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:53 EET" name="testSetup" finished-at="2026-12-17T17:54:53 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:53 EET" name="seedInputStock" finished-at="2026-12-17T17:54:53 EET" duration-ms="503" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="disassembleDoesNotChangeAnotherLocationStock()[pri:33, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:53 EET" name="disassembleDoesNotChangeAnotherLocationStock" finished-at="2026-12-17T17:54:57 EET" duration-ms="3169" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- disassembleDoesNotChangeAnotherLocationStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:57 EET" name="testTeardown" finished-at="2026-12-17T17:54:57 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupIsolatedStorage()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:54:57 EET" name="cleanupIsolatedStorage" finished-at="2026-12-17T17:55:06 EET" duration-ms="9739" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupIsolatedStorage -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:55:06 EET" name="classTeardown" finished-at="2026-12-17T17:55:06 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@1a6dc589]" started-at="2026-12-17T17:55:07 EET" name="globalTeardown" finished-at="2026-12-17T17:55:15 EET" duration-ms="8022" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.disassemble.DisassembleCrudApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

@@ -23,13 +23,14 @@ public class ServiceCategoryUiTest extends BaseUITest {
     @AfterMethod(alwaysRun=true) public void cleanup(){if(f!=null)f.cleanup();}
     private void login(UserRole role,long storage){injectSessionCookies(apiExecutor.sessionCookies(role),sessionCookieDomain());injectWorkspaceView(role,storage);}
     private void serviceLogin(){login(UserRole.ADMIN,f.service());}
+    private void headLogin(){login(f.data.serviceLocationHead(getPlaywrightSessionProvider()),f.service());}
     private EquipmentBulkEditDialog bulk(String suffix){var list=new EquipmentListPage(page);list.open();list.selectGroupByName(f.name(suffix));return new EquipmentBulkEditDialog(page).open();}
     private long created(){var rows=f.categories(f.service());assertThat(rows).hasSize(1);return ((Number)rows.getFirst().get("id")).longValue();}
 
     @Test @TestCaseId("TC-EQU-SCAT-UI-001")
-    @Description("AC1: real add in service directory, required columns, zero equipment, search and GET persistence; independent B directory unchanged.")
+    @Description("AC1 role retest: actual Керівник локації on dynamically created service A, no manually added permission keys. Real add in service directory, zero equipment, search and GET persistence; independent B directory unchanged. Historical ADMIN execution preserved.")
     public void createSearchAndZeroCount(){
-        serviceLogin();categories.open();categories.add(f.name("Reserve"));assertThat(page.getByTestId("service-category-new-row")).isHidden();long id=created();
+        var role=f.data.serviceLocationHead(getPlaywrightSessionProvider());login(role,f.service());categories.open();categories.add(f.name("Reserve"));assertThat(page.getByTestId("service-category-new-row")).isHidden();long id=created();
         attachScreenshot("TC-EQU-SCAT-UI-001 — created zero-count category");assertThat(categories.row(id)).containsText(f.name("Reserve"));assertThat(categories.row(id).getByRole(AriaRole.CELL).nth(1)).hasText("0");
         assertThat(f.category(id).get("createdAt")).isNotNull();assertThat(f.categories(f.data.serviceB.getId())).isEmpty();
         page.getByTestId("service-category-search").fill("no-match-"+f.name("x"));assertThat(categories.row(id)).isHidden();page.getByTestId("service-category-search").fill("Reserve");assertThat(categories.row(id)).isVisible();
@@ -48,10 +49,10 @@ public class ServiceCategoryUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-UI-003")
-    @Description("AC4: inline rename saved through UI; GET unit and service asset row display new badge after reload.")
+    @Description("AC4 actual service location-head role: inline rename saved through UI; GET unit and service asset row display new badge after reload. No manual permission grants.")
     public void renameAppearsOnServiceAsset(){
         long category=f.category("Reserve"),id=f.equipment("renamed",true);ok(f.assign(category,List.of(id),UserRole.ADMIN));var before=f.data.equipment.read(id);
-        serviceLogin();categories.open();categories.rename(category,f.name("Stock"),true);assertThat(categories.row(category)).containsText(f.name("Stock"));
+        headLogin();categories.open();categories.rename(category,f.name("Stock"),true);assertThat(categories.row(category)).containsText(f.name("Stock"));
         categories.assets();attachScreenshot("TC-EQU-SCAT-UI-003 — renamed service category in assets");
         f.assertCategoryOnly(id,before,category);assertThat(((Map<?,?>)f.data.equipment.read(id).get("serviceCategory")).get("name")).isEqualTo(f.name("Stock"));
         assertThat(page.getByTestId("service-assets-row-"+id)).containsText(f.name("Stock"));
@@ -104,10 +105,12 @@ public class ServiceCategoryUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-UI-009")
-    @Description("AC11/14: admin service assets must expose category column after global category and category filter. Real selected/uncategorized filters combined with search, exact rows and dictionary count.")
+    @Description("AC11 role retest: actual location-head on service A, no added permissions. Service assets must expose category column after global category and category filter. Capture headers/comboboxes and assert both independently, then real selected/uncategorized combined filters. Historical ADMIN result preserves AC14 evidence.")
     public void serviceAssetsColumnAndCombinedCategoryFilters(){
-        long cat=f.category("Reserve"),id=f.equipment("selected",true),other=f.equipment("uncategorized",true);ok(f.assign(cat,List.of(id),UserRole.ADMIN));serviceLogin();categories.assets();
-        attachScreenshot("TC-EQU-SCAT-UI-009 — actual service assets columns and filters");assertThat(categories.categoryHeader()).isVisible();assertThat(categories.categoryFilter()).isVisible();
+        long cat=f.category("Reserve"),id=f.equipment("selected",true),other=f.equipment("uncategorized",true);ok(f.assign(cat,List.of(id),UserRole.ADMIN));headLogin();categories.assets();
+        attachScreenshot("TC-EQU-SCAT-UI-009 — actual service assets columns and filters");
+        com.erp.fixtures.ServiceCategoryFixture.evidence("Service category columns and filters",Map.of("headers",page.getByRole(AriaRole.COLUMNHEADER).allTextContents(),"comboboxes",page.getByRole(AriaRole.COMBOBOX).allTextContents()));
+        org.assertj.core.api.SoftAssertions.assertSoftly(softly->{softly.assertThat(categories.categoryHeader().count()).as("Категорія служби column").isEqualTo(1);softly.assertThat(categories.categoryFilter().count()).as("Категорія служби filter").isEqualTo(1);});
         var headers=page.getByRole(AriaRole.COLUMNHEADER).allTextContents();assertThat(headers.indexOf("Категорія служби")).isEqualTo(headers.indexOf("Категорія")+1);
         categories.categoryFilter().click();page.getByRole(AriaRole.OPTION,new Page.GetByRoleOptions().setName(f.name("Reserve")).setExact(true)).click();
         page.getByTestId("service-assets-filter-search").fill(f.name("selected"));new EquipmentServiceRequestPage(page).assertAssetRows(List.of(id));
@@ -117,16 +120,22 @@ public class ServiceCategoryUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-UI-010")
-    @Description("AC11 count drilldown must navigate to service assets with selected category and show remotely located marked unit, not only physical service stock.")
+    @Description("AC11 role retest: actual service head count drilldown must show category-filtered service assets including remote marked unit. Capture actual URL and remote visibility after target table finishes loading; category/equipment snapshots unchanged.")
     public void countLinkOpensServiceAssetsFilteredByCategory(){
-        long cat=f.category("Reserve"),id=f.equipment("remote",true);ok(f.assign(cat,List.of(id),UserRole.ADMIN));serviceLogin();categories.open();page.getByTestId("service-category-row-"+cat+"-equipment").click();
-        page.waitForURL(url->!url.contains("equipment-categories"));attachScreenshot("TC-EQU-SCAT-UI-010 — count drilldown destination");assertThat(page.url()).contains("/equipment/service/assets");new EquipmentServiceRequestPage(page).assertAssetRows(List.of(id));
+        long cat=f.category("Reserve"),id=f.equipment("remote",true);ok(f.assign(cat,List.of(id),UserRole.ADMIN));var before=f.data.equipment.snapshots(List.of(id));headLogin();categories.open();page.getByTestId("service-category-row-"+cat+"-equipment").click();
+        page.waitForURL(url->!url.contains("equipment-categories"));
+        boolean assets=page.url().contains("/equipment/service/assets");boolean visible;
+        if(assets){assertThat(page.getByTestId("service-assets-filter-search")).isVisible();visible=page.getByTestId("service-assets-row-"+id).isVisible();}
+        else{var list=new EquipmentListPage(page).waitForLoaded();visible=list.isEquipmentNameVisible(f.name("remote"));}
+        ServiceCategoryFixture.evidence("Category count drilldown",Map.of("url",page.url(),"remoteId",id,"remoteVisible",visible,"category",f.category(cat)));
+        f.data.equipment.assertUnchanged(before);attachScreenshot("TC-EQU-SCAT-UI-010 — count drilldown destination");
+        boolean remoteVisible=visible;org.assertj.core.api.SoftAssertions.assertSoftly(softly->{softly.assertThat(assets).as("Count opens service assets").isTrue();softly.assertThat(remoteVisible).as("Remote marked equipment is visible").isTrue();});
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-UI-011")
-    @Description("AC15 real service assets Excel download; parse workbook headers and category value on exact inventory row, preserve uncategorized control.")
+    @Description("AC15 role retest: actual service location-head downloads service assets Excel; parse workbook headers and category value on exact inventory row, preserve equipment. No added permissions.")
     public void downloadedExcelContainsServiceCategoryAndValue()throws Exception{
-        long cat=f.category("Reserve"),id=f.equipment("export",true);ok(f.assign(cat,List.of(id),UserRole.ADMIN));var before=f.data.equipment.snapshots(List.of(id));serviceLogin();categories.assets();attachScreenshot("TC-EQU-SCAT-UI-011 — export service assets");
+        long cat=f.category("Reserve"),id=f.equipment("export",true);ok(f.assign(cat,List.of(id),UserRole.ADMIN));var before=f.data.equipment.snapshots(List.of(id));headLogin();categories.assets();attachScreenshot("TC-EQU-SCAT-UI-011 — export service assets");
         var download=new EquipmentResponsibilityPage(page).download();assertThat(download.failure()).isNull();byte[] bytes=Files.readAllBytes(download.path());Allure.addAttachment("CPMA-6637 downloaded Excel","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",new java.io.ByteArrayInputStream(bytes),".xlsx");
         try(var book=new XSSFWorkbook(new java.io.ByteArrayInputStream(bytes))){var sheet=book.getSheetAt(0);var formatter=new org.apache.poi.ss.usermodel.DataFormatter();Map<String,Integer> columns=new LinkedHashMap<>();for(var cell:sheet.getRow(sheet.getFirstRowNum()))columns.put(formatter.formatCellValue(cell),cell.getColumnIndex());
             Allure.addAttachment("Workbook headers",columns.toString());assertThat(columns).containsKey("Категорія служби");org.apache.poi.ss.usermodel.Row found=null;String inventory=(String)before.get(id).get("inventoryNumber");for(var row:sheet)for(var cell:row)if(inventory.equals(formatter.formatCellValue(cell)))found=row;
@@ -137,8 +146,8 @@ public class ServiceCategoryUiTest extends BaseUITest {
     @Test @TestCaseId("TC-EQU-SCAT-UI-012")
     @Description("AC13 location editor direct UI route: private service category name must not be exposed. Use no service context access; API access tested independently.")
     public void locationEditorCannotSeePrivateServiceCategory(){
-        f.category("private");var role=f.actor(getPlaywrightSessionProvider(),true,true);login(role,f.data.equipment.data.targetId);
-        new EquipmentServiceRequestPage(page).openCategories();attachScreenshot("TC-EQU-SCAT-UI-012 — location editor directory");assertThat(page.getByText(f.name("private"),new Page.GetByTextOptions().setExact(true))).hasCount(0);assertThat(page.getByTestId("service-category-add")).hasCount(0);
+        f.category("private");var role=f.data.locationHead(getPlaywrightSessionProvider(),f.data.equipment.data.targetId,UserRole.DYNAMIC_GLOBAL_ACTOR);login(role,f.data.equipment.data.targetId);
+        new EquipmentServiceRequestPage(page).openCategories();assertThat(page.getByRole(AriaRole.TABLE)).isVisible();attachScreenshot("TC-EQU-SCAT-UI-012 — location editor directory");assertThat(page.getByText(f.name("private"),new Page.GetByTextOptions().setExact(true))).hasCount(0);assertThat(page.getByTestId("service-category-add")).hasCount(0);
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-UI-013")
@@ -156,7 +165,7 @@ public class ServiceCategoryUiTest extends BaseUITest {
     @Description("AC13 service B own workspace UI displays its own category, never A's private category; direct route reload does not cross service isolation.")
     public void serviceBDirectoryShowsOnlyOwnCategories(){
         f.category("private-A");var response=f.create(f.data.serviceB.getId(),f.name("own-B"),UserRole.ADMIN);assertThat(response.statusCode()).isEqualTo(201);long id=response.jsonPath().getLong("id");
-        var role=f.data.actor(getPlaywrightSessionProvider(),f.data.serviceB.getId(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);f.data.grantLastActor(f.data.serviceB.getId(),"equipment.update");login(role,f.data.serviceB.getId());categories.open();
+        var role=f.data.locationHead(getPlaywrightSessionProvider(),f.data.serviceB.getId(),UserRole.DYNAMIC_GLOBAL_ACTOR);login(role,f.data.serviceB.getId());categories.open();
         attachScreenshot("TC-EQU-SCAT-UI-014 — service B isolated category directory");assertThat(categories.row(id)).containsText(f.name("own-B"));assertThat(page.getByText(f.name("private-A"),new Page.GetByTextOptions().setExact(true))).hasCount(0);
     }
 }

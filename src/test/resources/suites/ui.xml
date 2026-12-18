@@ -272,6 +272,7 @@
             <class name="com.erp.tests.ui.OrderFiltersTest"/>
             <class name="com.erp.tests.ui.OrderMergeTest"/>
             <class name="com.erp.tests.ui.OrderCreateEditUiTest"/>
+            <class name="com.erp.tests.ui.OrderRotaTest"/>
             <class name="com.erp.tests.ui.OrderDetailUiTest"/>
             <class name="com.erp.tests.ui.OrderBookingUiTest"/>
             <class name="com.erp.tests.ui.OrderFreeStockUiTest"/>
@@ -289,6 +290,7 @@
             <class name="com.erp.tests.ui.ProductionRawBatchValidationUiTest"/>
             <class name="com.erp.tests.ui.ProductionEmptyInputsUiTest"/>
             <class name="com.erp.tests.ui.DisassembleBatchNumberUiTest"/>
+            <class name="com.erp.tests.ui.DisassembleComponentBatchUiTest"/>
             <class name="com.erp.tests.ui.DisassembleExcelExportUiTest"/>
             <class name="com.erp.tests.ui.ProductionShiftExportUiTest"/>
             <class name="com.erp.tests.ui.PlanningShiftSyncUiTest"/>
@@ -327,6 +329,7 @@
         <classes>
             <class name="com.erp.tests.ui.TransportRequestUiTest"/>
             <class name="com.erp.tests.ui.TransportRequestVisibilityUiTest"/>
+            <class name="com.erp.tests.ui.TransportRequestRoleTest"/>
         </classes>
     </test>
 </suite>

@@ -633,6 +633,7 @@ public class OrderEndToEndUiTest extends OrderUiTestBase {
                 .ensureDeliveryStorageSelected(requesterStorageName)
                 .chooseTodayAsCreateNeedBy()
                 .fillCreateResourceLine(testedResourceName, formatAmount(quantity));
+        new com.erp.pages.OrderRotaPage(page).choose("order-create-rota", "Рота 1");
         long orderId = pageObject.submitCreateDialogAndGetOrderId();
         methodOrderIds.add(orderId);
         assertThat(pageObject.isOrderStateVisible("Нове")).isTrue();

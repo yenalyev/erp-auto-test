@@ -58,6 +58,10 @@ public class InvoiceImportFixture {
     }
 
     private StorageResponse location(StorageResponse value) { locationIds.add(value.getId()); return value; }
+    @Step("Create another isolated supplier under the scenario parent, tracked for cleanup")
+    public StorageResponse createSupplier() {
+        return location(storages.createExternalChildStorage(control.getParent().getId(), "invoice-import-other-supplier"));
+    }
     @Step("Create isolated resource with tracked catalogue snapshot and cleanup")
     public ResourceResponse createResource(String name) {
         var request = ResourceDataFactory.uniqueResource("invoice-import-",

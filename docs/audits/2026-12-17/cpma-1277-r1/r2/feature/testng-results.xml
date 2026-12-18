@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="13" passed="13" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-17T17:58:32 EET" name="Розбір — партії складових" finished-at="2026-12-17T18:00:32 EET" duration-ms="120222">
+    <groups>
+    </groups>
+    <test started-at="2026-12-17T17:58:32 EET" name="Disassemble component batches API" finished-at="2026-12-17T18:00:32 EET" duration-ms="120222">
+      <class name="com.erp.tests.functional.disassemble.DisassembleCrudApiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:03 EET" name="baseTestClassSetup" finished-at="2026-12-17T18:00:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:03 EET" name="setupFunctionalContext" finished-at="2026-12-17T18:00:03 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="setupDisassembleTests()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:03 EET" name="setupDisassembleTests" finished-at="2026-12-17T18:00:07 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="3791" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupDisassembleTests -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:07 EET" name="testSetup" finished-at="2026-12-17T18:00:07 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:07 EET" name="seedInputStock" finished-at="2026-12-17T18:00:07 EET" duration-ms="479" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="createDisassembleAdjustsStock()[pri:10, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:07 EET" name="createDisassembleAdjustsStock" finished-at="2026-12-17T18:00:09 EET" duration-ms="1484" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDisassembleAdjustsStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:09 EET" name="testTeardown" finished-at="2026-12-17T18:00:09 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:09 EET" name="testSetup" finished-at="2026-12-17T18:00:09 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:09 EET" name="seedInputStock" finished-at="2026-12-17T18:00:09 EET" duration-ms="402" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="updateDisassembleAdjustsStock()[pri:15, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:09 EET" name="updateDisassembleAdjustsStock" finished-at="2026-12-17T18:00:11 EET" duration-ms="1585" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- updateDisassembleAdjustsStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:11 EET" name="testTeardown" finished-at="2026-12-17T18:00:11 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:11 EET" name="testSetup" finished-at="2026-12-17T18:00:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:11 EET" name="seedInputStock" finished-at="2026-12-17T18:00:11 EET" duration-ms="501" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="deleteDisassembleRestoresInput()[pri:20, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:11 EET" name="deleteDisassembleRestoresInput" finished-at="2026-12-17T18:00:13 EET" duration-ms="1492" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteDisassembleRestoresInput -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:13 EET" name="testTeardown" finished-at="2026-12-17T18:00:13 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:13 EET" name="testSetup" finished-at="2026-12-17T18:00:13 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:13 EET" name="seedInputStock" finished-at="2026-12-17T18:00:13 EET" duration-ms="438" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="createDisassembleAddsProducedComponent()[pri:30, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:13 EET" name="createDisassembleAddsProducedComponent" finished-at="2026-12-17T18:00:14 EET" duration-ms="1090" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- createDisassembleAddsProducedComponent -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:14 EET" name="testTeardown" finished-at="2026-12-17T18:00:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:14 EET" name="testSetup" finished-at="2026-12-17T18:00:14 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:14 EET" name="seedInputStock" finished-at="2026-12-17T18:00:15 EET" duration-ms="436" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="updateDisassembleRecalculatesBothStocks()[pri:31, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:15 EET" name="updateDisassembleRecalculatesBothStocks" finished-at="2026-12-17T18:00:17 EET" duration-ms="1977" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- updateDisassembleRecalculatesBothStocks -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:17 EET" name="testTeardown" finished-at="2026-12-17T18:00:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:17 EET" name="testSetup" finished-at="2026-12-17T18:00:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:17 EET" name="seedInputStock" finished-at="2026-12-17T18:00:17 EET" duration-ms="481" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="deleteDisassembleReversesBothStocks()[pri:32, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:17 EET" name="deleteDisassembleReversesBothStocks" finished-at="2026-12-17T18:00:19 EET" duration-ms="1576" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deleteDisassembleReversesBothStocks -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:19 EET" name="testTeardown" finished-at="2026-12-17T18:00:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:19 EET" name="testSetup" finished-at="2026-12-17T18:00:19 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="seedInputStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:19 EET" name="seedInputStock" finished-at="2026-12-17T18:00:19 EET" duration-ms="418" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- seedInputStock -->
+        <test-method signature="disassembleDoesNotChangeAnotherLocationStock()[pri:33, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:19 EET" name="disassembleDoesNotChangeAnotherLocationStock" finished-at="2026-12-17T18:00:21 EET" duration-ms="1942" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- disassembleDoesNotChangeAnotherLocationStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:21 EET" name="testTeardown" finished-at="2026-12-17T18:00:21 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupIsolatedStorage()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:21 EET" name="cleanupIsolatedStorage" finished-at="2026-12-17T18:00:32 EET" duration-ms="11300" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupIsolatedStorage -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleCrudApiTest@12219f6a]" started-at="2026-12-17T18:00:32 EET" name="classTeardown" finished-at="2026-12-17T18:00:32 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.functional.disassemble.DisassembleCrudApiTest -->
+      <class name="com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:58:18 EET" name="globalSetup" finished-at="2026-12-17T17:58:32 EET" duration-ms="13634" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:58:32 EET" name="baseTestClassSetup" finished-at="2026-12-17T17:58:32 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:58:32 EET" name="setupFunctionalContext" finished-at="2026-12-17T17:58:32 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:58:32 EET" name="arrange" finished-at="2026-12-17T17:58:59 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="26890" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:58:59 EET" name="testSetup" finished-at="2026-12-17T17:58:59 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentCompatibleRecordsShareOnlyTheirOwnComponentBatches()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:00 EET" name="concurrentCompatibleRecordsShareOnlyTheirOwnComponentBatches" finished-at="2026-12-17T17:59:06 EET" duration-ms="6573" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentCompatibleRecordsShareOnlyTheirOwnComponentBatches -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:06 EET" name="testTeardown" finished-at="2026-12-17T17:59:06 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:06 EET" name="testSetup" finished-at="2026-12-17T17:59:06 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="concurrentDifferentMapsCannotMixRecipesInComponentBatch()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:06 EET" name="concurrentDifferentMapsCannotMixRecipesInComponentBatch" finished-at="2026-12-17T17:59:11 EET" duration-ms="4449" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- concurrentDifferentMapsCannotMixRecipesInComponentBatch -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:11 EET" name="testTeardown" finished-at="2026-12-17T17:59:11 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:11 EET" name="testSetup" finished-at="2026-12-17T17:59:11 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="eachComponentHasSeparatePersistedBatchAndExactStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:11 EET" name="eachComponentHasSeparatePersistedBatchAndExactStock" finished-at="2026-12-17T17:59:15 EET" duration-ms="3925" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- eachComponentHasSeparatePersistedBatchAndExactStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:15 EET" name="testTeardown" finished-at="2026-12-17T17:59:15 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:15 EET" name="testSetup" finished-at="2026-12-17T17:59:15 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="missingAndCrossResourceBatchNamesAreRejectedAtomically()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:15 EET" name="missingAndCrossResourceBatchNamesAreRejectedAtomically" finished-at="2026-12-17T17:59:24 EET" duration-ms="9762" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- missingAndCrossResourceBatchNamesAreRejectedAtomically -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:24 EET" name="testTeardown" finished-at="2026-12-17T17:59:24 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:24 EET" name="testSetup" finished-at="2026-12-17T17:59:24 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="readerCannotCreateComponentBatches()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:24 EET" name="readerCannotCreateComponentBatches" finished-at="2026-12-17T17:59:40 EET" duration-ms="15950" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- readerCannotCreateComponentBatches -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:40 EET" name="testTeardown" finished-at="2026-12-17T17:59:40 EET" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:40 EET" name="testSetup" finished-at="2026-12-17T17:59:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="updateAndDeleteKeepComponentBatchIdentityAndReverseStock()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:40 EET" name="updateAndDeleteKeepComponentBatchIdentityAndReverseStock" finished-at="2026-12-17T17:59:48 EET" duration-ms="7507" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- updateAndDeleteKeepComponentBatchIdentityAndReverseStock -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:48 EET" name="testTeardown" finished-at="2026-12-17T17:59:48 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T17:59:48 EET" name="cleanup" finished-at="2026-12-17T18:00:03 EET" duration-ms="14929" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T18:00:03 EET" name="classTeardown" finished-at="2026-12-17T18:00:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest@e9474f]" started-at="2026-12-17T18:00:32 EET" name="globalTeardown" finished-at="2026-12-17T18:00:33 EET" duration-ms="237" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.disassemble.DisassembleComponentBatchApiTest -->
+    </test> <!-- Disassemble component batches API -->
+  </suite> <!-- Розбір — партії складових -->
+</testng-results>

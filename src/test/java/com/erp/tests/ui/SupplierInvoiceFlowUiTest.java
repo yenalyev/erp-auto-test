@@ -409,13 +409,16 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         assertThat(page.getByText(name,new com.microsoft.playwright.Page.GetByTextOptions().setExact(true))).isVisible();
         ui.attachScreenshot("TC-SIF-UI-001 — reopened draft from registry");d.isolation();
     }
-    @Test @TestCaseId("TC-SIF-UI-002")
+    @Test(groups="supplier-invoice-preview") @TestCaseId("TC-SIF-UI-002")
     public void excelPreviewAndReceiveSaveInvoiceTogether() {
         arrange();var ui=new InvoiceImportPage(page).open();ui.upload(d.catalog.workbook(false,false),"invoice.xlsx");
         assertThat(ui.dialog()).isVisible();ui.source(d.catalog.control.getName());
+        assertThat(ui.field("date")).hasValue("2026-11-05");
+        assertThat(ui.field("number")).hasValue(d.marker());
         assertThat(ui.field("row-5-quantity")).hasValue("1234.5");
         ui.attachScreenshot("TC-SIF-UI-002 — Excel preview");ui.field("apply").click();
         assertThat(page.getByTestId("relocation-input-invoice")).isVisible();
+        assertThat(page.getByTestId("relocation-input-invoice-date")).hasValue("2026-11-05");
         page.getByTestId("relocation-input-invoice-service").click();
         page.getByTestId("relocation-input-invoice-service-"+d.service).click();
         // Current date for both receipt and document; Excel's historical date is still asserted in preview.
@@ -427,6 +430,8 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         long receipt=readId(r.text());d.catalog.trackRelocation(receipt);
         Long invoice=new com.google.gson.Gson().fromJson(r.text(),com.google.gson.JsonObject.class).get("supplierInvoiceId").getAsLong();d.track(invoice);
         var saved=d.get(invoice);
+        org.assertj.core.api.Assertions.assertThat(saved.jsonPath().getString("number")).isEqualTo(d.marker());
+        org.assertj.core.api.Assertions.assertThat(saved.jsonPath().getString("documentDate")).isEqualTo(d.today);
         org.assertj.core.api.Assertions.assertThat(saved.jsonPath().getString("status")).isEqualTo("CLOSED");
         org.assertj.core.api.Assertions.assertThat(saved.jsonPath().getString("lines[0].accResourceId")).isEqualTo(d.catalog.resource.getName());
         org.assertj.core.api.Assertions.assertThat(d.documents(receipt).jsonPath().getString("summary.status")).isEqualTo("COVERED");d.isolation();
@@ -450,16 +455,18 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
     }
     private static long readId(String body) { return new com.google.gson.Gson().fromJson(body,com.google.gson.JsonObject.class).get("id").getAsLong(); }
 
-    @Test @TestCaseId("TC-SIF-UI-004")
+    @Test(groups={"supplier-invoice-preview","supplier-invoice-equipment-preview"}) @TestCaseId("TC-SIF-UI-004")
     public void equipmentExcelShowsSerialsAndAccountingNamesBeforeConfirmation() {
         var ui=arrange();String name=d.marker()+" прилад";
-        d.equipmentReceipt(List.of(Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-seed","provider","FUND")),List.of(),null);
+        d.equipmentReceipt(List.of(Map.of("name",name,"categoryId",d.category(),"serialNumber",d.marker()+"-seed","provider","VOLUNTEER")),List.of(),null);
         page.navigate(com.erp.utils.config.ConfigProvider.getBaseUrl()+"/equipment/create");
         assertThat(page.getByTestId("equipment-create-import")).isVisible();
         page.getByTestId("equipment-create-import-file").setInputFiles(new FilePayload("equipment.xlsx",
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",d.equipmentWorkbook(name)));
         assertThat(page.getByTestId("equipment-create-import-notice")).isVisible();
         assertThat(page.getByTestId("equipment-create-invoice-number")).hasValue(d.marker()+"-ui-equipment");
+        assertThat(page.getByTestId("equipment-create-invoice-date")).hasText(
+                java.time.LocalDate.parse(d.today).format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy")));
         assertThat(page.locator("input[id^='accounting-name-']")).hasCount(2);
         for(int i=0;i<2;i++) assertThat(page.locator("input[id^='accounting-name-']").nth(i)).hasValue(name);
         assertThat(page.locator("input[value='"+d.marker()+"-S1']")).isVisible();
@@ -467,7 +474,7 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         ui.attachScreenshot("TC-SIF-UI-004 — equipment Excel preview before confirmation");
         page.getByTestId("equipment-create-invoice-service").click();
         page.getByTestId("equipment-create-invoice-service-"+d.service).click();
-        var providers=page.locator("[data-testid^='equipment-create-item-'][data-testid$='-provider-fund']");
+        var providers=page.locator("[data-testid^='equipment-create-item-'][data-testid$='-provider-volunteer']");
         org.assertj.core.api.Assertions.assertThat(providers.count()).isEqualTo(2);
         for(int i=0;i<2;i++) providers.nth(i).click();
         var r=page.waitForResponse(x->x.request().method().equals("POST")&&x.url().contains("/equipment/receipts"),
@@ -496,7 +503,7 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         d.catalog.trackRelocation(readId(r.text()));
         org.assertj.core.api.Assertions.assertThat(d.get(id).jsonPath().getString("status")).isEqualTo("CLOSED");d.isolation();
     }
-    @Test @TestCaseId("TC-SIF-UI-006")
+    @Test(groups="supplier-invoice-preview") @TestCaseId("TC-SIF-UI-006")
     public void controlEntryBlocksAnyDateDuplicateAndReturnsFromPreview() {
         var ui=arrange();
         var supplier=d.catalog.control;
@@ -524,7 +531,12 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         assertThat(ui.field("form-receipt-duplicates")).containsText("уже існує");
         assertThat(ui.field("form-enter")).isDisabled();
         ui.field("form-duplicate-preview-"+id).click();
-        assertThat(ui.field("preview-dialog")).isVisible();ui.attachScreenshot("TC-SIF-UI-006 — duplicate preview from control entry");
+        assertThat(ui.field("preview-dialog")).isVisible();
+        assertThat(ui.field("preview-dialog")).containsText(number);
+        assertThat(ui.field("preview-dialog")).containsText(supplier.getName());
+        assertThat(ui.field("preview-line-"+d.lineId(id))).containsText(d.catalog.resource.getName());
+        assertThat(ui.field("preview-open")).hasAttribute("href","/supplier-invoices/"+id);
+        ui.attachScreenshot("TC-SIF-UI-006 — loaded duplicate preview from control entry");
         ui.field("preview-back").click();
         assertThat(ui.field("form-dialog")).isVisible();assertThat(ui.field("form-number")).hasValue(number);
         ui.field("form-cancel").click();
@@ -565,7 +577,7 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
                         "quantity",1,"inventoryNumbers",List.of(),"serialNumbers",List.of(),"received",false));
         var kit=Map.of("serialNumber",d.marker()+"-KIT","invoiceLineIndex",0,"parts",parts);
         var card=Map.<String,Object>of("specificationId",template.jsonPath().getLong("id"),"specificationVersion",template.jsonPath().getLong("version"),
-                "templateAction","KEEP","provider","FUND","kits",List.of(kit));
+                "templateAction","KEEP","provider","VOLUNTEER","kits",List.of(kit));
         var invoice=d.receiptInvoice(d.marker()+"-ui-kit",List.of(Map.of("kind","EQUIPMENT","equipmentModelId",template.jsonPath().getLong("equipmentModelId"),"amount",1)));
         var received=d.equipmentReceipt(List.of(),List.of(card),invoice);
         long id=received.jsonPath().getLong("supplierInvoiceId"),kitId=received.jsonPath().getLong("kits[0].id");

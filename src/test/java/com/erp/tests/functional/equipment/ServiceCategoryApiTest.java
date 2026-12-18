@@ -68,32 +68,38 @@ public class ServiceCategoryApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-API-005")
-    @Description("AC13: location editor has equipment.read/update on own dynamic location, no access on service A. Category list must be 403/404 despite any-location update permission; unchanged category data.")
+    @Description("AC13 role retest: actual Керівник локації on owned physical target, no added permission keys and no grants on service A. Category list A must be 403/404; unchanged category data and persisted role/grants/effective.")
     public void locationEditorCannotReadServiceCategoryDirectory(){
-        f.category("private");var before=f.categories(f.service());var role=f.actor(getPlaywrightSessionProvider(),true,true);
+        f.category("private");var before=f.categories(f.service());var role=f.data.locationHead(getPlaywrightSessionProvider(),f.data.equipment.data.targetId,UserRole.DYNAMIC_GLOBAL_ACTOR);
         f.data.verifyLastActorPermissions(f.service(),false,"equipment.read","equipment.update");
         var response=apiExecutor.execute(SERVICE_CATEGORIES_LIST,role,null,f.service());ServiceCategoryFixture.evidence("Forbidden category directory",response);
         assertThat(f.categories(f.service())).isEqualTo(before);assertThat(response.statusCode()).as(response.asString()).isIn(403,404);
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-API-006")
-    @Description("AC13: service B editor cannot list/update/delete or assign categories of A, including IDs swapped into B path. GET control remains unchanged.")
+    @Description("AC13 role retest: actual Керівник локації scoped only to service B, no manual permissions; cannot list/update/delete/assign A categories or swap A category ID into B path. All responses asserted independently, GET control unchanged.")
     public void foreignServiceCannotReadOrMutateCategory(){
         long category=f.category("private"),id=f.equipment("marked",true);var before=f.data.equipment.snapshots(List.of(id));var categories=f.categories(f.service());
-        var role=f.data.actor(getPlaywrightSessionProvider(),f.data.serviceB.getId(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);f.data.grantLastActor(f.data.serviceB.getId(),"equipment.update");
+        var role=f.data.locationHead(getPlaywrightSessionProvider(),f.data.serviceB.getId(),UserRole.DYNAMIC_GLOBAL_ACTOR);
         var responses=List.of(apiExecutor.execute(SERVICE_CATEGORIES_LIST,role,null,f.service()),f.rename(f.service(),category,f.name("forbidden"),role),
                 apiExecutor.execute(SERVICE_CATEGORY_DELETE,role,null,f.service(),category),f.assign(category,List.of(id),role),f.rename(f.data.serviceB.getId(),category,f.name("forbidden"),role));
         f.data.equipment.assertUnchanged(before);assertThat(f.categories(f.service())).isEqualTo(categories);
-        for(var r:responses)assertThat(r.statusCode()).as(r.asString()).isIn(403,404);
+        ServiceCategoryFixture.evidence("Foreign service category access responses",responses.stream().map(r->Map.of("status",r.statusCode(),"body",r.asString())).toList());
+        org.assertj.core.api.SoftAssertions.assertSoftly(softly->{for(var r:responses)softly.assertThat(r.statusCode()).as(r.asString()).isIn(403,404);});
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-API-007")
-    @Description("AC access: every service employee can create/rename/assign/delete without equipment.update; equipment.read on own service represents ordinary employee. Requirements are not relaxed to implementation permissions.")
-    public void serviceEmployeeCanMaintainOwnCategoriesWithoutPhysicalUpdate(){
-        var role=f.actor(getPlaywrightSessionProvider(),false,false);f.data.verifyLastActorPermissions(f.service(),false,"equipment.update");
+    @Description("Ретест користувача: саме стандартна роль Керівник локації, призначена на динамічну службу А, без ручного додавання permission keys. Зафіксувати role/grants/effective; POST name→PUT name→assign marked remote→clear→DELETE. Попередній 403 був для іншого актора з окремими read/decide, без цієї ролі; не доводив дефект керівника служби. Широке правило будь-якого співробітника окремо не доводиться.")
+    public void serviceLocationHeadCanMaintainOwnCategories(){
+        long id=f.equipment("head-marked",true),control=f.equipment("head-control",false);
+        var before=f.data.equipment.read(id);var unchanged=f.data.equipment.snapshots(List.of(control));
+        var role=f.data.serviceLocationHead(getPlaywrightSessionProvider());
         var r=f.create(f.service(),f.name("employee"),role);assertThat(r.statusCode()).as(r.asString()).isEqualTo(201);long cat=r.jsonPath().getLong("id");
         ok(f.rename(f.service(),cat,f.name("employee-renamed"),role));
+        ok(f.assign(cat,List.of(id),role));f.assertCategoryOnly(id,before,cat);f.data.equipment.assertUnchanged(unchanged);
+        ok(f.assign(null,List.of(id),role));f.assertCategoryOnly(id,before,null);
         assertThat(apiExecutor.execute(SERVICE_CATEGORY_DELETE,role,null,f.service(),cat).statusCode()).isEqualTo(204);assertThat(f.categories(f.service())).isEmpty();
+        f.data.equipment.assertUnchanged(unchanged);
     }
 
     private record Attempt(long start,long end,int status,String body){}

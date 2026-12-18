@@ -17,6 +17,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class TransportRequestUiTest extends BaseUITest {
     private TransportRequestFixture f;
     private TransportRequestsPage ui;
+    private UserRole filterManager;
     @BeforeClass(alwaysRun=true) public void arrangeTransportUi(){f=new TransportRequestFixture(testContext,apiExecutor);f.prepare();}
     @AfterClass(alwaysRun=true) public void cleanupTransportUi(){if(f!=null)f.cleanup();}
     @BeforeMethod(alwaysRun=true) public void session(){injectSessionCookies(cachedSessionCookies(UserRole.ADMIN),sessionCookieDomain());if(f!=null&&f.from!=null)injectWorkspaceView(UserRole.ADMIN,f.from.getId());ui=new TransportRequestsPage(page);}
@@ -180,17 +181,62 @@ public class TransportRequestUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-TR-UI-011")
-    @Description("Відомий дефект: manager preload getLocations(size=100) обрізає довідник; UI пошук локальний і не знаходить чинну локацію поза першими100. Створити пізню за алфавітом owned location та її заявку, шукати в реальному фільтрі, очікувати доступну опцію.")
+    @Description("CPMA-6682: керівник логістики шукає повну назву активної локації поза першими 100 у Звідки, обирає її й бачить лише відповідну заявку. API q знаходить локацію; перевіряються пошук без збігів, скидання та незмінність заявок.")
     public void managerCanFilterLocationBeyondFirstHundred(){
-        var late=f.newRoot("яяя-"+f.marker+"-late");var body=f.body();body.put("from",place(late.getId()));var saved=f.create(body,UserRole.ADMIN);
-        var search=f.query(LOGISTICS_LOCATIONS,UserRole.ADMIN,Map.of("q",late.getName(),"size",100));ok(search);
+        verifyLateLocationFilter("from", "TC-TR-UI-011");
+    }
+
+    @Test @TestCaseId("TC-TR-UI-012")
+    @Description("CPMA-6682 регресія Куди: керівник логістики знаходить активну локацію поза першими 100, обирає й фільтрує заявку призначення. Контрольна заявка виключена; пошук без збігів і скидання не змінюють збережені заявки.")
+    public void managerCanFilterDestinationBeyondFirstHundred(){
+        verifyLateLocationFilter("to", "TC-TR-UI-012");
+    }
+
+    private void verifyLateLocationFilter(String side, String testId){
+        if(filterManager==null)filterManager=f.actor(getPlaywrightSessionProvider(),true,UserRole.DYNAMIC_GLOBAL_ACTOR);
+        browserContext.clearCookies();
+        injectSessionCookies(cachedSessionCookies(filterManager),sessionCookieDomain());
+        var late=f.newRoot("яяя-"+f.marker+"-late-"+side);
+        var body=f.body();body.put(side,place(late.getId()));var saved=f.create(body,UserRole.ADMIN);
+        var control=f.create();
+        var search=f.query(LOGISTICS_LOCATIONS,filterManager,Map.of("q",late.getName(),"size",100));ok(search);
         org.assertj.core.api.Assertions.assertThat(search.jsonPath().getList("id",Long.class)).contains(late.getId());
-        var preload=f.query(LOGISTICS_LOCATIONS,UserRole.ADMIN,Map.of("size",100));ok(preload);
+        var preload=f.query(LOGISTICS_LOCATIONS,filterManager,Map.of("size",100));ok(preload);
+        org.assertj.core.api.Assertions.assertThat(preload.jsonPath().getList("id",Long.class)).hasSize(100);
         org.assertj.core.api.Assertions.assertThat(preload.jsonPath().getList("id",Long.class)).doesNotContain(late.getId());
-        page.setViewportSize(1280,900);ui.manager();ui.testId("logistics-filter-from").click();ui.testId("logistics-filter-from-search").fill(late.getName());
-        ui.attachScreenshot("TC-TR-UI-011 — search for persisted location beyond preload");
-        assertThat(ui.testId("logistics-filter-from-option-"+late.getId())).isVisible();
-        ui.testId("logistics-filter-from-option-"+late.getId()).click();page.keyboard().press("Escape");
+        var query=f.query(LOGISTICS_LIST,filterManager,Map.of(side+"StorageId",late.getId(),"statuses","NEW","size",100));ok(query);
+        org.assertj.core.api.Assertions.assertThat(query.jsonPath().getList("content.id",Long.class)).containsExactly(id(saved));
+        var requests=new ArrayList<Map<String,Object>>();
+        page.onRequest(r->{if(r.url().contains(LOGISTICS_LOCATIONS.getPath()))requests.add(Map.of("method",r.method(),"url",r.url()));});
+        page.setViewportSize(1280,900);ui.manager();
+        ui.searchManagerLocation(side,"no-match-"+f.marker);
+        assertThat(page.getByText("Не знайдено",new Page.GetByTextOptions().setExact(true))).isVisible();
+        ui.attachScreenshot(testId+" — nonexistent location has no matches");
+        page.keyboard().press("Escape");
+        ui.searchManagerLocation(side,late.getName());
+        try {
+            assertThat(ui.testId("logistics-filter-"+side+"-option-"+late.getId())).isVisible();
+        } finally {
+            ui.attachScreenshot(testId+" — exact location search beyond first 100");
+            evidence(testId+" — actual browser location requests",requests);
+        }
+        ui.testId("logistics-filter-"+side+"-option-"+late.getId()).click();page.keyboard().press("Escape");
         assertThat(page.locator("[data-testid='logistics-row-"+id(saved)+"']:visible")).isVisible();
+        assertThat(ui.testId("logistics-row-"+id(control))).hasCount(0);
+        assertThat(ui.testId("logistics-filter-count")).hasText("Заявок: 1");
+        ui.attachScreenshot(testId+" — selected location excludes control request");
+        ui.searchManagerLocation(side,"no-match-"+f.marker);
+        page.keyboard().press("Escape");
+        // Search text alone must not clear or change the applied location.
+        assertThat(page.locator("[data-testid='logistics-row-"+id(saved)+"']:visible")).isVisible();
+        assertThat(ui.testId("logistics-row-"+id(control))).hasCount(0);
+        ui.testId("logistics-filter-reset").click();
+        assertThat(ui.testId("logistics-filter-reset")).hasCount(0);
+        org.assertj.core.api.Assertions.assertThat(page.url()).doesNotContain(side+"=");
+        ui.searchManagerLocation(side,late.getName());
+        assertThat(ui.testId("logistics-filter-"+side+"-option-"+late.getId())).isVisible();
+        ui.attachScreenshot(testId+" — location remains searchable after reset");
+        org.assertj.core.api.Assertions.assertThat(f.read(id(saved))).isEqualTo(saved);
+        org.assertj.core.api.Assertions.assertThat(f.read(id(control))).isEqualTo(control);
     }
 }

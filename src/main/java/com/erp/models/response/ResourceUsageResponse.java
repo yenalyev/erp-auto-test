@@ -15,6 +15,8 @@ public class ResourceUsageResponse {
     private ResourceResponse resource;
     private Double amount;
     private Double totalAmount;
+    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    private String batchNumber;
     private Boolean adjustableAmount;
     private com.erp.models.request.WeightSpec weightSpec;
 }
