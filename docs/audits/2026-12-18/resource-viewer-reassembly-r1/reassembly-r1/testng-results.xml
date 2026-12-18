@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="3" failed="2" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-18T12:39:23 EET" name="Surefire suite" finished-at="2026-12-18T12:43:39 EET" duration-ms="255632">
+    <groups>
+    </groups>
+    <test started-at="2026-12-18T12:39:23 EET" name="Surefire test" finished-at="2026-12-18T12:43:39 EET" duration-ms="255632">
+      <class name="com.erp.tests.ui.ResourceViewerDisassemblyUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:42:04 EET" name="baseTestClassSetup" finished-at="2026-12-18T12:42:46 EET" duration-ms="42288" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:42:46 EET" name="testSetup" finished-at="2026-12-18T12:42:46 EET" duration-ms="165" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="alternativeNumbersUiKeepsFractions()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:42:46 EET" name="alternativeNumbersUiKeepsFractions" finished-at="2026-12-18T12:42:59 EET" duration-ms="12649" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[B=2]
+Expecting actual:
+  "ДатаВідправникОтримувачГотова продукціяСкладові (Сировина)НакладнаСтатус
+18.12.2026rvw-dis-54b4dd2a-production-loc_1797590525676_T1rvw-dis-54b4dd2a-recipient-loc_1797590526049_T1
+rvw-dis-54b4dd2a-assembled-B_1797590542196_T1
+2 ШТ
+
+rvw-dis-54b4dd2a-original-A_1797590541851_T1
+≈ 1 шт
+З РОЗБОРУ
+↳ rvw-dis-54b4dd2a-P_1797590541148_T1
+4 шт
+↳ rvw-dis-54b4dd2a-Q_1797590541511_T1
+2 шт
+
+№200264
+В ДОРОЗІ"
+to contain:
+  "≈ 1,33333"
+at ResourceViewerDisassemblyUiTest.alternativeNumbersUiKeepsFractions(ResourceViewerDisassemblyUiTest.java:86)
+-- failure 2 --
+[B=4]
+Expecting actual:
+  "ДатаВідправникОтримувачГотова продукціяСкладові (Сировина)НакладнаСтатус
+18.12.2026rvw-dis-54b4dd2a-production-loc_1797590525676_T1rvw-dis-54b4dd2a-recipient-loc_1797590526049_T1
+rvw-dis-54b4dd2a-assembled-B_1797590542196_T1
+4 ШТ
+
+rvw-dis-54b4dd2a-original-A_1797590541851_T1
+≈ 3 шт
+З РОЗБОРУ
+↳ rvw-dis-54b4dd2a-P_1797590541148_T1
+8 шт
+↳ rvw-dis-54b4dd2a-Q_1797590541511_T1
+4 шт
+
+№200265
+В ДОРОЗІ"
+to contain:
+  "≈ 2,66667"
+at ResourceViewerDisassemblyUiTest.alternativeNumbersUiKeepsFractions(ResourceViewerDisassemblyUiTest.java:86)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError:
+Multiple Failures (2 failures)
+-- failure 1 --
+[B=2]
+Expecting actual:
+  "ДатаВідправникОтримувачГотова продукціяСкладові (Сировина)НакладнаСтатус
+18.12.2026rvw-dis-54b4dd2a-production-loc_1797590525676_T1rvw-dis-54b4dd2a-recipient-loc_1797590526049_T1
+rvw-dis-54b4dd2a-assembled-B_1797590542196_T1
+2 ШТ
+
+rvw-dis-54b4dd2a-original-A_1797590541851_T1
+≈ 1 шт
+З РОЗБОРУ
+↳ rvw-dis-54b4dd2a-P_1797590541148_T1
+4 шт
+↳ rvw-dis-54b4dd2a-Q_1797590541511_T1
+2 шт
+
+№200264
+В ДОРОЗІ"
+to contain:
+  "≈ 1,33333"
+at ResourceViewerDisassemblyUiTest.alternativeNumbersUiKeepsFractions(ResourceViewerDisassemblyUiTest.java:86)
+-- failure 2 --
+[B=4]
+Expecting actual:
+  "ДатаВідправникОтримувачГотова продукціяСкладові (Сировина)НакладнаСтатус
+18.12.2026rvw-dis-54b4dd2a-production-loc_1797590525676_T1rvw-dis-54b4dd2a-recipient-loc_1797590526049_T1
+rvw-dis-54b4dd2a-assembled-B_1797590542196_T1
+4 ШТ
+
+rvw-dis-54b4dd2a-original-A_1797590541851_T1
+≈ 3 шт
+З РОЗБОРУ
+↳ rvw-dis-54b4dd2a-P_1797590541148_T1
+8 шт
+↳ rvw-dis-54b4dd2a-Q_1797590541511_T1
+4 шт
+
+№200265
+В ДОРОЗІ"
+to contain:
+  "≈ 2,66667"
+at ResourceViewerDisassemblyUiTest.alternativeNumbersUiKeepsFractions(ResourceViewerDisassemblyUiTest.java:86)
+at com.erp.tests.ui.ResourceViewerDisassemblyUiTest.alternativeNumbersUiKeepsFractions(ResourceViewerDisassemblyUiTest.java:88)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- alternativeNumbersUiKeepsFractions -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:01 EET" name="uiTestTeardown" finished-at="2026-12-18T12:43:01 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:01 EET" name="testTeardown" finished-at="2026-12-18T12:43:01 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:01 EET" name="testSetup" finished-at="2026-12-18T12:43:01 EET" duration-ms="171" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reassembledProductShowsItsConstituents()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:01 EET" name="reassembledProductShowsItsConstituents" finished-at="2026-12-18T12:43:15 EET" duration-ms="14398" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reassembledProductShowsItsConstituents -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:17 EET" name="uiTestTeardown" finished-at="2026-12-18T12:43:17 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:17 EET" name="testTeardown" finished-at="2026-12-18T12:43:17 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupDisassembly()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:17 EET" name="cleanupDisassembly" finished-at="2026-12-18T12:43:39 EET" duration-ms="21785" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupDisassembly -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@4ed15347]" started-at="2026-12-18T12:43:39 EET" name="classTeardown" finished-at="2026-12-18T12:43:39 EET" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceViewerDisassemblyUiTest -->
+      <class name="com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:39:13 EET" name="globalSetup" finished-at="2026-12-18T12:39:23 EET" duration-ms="9690" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:39:23 EET" name="baseTestClassSetup" finished-at="2026-12-18T12:39:23 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:39:23 EET" name="setupFunctionalContext" finished-at="2026-12-18T12:39:23 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrangeDisassembly()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:39:23 EET" name="arrangeDisassembly" finished-at="2026-12-18T12:41:21 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="117410" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeDisassembly -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:21 EET" name="testSetup" finished-at="2026-12-18T12:41:21 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="alternativeNumbersExportKeepsFractions()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:21 EET" name="alternativeNumbersExportKeepsFractions" finished-at="2026-12-18T12:41:29 EET" duration-ms="7572" status="FAIL">
+          <exception class="org.assertj.core.error.AssertJMultipleFailuresError">
+            <message>
+              <![CDATA[
+Multiple Failures (2 failures)
+-- failure 1 --
+[B=2 invoice=200224]
+expected: 1.33333
+ but was: 1
+at ResourceViewerDisassemblyApiTest.alternativeNumbersExportKeepsFractions(ResourceViewerDisassemblyApiTest.java:288)
+-- failure 2 --
+[B=4 invoice=200225]
+expected: 2.66667
+ but was: 3
+at ResourceViewerDisassemblyApiTest.alternativeNumbersExportKeepsFractions(ResourceViewerDisassemblyApiTest.java:288)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.assertj.core.error.AssertJMultipleFailuresError:
+Multiple Failures (2 failures)
+-- failure 1 --
+[B=2 invoice=200224]
+expected: 1.33333
+ but was: 1
+at ResourceViewerDisassemblyApiTest.alternativeNumbersExportKeepsFractions(ResourceViewerDisassemblyApiTest.java:288)
+-- failure 2 --
+[B=4 invoice=200225]
+expected: 2.66667
+ but was: 3
+at ResourceViewerDisassemblyApiTest.alternativeNumbersExportKeepsFractions(ResourceViewerDisassemblyApiTest.java:288)
+at com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest.alternativeNumbersExportKeepsFractions(ResourceViewerDisassemblyApiTest.java:290)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:155)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.executeMulti(TestNGDirectoryTestSuite.java:169)
+at org.apache.maven.surefire.testng.TestNGDirectoryTestSuite.execute(TestNGDirectoryTestSuite.java:88)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:137)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.assertj.core.error.AssertJMultipleFailuresError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- alternativeNumbersExportKeepsFractions -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:29 EET" name="testTeardown" finished-at="2026-12-18T12:41:29 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:29 EET" name="testSetup" finished-at="2026-12-18T12:41:29 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="alternativeNumbersSeparatePrecisionFromDisplay()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:29 EET" name="alternativeNumbersSeparatePrecisionFromDisplay" finished-at="2026-12-18T12:41:34 EET" duration-ms="4999" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- alternativeNumbersSeparatePrecisionFromDisplay -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:34 EET" name="testTeardown" finished-at="2026-12-18T12:41:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:34 EET" name="testSetup" finished-at="2026-12-18T12:41:34 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="differentProductRetainsRecoveredConstituents()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:34 EET" name="differentProductRetainsRecoveredConstituents" finished-at="2026-12-18T12:41:41 EET" duration-ms="7728" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- differentProductRetainsRecoveredConstituents -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:41 EET" name="testTeardown" finished-at="2026-12-18T12:41:41 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupDisassembly()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:41:41 EET" name="cleanupDisassembly" finished-at="2026-12-18T12:42:04 EET" duration-ms="22674" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupDisassembly -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:42:04 EET" name="classTeardown" finished-at="2026-12-18T12:42:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1624775]" started-at="2026-12-18T12:43:39 EET" name="globalTeardown" finished-at="2026-12-18T12:43:39 EET" duration-ms="208" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

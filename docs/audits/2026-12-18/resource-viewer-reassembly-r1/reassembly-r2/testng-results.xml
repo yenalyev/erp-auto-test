@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-18T12:47:38 EET" name="Surefire suite" finished-at="2026-12-18T12:49:44 EET" duration-ms="126064">
+    <groups>
+    </groups>
+    <test started-at="2026-12-18T12:47:38 EET" name="Surefire test" finished-at="2026-12-18T12:49:44 EET" duration-ms="126064">
+      <class name="com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:47:28 EET" name="globalSetup" finished-at="2026-12-18T12:47:38 EET" duration-ms="9751" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:47:38 EET" name="baseTestClassSetup" finished-at="2026-12-18T12:47:38 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:47:38 EET" name="setupFunctionalContext" finished-at="2026-12-18T12:47:38 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrangeDisassembly()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:47:38 EET" name="arrangeDisassembly" finished-at="2026-12-18T12:48:51 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="73579" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeDisassembly -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:48:51 EET" name="testSetup" finished-at="2026-12-18T12:48:51 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="differentProductRetainsRecoveredConstituents()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:48:52 EET" name="differentProductRetainsRecoveredConstituents" finished-at="2026-12-18T12:49:00 EET" duration-ms="8504" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- differentProductRetainsRecoveredConstituents -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:49:00 EET" name="testTeardown" finished-at="2026-12-18T12:49:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:49:00 EET" name="testSetup" finished-at="2026-12-18T12:49:00 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="traceTwoDisassembliesWithNestedParts()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:49:00 EET" name="traceTwoDisassembliesWithNestedParts" finished-at="2026-12-18T12:49:05 EET" duration-ms="4836" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- traceTwoDisassembliesWithNestedParts -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:49:05 EET" name="testTeardown" finished-at="2026-12-18T12:49:05 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupDisassembly()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:49:05 EET" name="cleanupDisassembly" finished-at="2026-12-18T12:49:44 EET" duration-ms="38732" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupDisassembly -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:49:44 EET" name="classTeardown" finished-at="2026-12-18T12:49:44 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@1b0e9707]" started-at="2026-12-18T12:49:44 EET" name="globalTeardown" finished-at="2026-12-18T12:49:44 EET" duration-ms="224" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="5" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-18T11:49:54 EET" name="Resource Viewer disassembly tracking" finished-at="2026-12-18T11:52:02 EET" duration-ms="128161">
+    <groups>
+    </groups>
+    <test started-at="2026-12-18T11:49:54 EET" name="Disassembly tracking API and UI" finished-at="2026-12-18T11:52:02 EET" duration-ms="128161">
+      <class name="com.erp.tests.ui.ResourceViewerDisassemblyUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@6aa5974e]" started-at="2026-12-18T11:51:08 EET" name="baseTestClassSetup" finished-at="2026-12-18T11:51:36 EET" duration-ms="28574" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@6aa5974e]" started-at="2026-12-18T11:51:36 EET" name="testSetup" finished-at="2026-12-18T11:51:36 EET" duration-ms="167" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="searchAndDownloadRecoveredParts()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@6aa5974e]" started-at="2026-12-18T11:51:36 EET" name="searchAndDownloadRecoveredParts" finished-at="2026-12-18T11:51:46 EET" duration-ms="9338" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- searchAndDownloadRecoveredParts -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@6aa5974e]" started-at="2026-12-18T11:51:47 EET" name="uiTestTeardown" finished-at="2026-12-18T11:51:47 EET" duration-ms="13" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@6aa5974e]" started-at="2026-12-18T11:51:47 EET" name="testTeardown" finished-at="2026-12-18T11:51:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupDisassembly()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@6aa5974e]" started-at="2026-12-18T11:51:47 EET" name="cleanupDisassembly" finished-at="2026-12-18T11:52:02 EET" duration-ms="15418" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Resource Viewer disassembly cleanup]
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-69081136-part_1797587471848_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-69081136-rebuilt_1797587472702_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-69081136-part_1797587471848_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17361 (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"rvw-dis-69081136-part_1797587471848_T1\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17361?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17360 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17360?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError:
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17358 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17358?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17357 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17357?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Resource Viewer disassembly cleanup]
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-69081136-part_1797587471848_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-69081136-rebuilt_1797587472702_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-69081136-part_1797587471848_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17361 (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"rvw-dis-69081136-part_1797587471848_T1\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17361?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17360 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17360?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError:
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17358 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17358?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17357 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17357?storageId=19990 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.ResourceViewerDisassemblyFixture.cleanup(ResourceViewerDisassemblyFixture.java:169)
+at com.erp.tests.ui.ResourceViewerDisassemblyUiTest.cleanupDisassembly(ResourceViewerDisassemblyUiTest.java:38)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupDisassembly -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.ResourceViewerDisassemblyUiTest@6aa5974e]" started-at="2026-12-18T11:52:02 EET" name="classTeardown" finished-at="2026-12-18T11:52:02 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.ResourceViewerDisassemblyUiTest -->
+      <class name="com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:49:47 EET" name="globalSetup" finished-at="2026-12-18T11:49:54 EET" duration-ms="6977" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:49:54 EET" name="baseTestClassSetup" finished-at="2026-12-18T11:49:54 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:49:54 EET" name="setupFunctionalContext" finished-at="2026-12-18T11:49:54 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="arrangeDisassembly()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:49:54 EET" name="arrangeDisassembly" finished-at="2026-12-18T11:50:34 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="40038" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrangeDisassembly -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:34 EET" name="testSetup" finished-at="2026-12-18T11:50:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="anonymousCannotReadRecoveredComponent()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:35 EET" name="anonymousCannotReadRecoveredComponent" finished-at="2026-12-18T11:50:38 EET" duration-ms="3470" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anonymousCannotReadRecoveredComponent -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:38 EET" name="testTeardown" finished-at="2026-12-18T11:50:38 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:38 EET" name="testSetup" finished-at="2026-12-18T11:50:38 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="exportContainsRecoveredComponentAndExactAmount()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:38 EET" name="exportContainsRecoveredComponentAndExactAmount" finished-at="2026-12-18T11:50:43 EET" duration-ms="5041" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- exportContainsRecoveredComponentAndExactAmount -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:43 EET" name="testTeardown" finished-at="2026-12-18T11:50:43 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:43 EET" name="testSetup" finished-at="2026-12-18T11:50:43 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="recoveredPartsRemainTrackableAndIsolated()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:43 EET" name="recoveredPartsRemainTrackableAndIsolated" finished-at="2026-12-18T11:50:47 EET" duration-ms="4282" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- recoveredPartsRemainTrackableAndIsolated -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:47 EET" name="testTeardown" finished-at="2026-12-18T11:50:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:47 EET" name="testSetup" finished-at="2026-12-18T11:50:47 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="unrelatedTargetDoesNotLeakRecoveredParts()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:47 EET" name="unrelatedTargetDoesNotLeakRecoveredParts" finished-at="2026-12-18T11:50:51 EET" duration-ms="3449" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- unrelatedTargetDoesNotLeakRecoveredParts -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:51 EET" name="testTeardown" finished-at="2026-12-18T11:50:51 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupDisassembly()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:50:51 EET" name="cleanupDisassembly" finished-at="2026-12-18T11:51:08 EET" duration-ms="16771" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[[Resource Viewer disassembly cleanup]
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-955af673-part_1797587408001_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-955af673-rebuilt_1797587408815_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-955af673-part_1797587408001_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17356 (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"rvw-dis-955af673-part_1797587408001_T1\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17356?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17355 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17355?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError:
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17353 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17353?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17352 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17352?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400"]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: [Resource Viewer disassembly cleanup]
+Expecting empty but was: ["java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-955af673-part_1797587408001_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-955af673-rebuilt_1797587408815_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Delete relocation failed: 400 {"errors":[{"field":"state","messages":["Це переміщення вже не можна редагувати чи видалити"]},{"field":"items[0].amount","messages":["Недостатньо залишку ресурсу 'rvw-dis-955af673-part_1797587408001_T1' у отримувача для скасування переміщення"]}]}",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17356 (status=400, body={"errors":[{"field":null,"messages":["Неможливо відмінити виробництво — продукт \"rvw-dis-955af673-part_1797587408001_T1\" вже було частково або повністю використано з цієї партії"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17356?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17355 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17355?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.AssertionError:
+Expecting actual:
+  400
+to be between:
+  [200, 299]
+",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17353 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17353?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "java.lang.RuntimeException: Fixture setup critical failure: Delete production id=17352 (status=400, body={"errors":[{"field":null,"messages":["Запис виготовленої продукції не може бути видалений, бо це призведе до від'ємних значень на складі"]}]}, request=Request method: DELETE Request URI: https://dev.cukerochka.sbs/server/api/v1/productions/17352?storageId=19986 Proxy: <none> Request params: <none> Query params: <none> Form params: <none> Path params: <none> Headers: Accept=application/json, application/javascript, text/javascript, text/json Content-Type=application/json Cookies: <redacted> Multiparts: <none> Body: <none>)",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400",
+    "org.opentest4j.AssertionFailedError:
+expected: 200
+ but was: 400"]
+at com.erp.fixtures.ResourceViewerDisassemblyFixture.cleanup(ResourceViewerDisassemblyFixture.java:169)
+at com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest.cleanupDisassembly(ResourceViewerDisassemblyApiTest.java:35)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:71)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:400)
+at org.testng.internal.invokers.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:333)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassConfigurations(TestMethodWorker.java:238)
+at org.testng.internal.invokers.TestMethodWorker.invokeAfterClassMethods(TestMethodWorker.java:223)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:137)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupDisassembly -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:51:08 EET" name="classTeardown" finished-at="2026-12-18T11:51:08 EET" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest@7ca492d9]" started-at="2026-12-18T11:52:03 EET" name="globalTeardown" finished-at="2026-12-18T11:52:03 EET" duration-ms="310" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest -->
+    </test> <!-- Disassembly tracking API and UI -->
+  </suite> <!-- Resource Viewer disassembly tracking -->
+</testng-results>

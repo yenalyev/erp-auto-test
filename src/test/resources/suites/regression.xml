@@ -145,6 +145,7 @@
             <class name="com.erp.tests.functional.resource_viewer.ResourceViewerExportApiTest"/>
             <class name="com.erp.tests.functional.resource_viewer.ResourceViewerNamedListsApiTest"/>
             <class name="com.erp.tests.functional.resource_viewer.ResourceViewerInvoiceApiTest"/>
+            <class name="com.erp.tests.functional.resource_viewer.ResourceViewerDisassemblyApiTest"/>
             <class name="com.erp.tests.functional.resource_viewer.ResourceViewerPm414ApiTest"/>
         </classes>
     </test>
@@ -446,6 +447,7 @@
             <class name="com.erp.tests.ui.ResourceViewerUiTest"/>
             <class name="com.erp.tests.ui.ResourceViewerNamedListsUiTest"/>
             <class name="com.erp.tests.ui.ResourceViewerInvoiceUiTest"/>
+            <class name="com.erp.tests.ui.ResourceViewerDisassemblyUiTest"/>
         </classes>
     </test>
 

@@ -1,5 +1,13 @@
 ERP API Test Automation Framework
 
+**Відстеження ресурсів після розбору та повторного складання**:
+[фіча, сценарій користувача та критерії приймання](docs/REQ-RVW-DIS.md).
+Після `A → розбір на P/Q → виготовлення B → передача B` Resource Viewer показує
+відновлені складові B та первинну сировину з урахуванням фактичних партій.
+Основний сценарій перевірено на dev; округлення кількості предків у UI/Excel є погодженою поведінкою.
+[Результати, приклади та докази](docs/audits/2026-12-18/resource-viewer-reassembly-r1/report.md).
+Набір `resource-viewer-disassembly`, також у `resource-viewer` та `regression`.
+
 **Історія операцій — таби «Ресурси», «Обладнання»**:
 [документація, 12 AC та 23 UI-кейси](docs/REQ-OPER-HIST-TABS.md).
 Набір `operation-history-tabs`, також у `ui` та `regression`.
