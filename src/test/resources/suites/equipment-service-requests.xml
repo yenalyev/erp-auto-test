@@ -9,6 +9,7 @@
     </listeners>
     <test name="Service marking API and UI">
         <classes>
+            <class name="com.erp.tests.functional.notification.ServiceAutoSubscriptionTest"/>
             <class name="com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest"/>
             <class name="com.erp.tests.ui.EquipmentServiceRequestUiTest"/>
         </classes>

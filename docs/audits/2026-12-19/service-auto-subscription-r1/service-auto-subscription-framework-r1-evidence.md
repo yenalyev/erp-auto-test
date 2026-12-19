@@ -1,0 +1,1172 @@
+# service-auto-subscription-framework-r1-evidence
+
+```json
+{
+  "counts": {
+    "PASS": 193
+  },
+  "rows": [
+    {
+      "method": "emptyNewSuiteDoesNotImportOldPass",
+      "status": "PASS",
+      "durationMs": 16,
+      "message": ""
+    },
+    {
+      "method": "preservesExplicitRunnerId",
+      "status": "PASS",
+      "durationMs": 103,
+      "message": ""
+    },
+    {
+      "method": "scopedEmptySuiteStillFailsEvenWithForeignOutbox",
+      "status": "PASS",
+      "durationMs": 10,
+      "message": ""
+    },
+    {
+      "method": "sequentialSuitesUseDistinctIdsAndOnlyCurrentResults",
+      "status": "PASS",
+      "durationMs": 57,
+      "message": ""
+    },
+    {
+      "method": "businessUnitOwnerNeedsNoAdditionalGrant",
+      "status": "PASS",
+      "durationMs": 133,
+      "message": ""
+    },
+    {
+      "method": "catalogDefinesEveryBusinessRole",
+      "status": "PASS",
+      "durationMs": 11,
+      "message": ""
+    },
+    {
+      "method": "orderAdminMappingUsesExactDevRoleName",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "productionGroupDirectorUsesExactRole",
+      "status": "PASS",
+      "durationMs": 2,
+      "message": ""
+    },
+    {
+      "method": "projectOwnerMappingUsesGranularPermissions",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "regularActorsReceiveLocationHeadBeforeAdditionalRoles",
+      "status": "PASS",
+      "durationMs": 2,
+      "message": ""
+    },
+    {
+      "method": "resourceViewerMappingUsesGlobalTrackerRoleOnly",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "testCaseMetadataCarriesBusinessRoles",
+      "status": "PASS",
+      "durationMs": 16,
+      "message": ""
+    },
+    {
+      "method": "unitKomirnikMappingIsCentralized",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "deltaRejectsCancelledContributionAndChangesToUnrelatedGroups",
+      "status": "PASS",
+      "durationMs": 2356,
+      "message": ""
+    },
+    {
+      "method": "excelReadsIndependentBlocksAndRejectsCancelledAmountsInFormulas",
+      "status": "PASS",
+      "durationMs": 537,
+      "message": ""
+    },
+    {
+      "method": "snapshotsRejectMissingFieldsAndDuplicateRowsInsteadOfTreatingThemAsZero",
+      "status": "PASS",
+      "durationMs": 13,
+      "message": ""
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 4715,
+      "message": ""
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1425,
+      "message": ""
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1184,
+      "message": ""
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1093,
+      "message": ""
+    },
+    {
+      "method": "allRequestTypesRespectTheConfiguredTimeout",
+      "status": "PASS",
+      "durationMs": 1069,
+      "message": ""
+    },
+    {
+      "method": "enforcesBotGzipLimitOnDecodedBytes",
+      "status": "PASS",
+      "durationMs": 70,
+      "message": ""
+    },
+    {
+      "method": "masksEscapedJsonAndCaseInsensitiveHeaders",
+      "status": "PASS",
+      "durationMs": 5,
+      "message": ""
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 38,
+      "message": ""
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 41,
+      "message": ""
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 42,
+      "message": ""
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 34,
+      "message": ""
+    },
+    {
+      "method": "preservesJsonAndMultipartPayloads",
+      "status": "PASS",
+      "durationMs": 36,
+      "message": ""
+    },
+    {
+      "method": "preservesRepeatedFilePartsAndUkrainianFilenames",
+      "status": "PASS",
+      "durationMs": 77,
+      "message": ""
+    },
+    {
+      "method": "readsBotGzipResponseLargerThanTwentyMiB",
+      "status": "PASS",
+      "durationMs": 309,
+      "message": ""
+    },
+    {
+      "method": "readsBotRelocationsUsingPagedEndpointContract",
+      "status": "PASS",
+      "durationMs": 2167,
+      "message": ""
+    },
+    {
+      "method": "redactsArtifactsAndLogsWithoutChangingTheWire",
+      "status": "PASS",
+      "durationMs": 2255,
+      "message": ""
+    },
+    {
+      "method": "redactsArtifactsAndLogsWithoutChangingTheWire",
+      "status": "PASS",
+      "durationMs": 112,
+      "message": ""
+    },
+    {
+      "method": "connectionFailureKeepsItsOriginalCause",
+      "status": "PASS",
+      "durationMs": 6,
+      "message": ""
+    },
+    {
+      "method": "enabledHealthyIntegrationRuns",
+      "status": "PASS",
+      "durationMs": 7,
+      "message": ""
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 8,
+      "message": ""
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 4,
+      "message": ""
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 4,
+      "message": ""
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 5,
+      "message": ""
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 5,
+      "message": ""
+    },
+    {
+      "method": "enabledIntegrationFailuresNeverBecomeSkips",
+      "status": "PASS",
+      "durationMs": 4,
+      "message": ""
+    },
+    {
+      "method": "explicitlyDisabledIntegrationDoesNotProbe",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "htmlLoginPageIsAFailureForEveryJsonConsumer",
+      "status": "PASS",
+      "durationMs": 5,
+      "message": ""
+    },
+    {
+      "method": "acceptsCorrectRowsWithReorderedColumns",
+      "status": "PASS",
+      "durationMs": 501,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 34,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 40,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 58,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 49,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 60,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 38,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 34,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 49,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptedExport",
+      "status": "PASS",
+      "durationMs": 34,
+      "message": ""
+    },
+    {
+      "method": "acceptsDecimalsAndHeaderOnlyEmptyResult",
+      "status": "PASS",
+      "durationMs": 94,
+      "message": ""
+    },
+    {
+      "method": "acceptsGlobalExportAndChecksOwnedSubset",
+      "status": "PASS",
+      "durationMs": 82,
+      "message": ""
+    },
+    {
+      "method": "rejectsGlobalRowsOutsidePeriodEvenIfTheyAreNotOwned",
+      "status": "PASS",
+      "durationMs": 40,
+      "message": ""
+    },
+    {
+      "method": "rejectsMissingDuplicateForeignOrStaleRows",
+      "status": "PASS",
+      "durationMs": 249,
+      "message": ""
+    },
+    {
+      "method": "rejectsUnfilteredRowsInEmptyExport",
+      "status": "PASS",
+      "durationMs": 51,
+      "message": ""
+    },
+    {
+      "method": "existingSingleOutputRequestUsesCurrentWireFields",
+      "status": "PASS",
+      "durationMs": 42,
+      "message": ""
+    },
+    {
+      "method": "outputProjectionPreservesRunCountForExistingSingleOutputChecks",
+      "status": "PASS",
+      "durationMs": 31,
+      "message": ""
+    },
+    {
+      "method": "aggregatePermissionsUseGrantScopeToSeparateFullAndReadOnlyLocations",
+      "status": "PASS",
+      "durationMs": 12,
+      "message": ""
+    },
+    {
+      "method": "explicitLocationGrantIsAuthoritativeWhenAllowedStorageIdsLagsBehind",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "legacyPerLocationPermissionsRemainSupported",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "repeatedStockSeedingUsesDistinctNewExternalBatches",
+      "status": "PASS",
+      "durationMs": 16,
+      "message": ""
+    },
+    {
+      "method": "sendPreservesExistingBatchUuidAndRejectsMissingIdentity",
+      "status": "PASS",
+      "durationMs": 16,
+      "message": ""
+    },
+    {
+      "method": "writeOffPreservesDistinctUuidsForBatchesWithTheSameName",
+      "status": "PASS",
+      "durationMs": 44,
+      "message": ""
+    },
+    {
+      "method": "writeOffRejectsResponseThatLostBatchIdentity",
+      "status": "PASS",
+      "durationMs": 2,
+      "message": ""
+    },
+    {
+      "method": "createForExplicitLocationEnablesAndBindsOnlyThatLocation",
+      "status": "PASS",
+      "durationMs": 113,
+      "message": ""
+    },
+    {
+      "method": "createWithoutLocationsBindsRuntimePrimaryAndPreservesCallerRequest",
+      "status": "PASS",
+      "durationMs": 16,
+      "message": ""
+    },
+    {
+      "method": "editSnapshotRetainsIndependentWeightSpecsWithoutMutatingReadback",
+      "status": "PASS",
+      "durationMs": 71,
+      "message": ""
+    },
+    {
+      "method": "formPayloadOmitsDatabaseRowIdsAndKeepsBusinessValues",
+      "status": "PASS",
+      "durationMs": 22,
+      "message": ""
+    },
+    {
+      "method": "mapRequestsSerializeUsageWithoutInventoryFields",
+      "status": "PASS",
+      "durationMs": 11,
+      "message": ""
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 198,
+      "message": ""
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 33,
+      "message": ""
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 22,
+      "message": ""
+    },
+    {
+      "method": "mutationStillRejectsBrokenBusinessFields",
+      "status": "PASS",
+      "durationMs": 30,
+      "message": ""
+    },
+    {
+      "method": "readsStillRequirePopulatedMetadata",
+      "status": "PASS",
+      "durationMs": 24,
+      "message": ""
+    },
+    {
+      "method": "updateAcceptsResourceReferences",
+      "status": "PASS",
+      "durationMs": 30,
+      "message": ""
+    },
+    {
+      "method": "doesNotRetryFastCallbackRejection",
+      "status": "PASS",
+      "durationMs": 1598,
+      "message": ""
+    },
+    {
+      "method": "doesNotRetrySlowCallbackRejectionOutsideLocalParallelProfile",
+      "status": "PASS",
+      "durationMs": 5373,
+      "message": ""
+    },
+    {
+      "method": "preservesOAuthErrorWhenSecondCallbackAlsoFails",
+      "status": "PASS",
+      "durationMs": 11146,
+      "message": ""
+    },
+    {
+      "method": "restartsLocalAuthorizationWithNewCookiesAndCodeAfterSlowCallbackError",
+      "status": "PASS",
+      "durationMs": 5921,
+      "message": ""
+    },
+    {
+      "method": "endpointMappingPreservesKitSpecifications",
+      "status": "PASS",
+      "durationMs": 23,
+      "message": ""
+    },
+    {
+      "method": "groupFixtureReadsUnitsFromTheCreationEnvelope",
+      "status": "PASS",
+      "durationMs": 32,
+      "message": ""
+    },
+    {
+      "method": "groupFixtureReadsUnitsFromTheCreationEnvelope",
+      "status": "PASS",
+      "durationMs": 19,
+      "message": ""
+    },
+    {
+      "method": "groupFixtureReadsUnitsFromTheCreationEnvelope",
+      "status": "PASS",
+      "durationMs": 22,
+      "message": ""
+    },
+    {
+      "method": "groupFixtureStillChecksTheRequestedCount",
+      "status": "PASS",
+      "durationMs": 22,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 11,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 0,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 8,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 9,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 11,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 10,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 15,
+      "message": ""
+    },
+    {
+      "method": "rejectsMalformedCreationResponses",
+      "status": "PASS",
+      "durationMs": 13,
+      "message": ""
+    },
+    {
+      "method": "singleFixtureReadsTheCreatedUnit",
+      "status": "PASS",
+      "durationMs": 14,
+      "message": ""
+    },
+    {
+      "method": "explicitActorBindingSurvives401WithoutProvisioningDefaultUsers",
+      "status": "PASS",
+      "durationMs": 10,
+      "message": ""
+    },
+    {
+      "method": "failedCreationIsNotCachedAsAUsableIdentity",
+      "status": "PASS",
+      "durationMs": 14,
+      "message": ""
+    },
+    {
+      "method": "legacyOverridesCannotSelectStandUsersOrLocations",
+      "status": "PASS",
+      "durationMs": 23,
+      "message": ""
+    },
+    {
+      "method": "locationProvisioningUsesAdminResponsesAndTracksEveryCreatedLocation",
+      "status": "PASS",
+      "durationMs": 1772,
+      "message": ""
+    },
+    {
+      "method": "missingSetupFailsBeforeAnyStandFallback",
+      "status": "PASS",
+      "durationMs": 6,
+      "message": ""
+    },
+    {
+      "method": "newSuiteDoesNotReusePreviousUsersOrLocationIds",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "packagedProfilesContainOnlyAdminApplicationCredentials",
+      "status": "PASS",
+      "durationMs": 11,
+      "message": ""
+    },
+    {
+      "method": "repeatedAndConcurrentAccessCreatesOneIdentityPerSlot",
+      "status": "PASS",
+      "durationMs": 7,
+      "message": ""
+    },
+    {
+      "method": "acceptsExactWorkbook",
+      "status": "PASS",
+      "durationMs": 116,
+      "message": ""
+    },
+    {
+      "method": "rejectsForeignMaterials",
+      "status": "PASS",
+      "durationMs": 58,
+      "message": ""
+    },
+    {
+      "method": "rejectsForeignProducts",
+      "status": "PASS",
+      "durationMs": 100,
+      "message": ""
+    },
+    {
+      "method": "rejectsMissingPerUnitHeader",
+      "status": "PASS",
+      "durationMs": 80,
+      "message": ""
+    },
+    {
+      "method": "rejectsTextInsteadOfNumber",
+      "status": "PASS",
+      "durationMs": 60,
+      "message": ""
+    },
+    {
+      "method": "rejectsUnmultipliedQuantity",
+      "status": "PASS",
+      "durationMs": 43,
+      "message": ""
+    },
+    {
+      "method": "rejectsWrongDescription",
+      "status": "PASS",
+      "durationMs": 43,
+      "message": ""
+    },
+    {
+      "method": "battalionParentPoolUsesGeneratedLocations",
+      "status": "PASS",
+      "durationMs": 51,
+      "message": ""
+    },
+    {
+      "method": "battalionUnitProfileDefinesLocationWithoutMilitaryType",
+      "status": "PASS",
+      "durationMs": 20,
+      "message": ""
+    },
+    {
+      "method": "tsukProfilesUseSharedParentPool",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "allRunnableErpTestsAreRegisteredInRegressionSuite",
+      "status": "PASS",
+      "durationMs": 296,
+      "message": ""
+    },
+    {
+      "method": "compositeUsesEachPartMultiplierAndOneInitiator",
+      "status": "PASS",
+      "durationMs": 41,
+      "message": ""
+    },
+    {
+      "method": "pmTakesPriorityOverItsSbsParent",
+      "status": "PASS",
+      "durationMs": 4,
+      "message": ""
+    },
+    {
+      "method": "sbsIncludesDirectChildrenAndLeavesGrandchildrenAndUnknownOutside",
+      "status": "PASS",
+      "durationMs": 5,
+      "message": ""
+    },
+    {
+      "method": "simpleUsesIdMappingAndIgnoresNameOnlyAliases",
+      "status": "PASS",
+      "durationMs": 4,
+      "message": ""
+    },
+    {
+      "method": "utcBoundaryUsesKyivCalendarDateInSummerAndWinter",
+      "status": "PASS",
+      "durationMs": 9,
+      "message": ""
+    },
+    {
+      "method": "zeroAndNullResourceMappingsDoNotCreatePhantomUsage",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "acceptsDecimalsZeroesAndSeparateUnits",
+      "status": "PASS",
+      "durationMs": 155,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageIsIndependentOfLiveStock",
+      "status": "PASS",
+      "durationMs": 176,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 173,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 136,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 185,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 194,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 144,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 129,
+      "message": ""
+    },
+    {
+      "method": "primaryUsageRejectsIncorrectCells",
+      "status": "PASS",
+      "durationMs": 115,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 90,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 83,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 117,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 108,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 72,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 93,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 94,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 111,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 100,
+      "message": ""
+    },
+    {
+      "method": "rejectsBrokenExport",
+      "status": "PASS",
+      "durationMs": 99,
+      "message": ""
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 15,
+      "message": ""
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 0,
+      "message": ""
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 11,
+      "message": ""
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 3,
+      "message": ""
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 1,
+      "message": ""
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 34,
+      "message": ""
+    },
+    {
+      "method": "failuresCannotBecomeZeroStock",
+      "status": "PASS",
+      "durationMs": 18,
+      "message": ""
+    },
+    {
+      "method": "missingResponseIsAnError",
+      "status": "PASS",
+      "durationMs": 18,
+      "message": ""
+    },
+    {
+      "method": "validEmptyPageRepresentsZeroStock",
+      "status": "PASS",
+      "durationMs": 46,
+      "message": ""
+    },
+    {
+      "method": "numericCountCannotHideTextAmountInAnyRow",
+      "status": "PASS",
+      "durationMs": 1716,
+      "message": ""
+    },
+    {
+      "method": "readsTwoReportMetricsByHeaderEvenWhenTheirColumnsAreReordered",
+      "status": "PASS",
+      "durationMs": 95,
+      "message": ""
+    },
+    {
+      "method": "resourceExportRejectsDuplicateAcrossPageBoundaryEvenWhenCountIsCorrect",
+      "status": "PASS",
+      "durationMs": 783,
+      "message": ""
+    },
+    {
+      "method": "selectsNamedColumnAndChecksEveryAmount",
+      "status": "PASS",
+      "durationMs": 56,
+      "message": ""
+    },
+    {
+      "method": "acceptsAgreedSixColumnsWithoutBatchOrTechMap",
+      "status": "PASS",
+      "durationMs": 91,
+      "message": ""
+    },
+    {
+      "method": "acceptsOptionalColumnsAlongsideRequiredBusinessData",
+      "status": "PASS",
+      "durationMs": 46,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 33,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 39,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 42,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 44,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 42,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 37,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 36,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 37,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 46,
+      "message": ""
+    },
+    {
+      "method": "rejectsCorruptOrUnfilteredExport",
+      "status": "PASS",
+      "durationMs": 40,
+      "message": ""
+    },
+    {
+      "method": "mapsContainerEnvironmentWithoutOverridingCliProperties",
+      "status": "PASS",
+      "durationMs": 4,
+      "message": ""
+    },
+    {
+      "method": "firstTestCreatesTwoStoragesThatCannotBeArchivedYet",
+      "status": "PASS",
+      "durationMs": 50,
+      "message": ""
+    },
+    {
+      "method": "secondTestCreatesTwoStoragesThatCanBeArchived",
+      "status": "PASS",
+      "durationMs": 44,
+      "message": ""
+    },
+    {
+      "method": "cleanupCannotClaimAnExistingStorageOrTouchItsStock",
+      "status": "PASS",
+      "durationMs": 29,
+      "message": ""
+    },
+    {
+      "method": "concurrentRegistrationsAreRetainedAndMalformedCreatesCannotClaimOwnership",
+      "status": "PASS",
+      "durationMs": 681,
+      "message": ""
+    },
+    {
+      "method": "holdCleanupSkipsForeignOrdersAndFindsOwnedOrdersBeyondFirstPage",
+      "status": "PASS",
+      "durationMs": 348,
+      "message": ""
+    },
+    {
+      "method": "onlySuccessfulCreatesConferOwnershipAcrossExecutors",
+      "status": "PASS",
+      "durationMs": 44,
+      "message": ""
+    },
+    {
+      "method": "overriddenAfterMethodDefersFailedArchivesUntilTheClassRetry",
+      "status": "PASS",
+      "durationMs": 246,
+      "message": ""
+    },
+    {
+      "method": "prefixPurgeCannotDeleteOtherRunsIdenticallyNamedRegions",
+      "status": "PASS",
+      "durationMs": 95,
+      "message": ""
+    },
+    {
+      "method": "queryParameterExecutionAlsoTracksSuccessfulCreates",
+      "status": "PASS",
+      "durationMs": 77,
+      "message": ""
+    },
+    {
+      "method": "rawDeleteAndUnarchiveUpdatePendingCleanupWithoutLosingOwnership",
+      "status": "PASS",
+      "durationMs": 55,
+      "message": ""
+    },
+    {
+      "method": "regionCleanupRetainsFailuresAndDoesNotNeedCatalogSearch",
+      "status": "PASS",
+      "durationMs": 77,
+      "message": ""
+    },
+    {
+      "method": "storageSweepUsesRegisteredIdsAndRetriesFailures",
+      "status": "PASS",
+      "durationMs": 32,
+      "message": ""
+    },
+    {
+      "method": "trackedCleanupArchivesChildBeforeItsParent",
+      "status": "PASS",
+      "durationMs": 68,
+      "message": ""
+    },
+    {
+      "method": "visibilityPurgeLeavesForeignMembershipsAndGrantsUntouched",
+      "status": "PASS",
+      "durationMs": 97,
+      "message": ""
+    },
+    {
+      "method": "concurrentAppendsProduceCompleteRecords",
+      "status": "PASS",
+      "durationMs": 1188,
+      "message": ""
+    },
+    {
+      "method": "defaultPathsAreIsolatedByRunId",
+      "status": "PASS",
+      "durationMs": 39,
+      "message": ""
+    },
+    {
+      "method": "deliveryMarkerBelongsToItsRun",
+      "status": "PASS",
+      "durationMs": 64,
+      "message": ""
+    },
+    {
+      "method": "filtersForeignAndLegacyResultsWhenAnExplicitPathIsReused",
+      "status": "PASS",
+      "durationMs": 44,
+      "message": ""
+    },
+    {
+      "method": "roundTripsControlCharactersAndRecoversCompleteRecords",
+      "status": "PASS",
+      "durationMs": 36,
+      "message": ""
+    },
+    {
+      "method": "runnerCanForwardResultRowsToStrictTcmDto",
+      "status": "PASS",
+      "durationMs": 177,
+      "message": ""
+    },
+    {
+      "method": "acceptsExactDecimalAndEmptyWorkbooks",
+      "status": "PASS",
+      "durationMs": 94,
+      "message": ""
+    },
+    {
+      "method": "comparesReasonAndOptionalNotesIndependently",
+      "status": "PASS",
+      "durationMs": 70,
+      "message": ""
+    },
+    {
+      "method": "rejectsMissingAndDuplicateOperations",
+      "status": "PASS",
+      "durationMs": 71,
+      "message": ""
+    },
+    {
+      "method": "rejectsTextInsteadOfNumericAmount",
+      "status": "PASS",
+      "durationMs": 44,
+      "message": ""
+    },
+    {
+      "method": "rejectsWrongDecimalAndForeignResource",
+      "status": "PASS",
+      "durationMs": 67,
+      "message": ""
+    },
+    {
+      "method": "requiresExactColumnNamesAndOrder",
+      "status": "PASS",
+      "durationMs": 59,
+      "message": ""
+    }
+  ],
+  "configurationFailures": [],
+  "cleanupHooks": [],
+  "cleanupReadback": []
+}
+```

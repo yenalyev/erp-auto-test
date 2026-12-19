@@ -556,7 +556,17 @@ public class UserFixture extends BaseFixture {
     public UserModelResponse createLoginCapableTestUser(UserRequest request,
                                                        PlaywrightSessionProvider playwright,
                                                        String permanentPassword) {
+        return createLoginCapableTestUser(request, playwright, permanentPassword, user -> { });
+    }
+
+    /** Allows the real create-profile -> grant-access -> first-login flow without a prior login. */
+    public UserModelResponse createLoginCapableTestUser(UserRequest request,
+                                                       PlaywrightSessionProvider playwright,
+                                                       String permanentPassword,
+                                                       java.util.function.Consumer<UserModelResponse> beforeFirstLogin) {
         OneTimeUserCredentialsResponse credentials = createTrackedUser(request);
+        UserModelResponse user = waitForUser(UserRole.ADMIN, credentials.getUserId());
+        beforeFirstLogin.accept(user);
         playwright.bootstrapPermanentPassword(request.getUsername(), credentials.getPassword(), permanentPassword);
         return waitForUser(UserRole.ADMIN, credentials.getUserId());
     }

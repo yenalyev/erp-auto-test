@@ -1,5 +1,5 @@
 param([string]$RunId='equipment-service-requests-r1',
-      [ValidateSet('equipment-service-requests','framework')][string]$Suite='equipment-service-requests',
+      [ValidateSet('equipment-service-requests','service-auto-subscription','framework')][string]$Suite='equipment-service-requests',
       [string]$Test)
 $ErrorActionPreference='Stop'
 $repoRoot=Split-Path -Parent $PSScriptRoot
