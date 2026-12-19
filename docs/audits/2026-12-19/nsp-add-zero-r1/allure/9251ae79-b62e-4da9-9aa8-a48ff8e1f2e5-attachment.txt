@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=528
+Content-Type=application/json
+Date=Sat, 19 Dec 2026 09:07:23 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"storageId":20209,"state":"CLOSED","inventoryId":9314,"reason":"PARTIAL_RECOUNT","diff":[],"events":[{"id":27769,"type":"REQUESTED","createdAt":"2026-12-19T09:07:22.312575Z","createdBy":"vector","comment":"automation inventory request","changes":null},{"id":27770,"type":"OPENED","createdAt":"2026-12-19T09:07:22.602855Z","createdBy":"vector","comment":"automation inventory approval","changes":null},{"id":27771,"type":"COMPLETED","createdAt":"2026-12-19T09:07:23.313831Z","createdBy":"vector","comment":null,"changes":null}]}

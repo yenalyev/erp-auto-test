@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=1594
+Content-Type=application/json
+Date=Sat, 19 Dec 2026 09:04:47 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"content":[{"id":23947,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":19055,"imagePath":null,"name":"nsp-stock-45465eb8-zero_1797671069249_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-19T09:04:29.549866Z"},"amount":0.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":2},{"id":23945,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":19053,"imagePath":null,"name":"nsp-stock-45465eb8-positive_1797671068094_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-19T09:04:28.409458Z"},"amount":3.00000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":1},{"id":23946,"resource":{"accountingReconciliations":null,"active":true,"assetCategory":"REGULAR","category":{"id":1,"name":"Ресурс"},"id":19054,"imagePath":null,"name":"nsp-stock-45465eb8-fraction_1797671068693_T3","nonSeries":false,"notes":null,"properties":[],"resourceFaitaAlias":null,"responsibleUnit":"NONE","unit":{"id":1,"name":"штуки","shortName":"шт","active":true},"updatedAt":"2026-12-19T09:04:29.008579Z"},"amount":0.25000,"bookedAmount":0,"weight":0,"alertLimit":null,"version":1}],"page":{"size":500,"number":0,"totalElements":3,"totalPages":1}}

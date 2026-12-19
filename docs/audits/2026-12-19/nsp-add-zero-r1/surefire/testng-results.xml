@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-19T11:04:11 EET" name="Non-Series Stock Options" finished-at="2026-12-19T11:07:47 EET" duration-ms="215763">
+    <groups>
+    </groups>
+    <test started-at="2026-12-19T11:04:11 EET" name="Stock source API and real create/edit forms" finished-at="2026-12-19T11:07:47 EET" duration-ms="215763">
+      <class name="com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:00 EET" name="globalSetup" finished-at="2026-12-19T11:04:11 EET" duration-ms="10599" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:11 EET" name="baseTestClassSetup" finished-at="2026-12-19T11:04:11 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:11 EET" name="setupFunctionalContext" finished-at="2026-12-19T11:04:11 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="prepareStockData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:11 EET" name="prepareStockData" finished-at="2026-12-19T11:04:54 EET" depends-on-methods="com.erp.tests.BaseTest.baseTestClassSetup" duration-ms="42645" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareStockData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:54 EET" name="testSetup" finished-at="2026-12-19T11:04:54 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="formSourceKeepsExactLocalQuantitiesAndIsolation()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:54 EET" name="formSourceKeepsExactLocalQuantitiesAndIsolation" finished-at="2026-12-19T11:04:56 EET" duration-ms="2394" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- formSourceKeepsExactLocalQuantitiesAndIsolation -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:56 EET" name="testTeardown" finished-at="2026-12-19T11:04:56 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupStockData()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:04:56 EET" name="cleanupStockData" finished-at="2026-12-19T11:05:28 EET" duration-ms="31443" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupStockData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:05:28 EET" name="classTeardown" finished-at="2026-12-19T11:05:28 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest@4cc01c7f]" started-at="2026-12-19T11:07:47 EET" name="globalTeardown" finished-at="2026-12-19T11:07:47 EET" duration-ms="154" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.non_series_production.NonSeriesStockOptionsApiTest -->
+      <class name="com.erp.tests.ui.NonSeriesStockOptionsUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:05:28 EET" name="baseTestClassSetup" finished-at="2026-12-19T11:05:28 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="prepareOptionsData()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:05:28 EET" name="prepareOptionsData" finished-at="2026-12-19T11:05:49 EET" depends-on-methods="com.erp.tests.ui.BaseUITest.baseTestClassSetup" duration-ms="21202" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- prepareOptionsData -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:05:49 EET" name="testSetup" finished-at="2026-12-19T11:05:49 EET" duration-ms="87" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editAddsOnlyPositiveLocalStockWithoutLosingPreviousUsage()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:05:49 EET" name="editAddsOnlyPositiveLocalStockWithoutLosingPreviousUsage" finished-at="2026-12-19T11:06:08 EET" duration-ms="18803" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editAddsOnlyPositiveLocalStockWithoutLosingPreviousUsage -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:08 EET" name="uiTestTeardown" finished-at="2026-12-19T11:06:08 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:08 EET" name="testTeardown" finished-at="2026-12-19T11:06:08 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:08 EET" name="testSetup" finished-at="2026-12-19T11:06:08 EET" duration-ms="101" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editHasNoAddOptionsWhenAllLocalStockIsConsumed()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:08 EET" name="editHasNoAddOptionsWhenAllLocalStockIsConsumed" finished-at="2026-12-19T11:06:17 EET" duration-ms="8566" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editHasNoAddOptionsWhenAllLocalStockIsConsumed -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:17 EET" name="uiTestTeardown" finished-at="2026-12-19T11:06:17 EET" duration-ms="7" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:17 EET" name="testTeardown" finished-at="2026-12-19T11:06:17 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:17 EET" name="testSetup" finished-at="2026-12-19T11:06:17 EET" duration-ms="93" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editKeepsPreviouslyConsumedMaterialAtZeroStock()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:17 EET" name="editKeepsPreviouslyConsumedMaterialAtZeroStock" finished-at="2026-12-19T11:06:25 EET" duration-ms="7896" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editKeepsPreviouslyConsumedMaterialAtZeroStock -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:25 EET" name="uiTestTeardown" finished-at="2026-12-19T11:06:25 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:25 EET" name="testTeardown" finished-at="2026-12-19T11:06:25 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:25 EET" name="testSetup" finished-at="2026-12-19T11:06:25 EET" duration-ms="90" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="editValidatesCurrentStockPlusPreviouslyConsumedQuantity()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:25 EET" name="editValidatesCurrentStockPlusPreviouslyConsumedQuantity" finished-at="2026-12-19T11:06:34 EET" duration-ms="8625" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- editValidatesCurrentStockPlusPreviouslyConsumedQuantity -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:34 EET" name="uiTestTeardown" finished-at="2026-12-19T11:06:34 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:34 EET" name="testTeardown" finished-at="2026-12-19T11:06:34 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:34 EET" name="testSetup" finished-at="2026-12-19T11:06:34 EET" duration-ms="84" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="listsOnlyNonZeroLocalStockIncludingFractions()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:34 EET" name="listsOnlyNonZeroLocalStockIncludingFractions" finished-at="2026-12-19T11:06:40 EET" duration-ms="6308" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- listsOnlyNonZeroLocalStockIncludingFractions -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:40 EET" name="uiTestTeardown" finished-at="2026-12-19T11:06:40 EET" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:40 EET" name="testTeardown" finished-at="2026-12-19T11:06:40 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:40 EET" name="testSetup" finished-at="2026-12-19T11:06:40 EET" duration-ms="86" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="reopeningReflectsStockTransitions()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:40 EET" name="reopeningReflectsStockTransitions" finished-at="2026-12-19T11:06:56 EET" duration-ms="16139" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- reopeningReflectsStockTransitions -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:57 EET" name="uiTestTeardown" finished-at="2026-12-19T11:06:57 EET" duration-ms="5" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:57 EET" name="testTeardown" finished-at="2026-12-19T11:06:57 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:57 EET" name="testSetup" finished-at="2026-12-19T11:06:57 EET" duration-ms="94" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method signature="switchingLocationsDoesNotLeakOptionsIntoEmptyLocation()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:06:57 EET" name="switchingLocationsDoesNotLeakOptionsIntoEmptyLocation" finished-at="2026-12-19T11:07:15 EET" duration-ms="18155" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- switchingLocationsDoesNotLeakOptionsIntoEmptyLocation -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:07:15 EET" name="uiTestTeardown" finished-at="2026-12-19T11:07:15 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:07:15 EET" name="testTeardown" finished-at="2026-12-19T11:07:15 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="cleanupOptionsData()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:07:15 EET" name="cleanupOptionsData" finished-at="2026-12-19T11:07:47 EET" duration-ms="31626" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanupOptionsData -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.NonSeriesStockOptionsUiTest@5d5c41e5]" started-at="2026-12-19T11:07:47 EET" name="classTeardown" finished-at="2026-12-19T11:07:47 EET" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.NonSeriesStockOptionsUiTest -->
+    </test> <!-- Stock source API and real create/edit forms -->
+  </suite> <!-- Non-Series Stock Options -->
+</testng-results>

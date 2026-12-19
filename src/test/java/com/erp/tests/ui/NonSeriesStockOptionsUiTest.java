@@ -184,13 +184,17 @@ public class NonSeriesStockOptionsUiTest extends BaseUITest {
             assertThat(before.values()).allSatisfy(amount -> assertThat(amount).isZero());
             var form = openEdit(id).openResourceOptions();
             form.attachScreenshot("TC-NSP-STOCK-UI-006 — жодного додатного залишку для додавання");
-            form.assertResourceOptions(List.of());
-            for (var resource : List.of(fixture.positive, fixture.fractional)) {
-                form.searchResourceOptions(resource.getName()).assertResourceOptions(List.of());
+            var checks = new org.assertj.core.api.SoftAssertions();
+            checks.check(() -> form.assertResourceOptions(List.of()));
+            for (var resource : List.of(fixture.positive, fixture.fractional, fixture.zero)) {
+                form.searchResourceOptions(resource.getName());
+                form.attachScreenshot("TC-NSP-STOCK-UI-006 — пошук нульового ресурсу " + resource.getName());
+                checks.check(() -> form.assertResourceOptions(List.of()));
             }
             fixture.assertUsage(id, Map.of(fixture.positive.getId(), 3.0, fixture.fractional.getId(), 0.25));
             assertThat(fixture.snapshot(fixture.location.getId())).isEqualTo(before);
             assertThat(fixture.snapshot(fixture.control.getId())).isEqualTo(control);
+            checks.assertAll();
         } finally {
             fixture.deleteProductions();
         }

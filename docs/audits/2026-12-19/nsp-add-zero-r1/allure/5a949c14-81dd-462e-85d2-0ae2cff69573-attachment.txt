@@ -1,0 +1,46 @@
+Request method:	POST
+Request URI:	https://dev.cukerochka.sbs/server/api/v1/non-series-production
+Proxy:			<none>
+Request params:	<none>
+Query params:	<none>
+Form params:	<none>
+Path params:	<none>
+Headers:		Accept=application/json, application/javascript, text/javascript, text/json
+				Content-Type=application/json
+Cookies: <redacted>
+Multiparts:		<none>
+Body:
+{
+    "productKind": "NONE",
+    "equipment": null,
+    "start": [
+        2026,
+        12,
+        19
+    ],
+    "end": [
+        2026,
+        12,
+        20
+    ],
+    "workerQty": 2,
+    "product": "nsp-stock-8d8627a2-mixed",
+    "productResourceId": null,
+    "newProduct": null,
+    "amount": 1.0,
+    "description": "erp-auto-test non-series production",
+    "status": "IN_PROGRESS",
+    "storageId": 20208,
+    "resourceUsageList": [
+        {
+            "resourceId": 19058,
+            "amount": 3.0,
+            "batchUuid": null
+        },
+        {
+            "resourceId": 19059,
+            "amount": 0.25,
+            "batchUuid": null
+        }
+    ]
+}

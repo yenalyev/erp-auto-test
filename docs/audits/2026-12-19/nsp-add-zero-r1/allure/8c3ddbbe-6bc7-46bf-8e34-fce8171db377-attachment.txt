@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Cache-Control=no-cache, no-store, max-age=0, must-revalidate
+Content-Length=871
+Content-Type=application/json
+Date=Sat, 19 Dec 2026 09:07:29 GMT
+Expires=0
+Pragma=no-cache
+Strict-Transport-Security=max-age=31536000 ; includeSubDomains
+Vary=Origin
+Vary=Access-Control-Request-Method
+Vary=Access-Control-Request-Headers
+X-Content-Type-Options=nosniff
+X-Frame-Options=DENY
+X-Xss-Protection=0
+
+{"storageId":20208,"state":"CLOSED","inventoryId":9316,"reason":"PARTIAL_RECOUNT","diff":[{"resourceId":19058,"resourceName":"nsp-stock-8d8627a2-positive_1797671130926_T3","beforeAmount":3.00000,"afterAmount":0.0,"diffAmount":-3.00000,"resourceCategoryId":null},{"resourceId":19059,"resourceName":"nsp-stock-8d8627a2-fraction_1797671131256_T3","beforeAmount":0.25000,"afterAmount":0.0,"diffAmount":-0.25000,"resourceCategoryId":null}],"events":[{"id":27775,"type":"REQUESTED","createdAt":"2026-12-19T09:07:28.792653Z","createdBy":"vector","comment":"automation inventory request","changes":null},{"id":27776,"type":"OPENED","createdAt":"2026-12-19T09:07:29.087542Z","createdBy":"vector","comment":"automation inventory approval","changes":null},{"id":27777,"type":"COMPLETED","createdAt":"2026-12-19T09:07:29.444802Z","createdBy":"vector","comment":null,"changes":null}]}
