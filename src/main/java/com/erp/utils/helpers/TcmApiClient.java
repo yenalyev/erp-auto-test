@@ -26,6 +26,14 @@ public class TcmApiClient {
     private TcmApiClient() {
     }
 
+    public static TcmSuiteDto fetchProcessSuite(long plan, long project, String remoteRunId) {
+        return given().baseUri(ConfigProvider.getTcmBaseUrl())
+                .header(API_TOKEN_HEADER, ConfigProvider.getTcmApiToken())
+                .queryParam("projectId", project).queryParam("remoteRunId", remoteRunId)
+                .when().get("/api/autotest/suites/process/{plan}", plan)
+                .then().statusCode(200).extract().as(TcmSuiteDto.class);
+    }
+
     public static TcmSuiteDto fetchFeatureSuite(long featureId) {
         return given()
                 .baseUri(ConfigProvider.getTcmBaseUrl())

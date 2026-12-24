@@ -163,6 +163,8 @@ public class TcmReportListener implements ITestListener, ISuiteListener {
             throw new IllegalStateException("TCM suite was not initialized for " + testCaseId);
         }
         for (String id : TestCaseIdExtractor.getTestCaseIds(result)) {
+            if (System.getProperty("tcm.process.suite") != null
+                    && !TcmScopeContext.getAllowedTestCaseIds().contains(id.toUpperCase(java.util.Locale.ROOT))) continue;
             run.results().add(new TcmApiClient.BufferedResult(
                     id,
                     status,
