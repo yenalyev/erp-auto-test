@@ -1,0 +1,5 @@
+# CPMA-1065 viewer
+
+```
+PagedResourceRelocationViewerResponse(content=[ResourceRelocationViewerResponse(relocationId=34454, sender=SimpleEntityResponse(id=20242, name=CPMA1065-e2b0949f-sender-loc_1797673910067_T1, notes=null), recipient=SimpleEntityResponse(id=20243, name=CPMA1065-e2b0949f-receiver-loc_1797673910413_T1, notes=null), date=2026-12-19, state=CREATED, amount=4.00000, product=SimpleEntityResponse(id=19078, name=CPMA1065-e2b0949f-A_1797673912246_T1, notes=null), unit=шт, isProduct=true, ingredients=[ResourceRelocationViewerResponse.ResourceIngredientResponse(resourceId=19077, name=CPMA1065-e2b0949f-B_1797673911890_T1, usage=2, totallyUsage=8.00000, unit=шт, groupedFrom=[])], invoiceNumber=null, hasInvoice=false)], page=PagedResourceRelocationViewerResponse.PageMetadata(size=9999, number=0, totalElements=1, totalPages=1), sums=[ResourceRelocationSumViewerResponse(resourceId=19077, resourceName=CPMA1065-e2b0949f-B_1797673911890_T1, shortName=шт, amount=8.00000, groupedFrom=[])])
+```

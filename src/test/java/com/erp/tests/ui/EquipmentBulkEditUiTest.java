@@ -89,7 +89,7 @@ public class EquipmentBulkEditUiTest extends BaseUITest {
     }
 
     @Test(groups = "equipment-bulk-edit") @TestCaseId("TC-EQU-BULK-UI-002")
-    @Description("Однакові джерела: усі 5 бейджів актуального довідника, попередній вибір, ✓ і темний бейдж з кількістю; один radio, disabled Save до зміни/після повернення. До 3 позицій без toggle. Скасування не змінює дані.")
+    @Description("Однакові джерела: усі 6 бейджів актуального довідника, включно з погодженим 16.12 Особисте; попередній вибір, ✓ і темний бейдж з кількістю; один radio, disabled Save до зміни/після повернення. До 3 позицій без toggle. Скасування не змінює дані.")
     public void commonProviderPrefillAndDirtyState() {
         var ids = create("same", 2, EquipmentProvider.GOVERNMENT);
         var before = fixture.snapshots(ids); list.open(); select("same"); dialog.open();
@@ -106,9 +106,9 @@ public class EquipmentBulkEditUiTest extends BaseUITest {
         assertThat(dialog.submit()).isEnabled(); dialog.badge("government").click();
         assertThat(dialog.submit()).isDisabled();
         Allure.step("Перевірити повний довідник і взаємовиключний вибір кожного джерела", () -> {
-            assertThat(dialog.root().locator("[role=radio]")).hasCount(5);
+            assertThat(dialog.root().locator("[role=radio]")).hasCount(6);
             for (var option : Map.of("marikeit", "МАРІКЕЙТ", "bgv", "БГВ", "arsenal", "АРСЕНАЛ",
-                    "volunteer", "Інше (волонтери, тощо)").entrySet()) {
+                    "volunteer", "Інше (волонтери, тощо)", "personal", "Особисте").entrySet()) {
                 assertThat(dialog.badge(option.getKey())).hasText(option.getValue());
                 dialog.badge(option.getKey()).click();
                 assertThat(dialog.badge(option.getKey())).hasAttribute("aria-checked", "true");

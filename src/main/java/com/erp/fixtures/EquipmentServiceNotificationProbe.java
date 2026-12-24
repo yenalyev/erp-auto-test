@@ -44,6 +44,11 @@ public class EquipmentServiceNotificationProbe {
         }).toList();
     }
     public static void delivery(SoftAssertions softly,Map<UserRole,List<Map<String,Object>>> observed,UserRole role,long request,String text,boolean expected){
-        softly.assertThat(matching(observed,role,request,text)).as("request=%s, role=%s, event=%s",request,role,text).hasSize(expected?1:0);
+        var delivered=matching(observed,role,request,"");
+        softly.assertThat(delivered).as("Доставка request=%s, role=%s",request,role).hasSize(expected?1:0);
+        if(expected&&!delivered.isEmpty()&&!text.isBlank()){
+            softly.assertThat(matching(observed,role,request,text))
+                    .as("Текст доставленого сповіщення request=%s, role=%s, очікує=%s",request,role,text).hasSize(1);
+        }
     }
 }

@@ -1,0 +1,50 @@
+# CPMA-6637 TCM evidence
+
+```json
+{
+  "id": 1969,
+  "testId": "TC-EQU-SCAT-API-005",
+  "title": "Погоджене API читання категорій чужої служби керівником локації",
+  "description": "Погодження користувача 18.12.2026: читання чужого довідника керівником служби або іншої локації через API з 200 не є багом. Попередні FAIL належать старому очікуванню 403/404 і не є актуальними дефектами. Історія збережена. Код: src/test/java/com/erp/tests/functional/equipment/ServiceCategoryApiTest.java#locationHeadCanReadServiceCategoryDirectory",
+  "priority": "HIGH",
+  "severity": "MAJOR",
+  "status": "ACTIVE",
+  "testType": "FUNCTIONAL",
+  "preconditions": "ERP dev; штатний Керівник локації лише на власній фізичній локації або службі B, без grant на A та без ручних permission keys. ADMIN готує власні динамічні дані.",
+  "testData": null,
+  "expectedResult": "GET чужого довідника повертає 200 та точні категорії A; категорії й обладнання незмінні.",
+  "tags": null,
+  "author": "ai-mcp",
+  "jiraIssueKey": null,
+  "dependencies": null,
+  "automation": true,
+  "apiAutomationIds": [
+    "TC-EQU-SCAT-API-005"
+  ],
+  "uiAutomationIds": [],
+  "parameterized": false,
+  "executionStatus": "FAIL",
+  "executionStatusSource": "AUTO",
+  "executionStatusAt": "2026-12-17T18:04:48",
+  "executionStatusComment": null,
+  "acceptanceCriterionId": 875,
+  "acId": "AC-13",
+  "featureDbId": 169,
+  "featureId": "REQ-EQU-SCAT",
+  "featureTitle": "CPMA-6637: Категорії служби для позначеного майна",
+  "steps": [
+    {
+      "stepOrder": 1,
+      "actionText": "Прочитати категорії A від керівника іншої локації/служби й порівняти точний readback.",
+      "expectedText": "200 та категорії A; це погоджена поведінка."
+    },
+    {
+      "stepOrder": 2,
+      "actionText": "Перевірити незмінність A; для API-006 спробувати чужі create/rename/delete/assign та підміну ID.",
+      "expectedText": "GET чужого довідника повертає 200 та точні категорії A; категорії й обладнання незмінні."
+    }
+  ],
+  "createdAt": "2026-12-17T14:50:40.704005",
+  "updatedAt": "2026-12-18T09:12:10.348252"
+}
+```

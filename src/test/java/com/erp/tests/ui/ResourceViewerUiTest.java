@@ -497,6 +497,32 @@ public class ResourceViewerUiTest extends BaseUITest {
                 domain);
     }
 
+    private com.erp.fixtures.InventoryBomFallbackFixture inventoryBomScenario;
+
+    @Test(priority = 100)
+    @TestCaseId("TC-UI-RVW-BOM-001")
+    @Story("CPMA-1065: same-day inventory fallback through UI")
+    @Description("API arrange: карта B×2 → A, інвентаризація A=10, FIFO-видача 4 без production. UI: встановити отримувача, вибрати B і натиснути Шукати; A видимий, сума B=8.")
+    public void inventorySameDayMapIsVisibleByComponent() {
+        inventoryBomScenario = new com.erp.fixtures.InventoryBomFallbackFixture(testContext, apiExecutor, productionStorageId);
+        inventoryBomScenario.arrange(map -> {});
+        var viewer = new ResourceRelocationViewerPage(page).open().restoreReceiverOnlyFilter(
+                inventoryBomScenario.receiver.getId(), inventoryBomScenario.receiver.getName());
+        viewer.selectResource(inventoryBomScenario.component.getName()).search();
+        viewer.attachScreenshot("CPMA-1065 — пошук B після інвентаризації");
+        assertThat(viewer.journalRowCountContaining(inventoryBomScenario.product.getName())).isEqualTo(1);
+        assertThat(viewer.summaryAmountForResource(inventoryBomScenario.component.getName()))
+                .isNotNull().isCloseTo(8.0, within(0.001));
+        inventoryBomScenario.assertViewer();
+    }
+
+    @org.testng.annotations.AfterMethod(alwaysRun = true)
+    public void cleanupInventoryBomScenario() {
+        if (inventoryBomScenario != null) {
+            try { inventoryBomScenario.cleanup(); } finally { inventoryBomScenario = null; }
+        }
+    }
+
     private double fetchApiSum(Long resourceId) {
         Map<String, Object> params = new HashMap<>();
         params.put("resourceIds", List.of(resourceId));

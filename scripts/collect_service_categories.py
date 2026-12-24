@@ -13,7 +13,7 @@ def save(name,value):
 
 def collect(run):
  directory=ROOT/'target'/run;report=directory/'surefire-reports/testng-results.xml';allure=directory/'allure-results'
- tree=ET.parse(report);ids={**REGRESSION,**{method:'TC-EQU-SCAT-'+suffix for suffix,_,method,_ in CASES},'serviceEmployeeCanMaintainOwnCategoriesWithoutPhysicalUpdate':'TC-EQU-SCAT-API-007'};rows=[];configs=[]
+ tree=ET.parse(report);ids={**REGRESSION,**{method:'TC-EQU-SCAT-'+suffix for suffix,_,method,_ in CASES},'serviceEmployeeCanMaintainOwnCategoriesWithoutPhysicalUpdate':'TC-EQU-SCAT-API-007','locationEditorCannotReadServiceCategoryDirectory':'TC-EQU-SCAT-API-005','foreignServiceCannotReadOrMutateCategory':'TC-EQU-SCAT-API-006'};rows=[];configs=[]
  for cls in tree.findall('.//class'):
   for method in cls.findall('./test-method'):
    exception=method.find('exception');message=''.join(exception.itertext()).strip() if exception is not None else None
@@ -34,6 +34,7 @@ def collect(run):
     if not source:continue
     # Copy only screenshots, downloaded workbook, category responses and cleanup evidence.
     allowed=mime=='image/png' or 'CPMA-6637 downloaded Excel' in name or any(x in name for x in ['Service category cleanup','Service request cleanup','Equipment quantity cleanup','Conflicting HTTP intervals','Compatible HTTP intervals','Forbidden category directory','Category assignment','Category create','Category rename','Persisted category and business fields','Workbook headers','Unmark assignment race','Unmark assignment persisted','Role prerequisites','Foreign service cannot categorize','Location head role and grants','Foreign service category access responses','Service category columns and filters','Category count drilldown'])
+    allowed=allowed or name=='Permitted category directory read'
     if not allowed:continue
     original=allure/source
     if not original.exists():continue

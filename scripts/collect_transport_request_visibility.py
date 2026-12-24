@@ -16,6 +16,7 @@ def walk(value):
 def collect(run):
     dest=AUDIT/run.name;dest.mkdir(parents=True,exist_ok=True)
     mapping={method:(tid,links) for tid,kind,links,cls,method,detail in specs()}
+    mapping.update(concurrentCreatesHaveUniqueNumbersAndNoStockEffects=('TC-TR-API-009','AC-14'),missingFieldsAreHighlightedWithoutSubmitting=('TC-TR-UI-001','AC-01'))
     tree=ET.parse(run/'surefire-reports/testng-results.xml').getroot()
     rows=[];configs=[];excluded=[]
     for n in tree.findall('.//test-method'):
@@ -39,7 +40,7 @@ def collect(run):
             if a['name'] in ('Transport visibility owned manifest','Transport visibility cleanup verified'):
                 saved=json.loads(source.read_text(encoding='utf-8'))
                 (cleanups if 'cleanup' in a['name'] else manifests).append(saved)
-            if a['name'].startswith(('LOGISTICS_CARGO_OPTIONS HTTP','LOGISTICS_LOCATIONS HTTP')):
+            if a['name'].startswith(('LOGISTICS_CARGO_OPTIONS HTTP','LOGISTICS_LOCATIONS HTTP','LOGISTICS_CREATE HTTP','LOGISTICS_GET HTTP')):
                 api_proof.append(dict(test=test,attachment=a['name'],body=json.loads(source.read_text(encoding='utf-8'))))
             if a.get('type')=='image/png' or source.suffix=='.png':
                 shutil.copy2(source,dest/source.name);screens.append(dict(name=a['name'],file=source.name))
@@ -49,7 +50,7 @@ def collect(run):
     lines=['# UI докази '+run.name,'']
     for a in screens:lines.extend(['## '+a['name'],'','!['+a['name']+']('+a['file']+')',''])
     (dest/'screenshots.md').write_text('\n'.join(lines),encoding='utf-8')
-    shutil.copy2(run/'surefire-reports/testng-results.xml',dest/'testng-results.xml')
+    (dest/'testng-results.md').write_text('# Raw TestNG results\n\n```xml\n'+(run/'surefire-reports/testng-results.xml').read_text(encoding='utf-8')+'\n```\n',encoding='utf-8')
     print(run.name,counts,'configuration failures',len(configs),'cleanup records',len(cleanups),'screenshots',len(screens))
     return data
 

@@ -1,0 +1,42 @@
+# Exact r2/r3 ownership cleanup and readback
+
+- Movement 34462: FINISHED confirmed by exact IDs journal.
+- Movement 34460: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34461: FINISHED confirmed by exact IDs journal.
+- Movement 34459: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34464: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34465: FINISHED confirmed by exact IDs journal.
+- Movement 34463: AUTO_FINISHED confirmed by exact IDs journal.
+- Map 6330: absent from active list after cleanup.
+- Map 6329: absent from active list after cleanup.
+- Map 6331: absent from active list after cleanup.
+- Location 20269: active=false confirmed by GET.
+- Location 20271: active=false confirmed by GET.
+- Location 20263: active=false confirmed by GET.
+- Location 20267: active=false confirmed by GET.
+- Location 20275: active=false confirmed by GET.
+- Location 20260: active=false confirmed by GET.
+- Location 20264: active=false confirmed by GET.
+- Location 20266: active=false confirmed by GET.
+- Location 20270: active=false confirmed by GET.
+- Location 20272: active=false confirmed by GET.
+- Location 20276: active=false confirmed by GET.
+- Location 20278: active=false confirmed by GET.
+- Location 20261: active=false confirmed by GET.
+- Location 20262: active=false confirmed by GET.
+- Location 20265: active=false confirmed by GET.
+- Location 20268: active=false confirmed by GET.
+- Location 20273: active=false confirmed by GET.
+- Location 20274: active=false confirmed by GET.
+- Location 20277: active=false confirmed by GET.
+- Resource 19091: active=false confirmed by GET.
+- Resource 19092: active=false confirmed by GET.
+- Resource 19093: active=false confirmed by GET.
+- Resource 19088: active=false confirmed by GET.
+- Resource 19089: active=false confirmed by GET.
+- Resource 19090: active=false confirmed by GET.
+- Resource 19094: active=false confirmed by GET.
+- Resource 19095: active=false confirmed by GET.
+- Resource 19096: active=false confirmed by GET.
+
+Errors: []

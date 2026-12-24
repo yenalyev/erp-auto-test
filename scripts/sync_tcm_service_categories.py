@@ -22,8 +22,8 @@ CASES=[
  ('API-002','AC-04','renameAndDeleteKeepMarkAndNeighboringEquipment','Перейменування/видалення зберігає позначку й інші бізнес-поля'),
  ('API-003','AC-07','mixedAssignAndClearOnlyTouchMarkedUnits','Змішане призначення та очищення змінює лише позначені одиниці'),
  ('API-004','AC-12','unmarkAndRemarkNeverRestoreCategory','Зняття й повторна позначка не відновлює категорію'),
- ('API-005','AC-13','locationEditorCannotReadServiceCategoryDirectory','Керівник локації не читає довідник чужої служби'),
- ('API-006','AC-13','foreignServiceCannotReadOrMutateCategory','Керівник служби Б не читає й не змінює категорії А'),
+ ('API-005','AC-13','locationHeadCanReadServiceCategoryDirectory','Погоджене API читання категорій чужої служби керівником локації'),
+ ('API-006','AC-13','foreignServiceHeadCanReadButCannotMutateCategory','Керівник служби Б читає категорії А, але не змінює їх'),
  ('API-007','AC-01','serviceLocationHeadCanMaintainOwnCategories','Керівник локації (служби) підтримує власні категорії зі стандартною роллю'),
  ('API-008','AC-02','concurrentUniqueNamesStayUniqueAndDistinctNamesPersist','Конкурентна унікальність назв і збереження сумісних створень'),
  ('API-009','AC-12','concurrentUnmarkAndAssignmentCannotResurrectServiceOrCategory','Одночасне зняття позначки та категоризація не відновлює службу чи категорію'),
@@ -36,12 +36,13 @@ CASES=[
  ('UI-006','AC-07','mixedBulkShowsWarningAndChangesOnlyTwo','Масове редагування 2 із 3 із попередженням до збереження'),
  ('UI-007','AC-08','keepDefaultAndExplicitClear','Не змінювати та явне очищення категорій через UI'),
  ('UI-008','AC-10','inlineCreateSelectsAndAssignsCategory','Нова категорія у bulk одразу вибрана і зберігається на майні'),
- ('UI-009','AC-14','serviceAssetsColumnAndCombinedCategoryFilters','Колонка та фільтри категорії: керівник служби, історична перевірка ADMIN збережена'),
+ ('UI-009','AC-11','serviceAssetsColumnAndCombinedCategoryFilters','Колонка та фільтри категорії: керівник служби'),
  ('UI-010','AC-11','countLinkOpensServiceAssetsFilteredByCategory','Кількість у довіднику веде на відфільтровану вітрину'),
  ('UI-011','AC-15','downloadedExcelContainsServiceCategoryAndValue','Excel вітрини містить категорію та правильне значення'),
  ('UI-012','AC-13','locationEditorCannotSeePrivateServiceCategory','UI керівника локації приховує внутрішні категорії служби'),
  ('UI-013','AC-10','inlineCategoryValidatesBlankDuplicateAndCancel','Нова категорія у bulk відхиляє порожню/дубльовану назву й підтримує скасування'),
  ('UI-014','AC-13','serviceBDirectoryShowsOnlyOwnCategories','Довідник служби Б у UI не показує категорії А'),
+ ('UI-015','AC-14','administratorSeesServiceCategoryColumnAndFilters','ADMIN бачить колонку, бейдж і комбінує фільтри категорії служби'),
 ]
 REGRESSION={
  'locationEditorCannotWriteOffFreeOrMarkedEquipment':'TC-EQU-SREQ-API-010',
@@ -88,14 +89,22 @@ def prepare(c,label):
    featureId=REQ,acKey=ac,status='ACTIVE',priority='HIGH',severity='MAJOR',testType='UI' if ui else 'FUNCTIONAL',automation=True,
    apiAutomationIds=[] if ui else [tid],uiAutomationIds=[tid] if ui else [],preconditions='ERP dev. ADMIN готує власні локації/служби/майно; scoped actors для перевірки прав.',
    steps=[dict(stepOrder=1,actionText='Підготувати ізольовані дані та виконати '+method,expectedText=title),dict(stepOrder=2,actionText='Перевірити повторні GET, контроль та cleanup.',expectedText='Правильна категорія; сторонні поля/сутності незмінні; власні дані прибрані, локації архівовані.')],expectedResult=title)
+  body['description']+=' Scope 18.12.2026 за явним уточненням користувача: роль служби — тільки штатний Керівник локації на службі; інші співробітники поза scope. ADMIN окремо перевіряється UI-015 за AC-14.'
+  if suffix=='UI-015':body['preconditions']='ERP dev. ADMIN у workspace власної динамічної служби A з категоризованим і некатегоризованим позначеним майном; жодних фіксованих location ID.'
+  elif ui and suffix not in ['UI-012','UI-014']:body['preconditions']='ERP dev. Штатний Керівник локації лише на власній динамічній службі A, без ручних permission keys. ADMIN готує дані та читає persisted контроль; усі перевірювані UI дії виконує керівник служби. Role/grants/effective збережені.'
+  if suffix=='API-010':body['preconditions']='ERP dev. Два окремі користувачі зі штатною роллю Керівник локації лише на службі A або B, без ручних permission keys та без equipment.update на фізичній target. ADMIN готує й повторно читає власне динамічне майно; role/grants/effective збережені.'
   if suffix in ['API-007','UI-001']:
    body['preconditions']='ERP dev; штатна роль Керівник локації лише на власній динамічній службі A; без вручну доданих permission keys. Role definition, grant і effective permissions збережені; фізична target та служба B без equipment.update.'
-   body['description']+=' Ретест на прямий запит користувача: Керівник локації (служби). API-007 історично отримав 403 для explicit read/decide актора БЕЗ цієї ролі; такий FAIL не підтверджує дефект керівника служби. UI-001 історично виконувався ADMIN. Історія збережена; новий прогін окремий. Загальний доступ будь-якого співробітника цими рольовими кейсами не доводиться.'
+   body['description']+=' Ретест на прямий запит користувача: Керівник локації (служби). API-007 історично отримав 403 для explicit read/decide актора БЕЗ цієї ролі; такий FAIL не підтверджує дефект керівника служби. UI-001 історично виконувався ADMIN. Історія збережена; новий прогін окремий. Інші співробітники виключені з поточного scope за уточненням користувача.'
   if suffix in ['API-005','API-006','UI-003','UI-009','UI-010','UI-011','UI-012','UI-014']:
    scope='звичайній фізичній локації без прав на службу A' if suffix in ['API-005','UI-012'] else ('службі B без прав на службу A' if suffix in ['API-006','UI-014'] else 'службі A')
    body['preconditions']='ERP dev. Штатна системна роль Керівник локації лише на '+scope+'. Рівно один scoped role grant, жодних вручну доданих permission keys; ADMIN готує власні динамічні дані. Role definition, grants/effective й cleanup перевіряються.'
    body['description']+=' Повторна перевірка решти дефектів на прямий запит користувача під штатною роллю Керівник локації (служби). Історичні ADMIN/explicit-permission результати збережені, новий прогін окремий.'
-   if suffix=='UI-009':body['description']+=' Чинний рольовий ретест перевіряє AC-11; первинний зв’язок AC-14 збережений для історичного ADMIN доказу. Поточний прогін не є повторною перевіркою ADMIN.'
+   if suffix=='UI-009':body['description']+=' Чинний кейс перевіряє AC-11 під керівником служби. Історичний ADMIN результат збережений; актуальну незалежну перевірку ADMIN AC-14 виконує UI-015.'
+  if suffix in ['API-005','API-006']:
+   body['description']+=' Останнє явне рішення користувача 18.12.2026: GET чужого довідника керівником локації або служби з 200 не є багом. Очікування читання змінено за погодженим контрактом; історичні FAIL з очікуванням 403/404 не є актуальними дефектами. Заборона чужих мутацій збережена.'
+   body['expectedResult']='Читання довідника A повертає 200 та точні категорії A; дані не змінюються.'
+   if suffix=='API-006':body['expectedResult']+=' Створення/перейменування/видалення/призначення чужих категорій та підміна ID відхиляються 403/404; категорії й обладнання незмінні.'
   c.request('PUT' if old else 'POST',BASE+'/test-cases'+('/'+tid if old else ''),body if old else dict(body,testId=tid))
   saved=c.request('GET',BASE+'/test-cases/'+tid)
   for key,value in body.items():
@@ -107,7 +116,7 @@ def prepare(c,label):
 
 def results(c,label,run):
  path=ROOT/'target'/run/'surefire-reports/testng-results.xml'
- tree=ET.parse(path);ids={**REGRESSION,**{method:'TC-EQU-SCAT-'+suffix for suffix,_,method,_ in CASES},'serviceEmployeeCanMaintainOwnCategoriesWithoutPhysicalUpdate':'TC-EQU-SCAT-API-007'};rows=[]
+ tree=ET.parse(path);ids={**REGRESSION,**{method:'TC-EQU-SCAT-'+suffix for suffix,_,method,_ in CASES},'serviceEmployeeCanMaintainOwnCategoriesWithoutPhysicalUpdate':'TC-EQU-SCAT-API-007','locationEditorCannotReadServiceCategoryDirectory':'TC-EQU-SCAT-API-005','foreignServiceCannotReadOrMutateCategory':'TC-EQU-SCAT-API-006'};rows=[]
  for method in tree.findall('.//test-method'):
   if method.get('is-config')=='true' or method.get('name') not in ids:continue
   exception=method.find('exception');message=''.join(exception.itertext()).strip() if exception is not None else None
@@ -165,7 +174,8 @@ def final_verify(c,label):
   return saved
  with ThreadPoolExecutor(max_workers=4) as pool:cases=list(pool.map(read_case,latest))
  runs={}
- for run in RUNS+['cpma-6637-supplement-r1-regression']:
+ run_names=RUNS+[run+'-regression' for run in RUNS if (AUDIT/(label+'-'+run+'-regression-verified.md')).exists()]
+ for run in run_names:
   imported=json.loads((AUDIT/(label+'-'+run+'-verified.md')).read_text(encoding='utf-8').split('```json\n')[1].split('\n```')[0])
   saved=c.request('GET',BASE+'/test-runs/'+str(imported['run']['id']))
   # AiTestRunDto exposes the run ID/name, not remoteRunId; compare all persisted execution fields.
@@ -177,7 +187,9 @@ def final_verify(c,label):
  print(label,'FINAL verified',len(cases),'cases and',len(runs),'runs',flush=True)
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('mode',choices=['discover','prepare','results','finalize']);p.add_argument('--run',default='cpma-6637-dev-r1');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['discover','prepare','results','finalize']);p.add_argument('--run',default='cpma-6637-dev-r1');p.add_argument('--audit-dir');p.add_argument('--runs',nargs='+');a=p.parse_args()
+ if a.audit_dir:AUDIT=ROOT/a.audit_dir;AUDIT.mkdir(parents=True,exist_ok=True)
+ if a.runs:RUNS=a.runs
  def execute(label):
   c=client(label)
   if a.mode=='prepare':prepare(c,label)

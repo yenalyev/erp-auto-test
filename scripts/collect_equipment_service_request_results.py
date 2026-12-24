@@ -10,6 +10,9 @@ ROOT=Path(__file__).resolve().parents[1]
 AUDIT=ROOT/'docs/audits/2026-12-16/equipment-service-requests-r1'
 RUNS=[('r1','REQ-EQU-SREQ'),('r2','REQ-EQU-SREQ'),('r3','REQ-EQU-SREQ'),('r4','REQ-EQU-SREQ'),('r5','REQ-EQU-SREQ'),('r6','REQ-EQU-SREQ'),('adjacent-r1','REQ-EQU-BULK-EDIT')]
 RUN_DATE='20261216'
+SOURCE_PREFIX='equipment-service-requests-'
+REMOTE_PREFIX='equipment-service-requests-dev-'
+RESULT_NOTES={}
 
 def md(name,obj):
     (AUDIT/(name+'.md')).write_text('# Execution evidence\n\n```json\n'+json.dumps(obj,ensure_ascii=False,indent=2)+'\n```\n',encoding='utf-8')
@@ -22,7 +25,7 @@ def collect():
     AUDIT.mkdir(parents=True,exist_ok=True)
     payloads=[];summary=[];latest={}
     for label,feature in RUNS:
-        source=ROOT/'target'/('equipment-service-requests-'+label)
+        source=ROOT/'target'/(SOURCE_PREFIX+label)
         result=source/'surefire-reports/testng-results.xml'
         if not result.exists():continue
         tree=ET.parse(result).getroot()
@@ -54,6 +57,8 @@ def collect():
                 message='ПОМИЛКА ТЕСТОВОГО HELPER, не продуктовий блокер: EquipmentListPage чекав співробітників у combobox nth(1), але на просторі служби це категорія служби. Майно було завантажене. Helper виправлено; повтор — marking-r2.\n'+(message or '')
             if label=='remote-category-ui-r1' and tid=='TC-EQU-SREQ-UI-016' and status=='FAIL' and 'Посилання на 2 одиниці без категорії' in (message or ''):
                 message='ПРОДУКТОВИЙ UI-БЛОКЕР: довідник служби показує 2 одиниці без категорії, але реальний перехід /equipment?serviceCategory=none надсилає storageIds=A разом із serviceId=A і показує лише фізично власну одиницю. Віддалене marked майно видно в assets, у його картці немає Редагувати. Права equipment.update A=true, physical target/control=false перевірені; категорія успішно створена через UI. Bulk select/category/save для remote недосяжні; жодного API assign, GET serviceCategory=null, фізичні й контрольні дані незмінні.\n'+message
+            note=RESULT_NOTES.get((label,tid)) or RESULT_NOTES.get((label,'*'))
+            if note:message=note+'\n'+(message or '')
             item=dict(testCaseId=tid,status=status,durationMs=max(0,r['stop']-r['start']),executedAt=datetime.fromtimestamp(r['stop']/1000,timezone(timedelta(hours=2))).replace(tzinfo=None).isoformat(timespec='seconds'),errorMessage=message)
             results.append(item)
             test=dict(item,name=r['name'],allureStatus=r['status'],screenshots=[],attachments=[])
@@ -62,7 +67,7 @@ def collect():
                 if attachment.get('type')=='image/png' and file.exists():
                     images.mkdir(parents=True,exist_ok=True);shutil.copy2(file,images/file.name)
                     test['screenshots'].append(dict(name=attachment['name'],path=str((images/file.name).relative_to(AUDIT)).replace('\\','/')))
-                elif (attachment['name'].startswith('Notification observation') or attachment['name'].startswith('Write-off by location') or attachment['name'] in ['Remote service category UI evidence','Service category assignment','Service marking and category readback','Role prerequisites','Unmark role readback','Write-off role readback','Edit service','Create requests','Decisions','Service overview','Service assets by location','Client HTTP intervals','Concurrent HTTP intervals and responses','Compatible concurrent intervals','Request after another service claim','First workspace user\'s new-request notifications','Second workspace user\'s new-request notifications','Bell dependency evidence','Received transfer','Same-location ownership snapshots','Transfer ownership snapshots','Write-off by marking service','Sent ownership transfer','Previous transfer cleanup readback','Transfer receipt attempt']) and file.exists():
+                elif (attachment['name'].startswith('Notification observation') or attachment['name'].startswith('Write-off by location') or attachment['name'].startswith('Write-off by unauthorized actor') or attachment['name'] in ['Remote service category UI evidence','Service category assignment','Service marking and category readback','Role prerequisites','Location head role and grants','Unmark role readback','Write-off role readback','Edit service','Create requests','Decisions','Service overview','Service assets by location','Client HTTP intervals','Concurrent HTTP intervals and responses','Compatible concurrent intervals','Request after another service claim','First workspace user\'s new-request notifications','Second workspace user\'s new-request notifications','Bell dependency evidence','Bell polling evidence','Bell delivery diagnostic after UI timeout','Received transfer','Same-location ownership snapshots','Transfer ownership snapshots','Write-off by marking service','Sent ownership transfer','Previous transfer cleanup readback','Transfer receipt attempt']) and file.exists():
                     test['attachments'].append(dict(name=attachment['name'],content=file.read_text(encoding='utf-8')))
             evidence['tests'].append(test);latest[tid]=dict(label=label,**test)
         # Include fixture cleanup attachments from Allure after-method containers.
@@ -77,7 +82,7 @@ def collect():
         evidence['cleanupAttachments']=cleanup
         assert len(results)==int(tree.attrib['total']),(label,len(results),tree.attrib)
         md(label+'-results',evidence);summary.append(dict(label=label,totals=tree.attrib,configurationFailures=evidence['configurationFailures'],cleanup=evidence['cleanup']))
-        payloads.append(dict(featureBusinessId=feature,remoteRunId='equipment-service-requests-dev-'+RUN_DATE+'-'+label,runName='Equipment service requests / '+label,environment='dev',suite='equipment-service-requests' if feature=='REQ-EQU-SREQ' else 'equipment-bulk-edit-adjacent',results=results))
+        payloads.append(dict(featureBusinessId=feature,remoteRunId=REMOTE_PREFIX+RUN_DATE+'-'+label,runName='Equipment service requests / '+label,environment='dev',suite='equipment-service-requests' if feature=='REQ-EQU-SREQ' else 'equipment-bulk-edit-adjacent',results=results))
     md('run-payloads',payloads);md('execution-summary',dict(runs=summary,latest=latest))
     print(json.dumps(dict(runs=[dict(label=s['label'],totals=s['totals']) for s in summary],latestCounts={s:sum(v['status']==s for k,v in latest.items() if k.startswith('TC-EQU-SREQ-')) for s in ['PASS','FAIL','SKIPPED']})))
 

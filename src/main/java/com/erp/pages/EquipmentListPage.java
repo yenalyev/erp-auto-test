@@ -35,6 +35,16 @@ public class EquipmentListPage extends BasePage {
         return openForStorage(null);
     }
 
+    @io.qameta.allure.Step("UI: відкрити список майна з пошуком {name}")
+    public EquipmentListPage openWithSearch(String name) {
+        // In a service workspace the bare route opens its dashboard. Filtered links keep the list.
+        String query = java.net.URLEncoder.encode(name, java.nio.charset.StandardCharsets.UTF_8);
+        waitForGroupedEquipmentDuring(() -> navigateTo(ConfigProvider.getBaseUrl() + PATH + "?q=" + query, "Пошук майна"));
+        waitForLoaded();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByPlaceholder(SEARCH_PLACEHOLDER)).hasValue(name);
+        return this;
+    }
+
     public EquipmentListPage openForStorage(Long storageId) {
         String url = ConfigProvider.getBaseUrl() + PATH;
         if (storageId != null) {

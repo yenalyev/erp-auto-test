@@ -31,7 +31,7 @@ def contract(env,cases=False):
     if not (AUDIT/(env+'-before.md')).exists():save(env+'-before',dict(endpoint=c.base_url,feature=before,cases=oldcases))
     doc=DOC.read_text(encoding='utf-8')
     acs=dict(re.findall(r'^\| (AC-\d+) \| (.+?) \|$',doc,re.M))
-    for key in ('AC-19','AC-20'):
+    for key in ('AC-04','AC-19','AC-20','AC-24'):
         old=next((a for a in before['acceptanceCriteria'] if a['acId']==key),None)
         body=dict(featureId=FEATURE,acKey=key,text=acs[key])
         c.request('PUT' if old else 'POST',PREFIX+'/acceptance-criteria/'+str(old['id']) if old else PREFIX+'/acceptance-criteria',body)
@@ -57,22 +57,27 @@ def contract(env,cases=False):
                        dict(stepOrder=2,actionText=detail,expectedText=expected),
                        dict(stepOrder=3,actionText='Перевірити незалежний дозволений контроль і незмінність запасів; прибрати лише створені дані з GET readback.',expectedText='Ізоляція й cleanup підтверджені; дефект дає FAIL погодженого assertion.')])
             p=PREFIX+'/test-cases/'+tid;old=c.get_optional(p)
-            c.request('PUT' if old else 'POST',p if old else PREFIX+'/test-cases',payload)
+            keys=('title','description','preconditions','testData','expectedResult','status','priority','severity','testType','tags','apiAutomationIds','uiAutomationIds')
+            if old is None or old.get('acId')!=payload['acKey'] or any(old.get(k)!=payload[k] for k in keys):
+                c.request('PUT' if old else 'POST',p if old else PREFIX+'/test-cases',payload)
             actual=c.request('GET',p)
             assert actual['automation'] and actual['acId']==payload['acKey'] and actual['featureId']==FEATURE
             assert all(actual[k]==payload[k] for k in ('title','description','expectedResult','apiAutomationIds','uiAutomationIds'))
             verified.append(actual)
     after=c.request('GET',path)
     assert after['documentation']==doc
-    assert {a['acId']:a['text'] for a in after['acceptanceCriteria']}==acs
+    assert all(next(a for a in after['acceptanceCriteria'] if a['acId']==key)['text']==acs[key] for key in ('AC-04','AC-19','AC-20','AC-24'))
     for a in before['acceptanceCriteria']:
-        if a['acId'] not in ('AC-19','AC-20'):assert a in after['acceptanceCriteria']
+        if a['acId'] not in ('AC-04','AC-19','AC-20','AC-24'):
+            saved=next(x for x in after['acceptanceCriteria'] if x['acId']==a['acId'])
+            assert saved['id']==a['id'] and saved['text']==a['text'],a['acId']
     save(env+('-cases' if cases else '-contract')+'-readback',dict(endpoint=c.base_url,feature=after,cases=verified,verified=True))
     print(env,'AC verified; cases',len(verified),flush=True)
 
 def results(env,run):
     tree=ET.parse(run/'surefire-reports/testng-results.xml').getroot()
     mapping={method:tid for tid,kind,links,cls,method,detail in specs()}
+    mapping.update(concurrentCreatesHaveUniqueNumbersAndNoStockEffects='TC-TR-API-009',missingFieldsAreHighlightedWithoutSubmitting='TC-TR-UI-001')
     configs=[dict(method=n.get('name'),status=n.get('status'),message=n.findtext('exception/message')) for n in tree.findall('.//test-method') if n.get('is-config')=='true' and n.get('status')!='PASS']
     rows=[]
     for n in tree.findall('.//test-method'):
@@ -91,16 +96,19 @@ def results(env,run):
 
 def finalize(env):
     latest={}
-    for path in sorted(AUDIT.glob('transport-request-visibility-dev-*-actual-results.md')):
+    for path in sorted(AUDIT.glob('*-actual-results.md')):
         text=path.read_text(encoding='utf-8');saved=json.loads(text[text.index('{'):text.rindex('}')+1])
         latest.update({r['testCaseId']:r['status'] for r in saved['payload']['results']})
-    assert set(latest)=={s[0] for s in specs()}
+    assert set(latest)=={s[0] for s in specs()}|{'TC-TR-API-009','TC-TR-UI-001'}
     c=client(env);cases=[]
     for tid,kind,links,cls,method,detail in specs():
         case=c.request('GET',PREFIX+'/test-cases/'+tid)
         assert case['executionStatus']==latest[tid] and case['automation']
         assert case['featureId']==FEATURE and case['expectedResult']==detail
         assert '#'+method in case['description'];cases.append(case)
+    for tid in ('TC-TR-API-009','TC-TR-UI-001'):
+        case=c.request('GET',PREFIX+'/test-cases/'+tid)
+        assert case['executionStatus']==latest[tid] and case['automation'];cases.append(case)
     feature=c.request('GET',PREFIX+'/features/'+FEATURE)
     doc=DOC.read_text(encoding='utf-8')
     c.request('PUT',PREFIX+'/features/'+FEATURE,dict(documentation=doc))
@@ -110,7 +118,8 @@ def finalize(env):
     print(env,'final statuses',dict((status,list(latest.values()).count(status)) for status in set(latest.values())),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--contract',action='store_true');p.add_argument('--cases',action='store_true');p.add_argument('--run-dir',type=Path);p.add_argument('--finalize',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--audit-dir',type=Path);p.add_argument('--contract',action='store_true');p.add_argument('--cases',action='store_true');p.add_argument('--run-dir',type=Path);p.add_argument('--finalize',action='store_true');a=p.parse_args()
+    if a.audit_dir:AUDIT=a.audit_dir
     def work(env):
         try:
             if a.contract or a.cases:contract(env,a.cases)

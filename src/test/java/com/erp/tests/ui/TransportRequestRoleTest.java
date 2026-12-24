@@ -24,10 +24,13 @@ public class TransportRequestRoleTest extends BaseUITest {
         injectWorkspaceView(actor, f.from.getId()); page.navigate(ConfigProvider.getBaseUrl() + "/");
         // A single-location owner has no workspace combobox; the owned location is implicit.
         new AppSidebarPage(page).waitForSidebarLoaded();
+        // Wait for the root route's initial redirect before clicking another sidebar route.
+        page.waitForURL(ConfigProvider.getBaseUrl() + "/relocations");
     }
     private Locator mine() { return page.locator("[data-sidebar='sidebar'] a[href='/logistics/my-requests']"); }
     private void openForm() {
         home(f.allowed); assertThat(mine()).isVisible(); mine().click();
+        page.waitForURL(ConfigProvider.getBaseUrl() + "/logistics/my-requests");
         ui.testId("logistics-my-create").click(); assertThat(ui.testId("logistics-form-submit")).isVisible(); ui.basic(f);
     }
 
@@ -69,9 +72,8 @@ public class TransportRequestRoleTest extends BaseUITest {
     public void keeperWithoutRoleCannotOpenCreateUi() {
         home(f.denied); ui.attachScreenshot("TC-TR-ROLE-UI-005 — no transport menu"); assertThat(mine()).not().isVisible();
         page.navigate(ConfigProvider.getBaseUrl() + "/logistics/my-requests/create");
-        page.waitForCondition(() -> !page.url().contains("/logistics/my-requests/create")
-                || page.getByRole(com.microsoft.playwright.options.AriaRole.ALERT).count() > 0
-                || page.getByText("Недостатньо прав", new com.microsoft.playwright.Page.GetByTextOptions().setExact(false)).count() > 0);
+        assertThat(page.getByText("У вас немає прав для перегляду цієї сторінки.",
+                new com.microsoft.playwright.Page.GetByTextOptions().setExact(true))).isVisible();
         ui.attachScreenshot("TC-TR-ROLE-UI-005 — direct create URL denied");
         org.assertj.core.api.Assertions.assertThat(ui.testId("logistics-form-submit").isVisible()
                 && ui.testId("logistics-form-submit").isEnabled()).isFalse();

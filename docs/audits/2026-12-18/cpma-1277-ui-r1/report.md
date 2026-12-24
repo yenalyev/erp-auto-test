@@ -69,3 +69,8 @@ REQ-MFG-DIS / AC-04: бізнес-текст AC збережено, докуме
 Перевірено повторним GET: environment=dev; PASS UI-кейсу; executedAt=2026-12-18T09:34:03 збігається з TestNG XML; поточний executionStatus=PASS; feature/AC зв’язки збережені. [Production definitions](tcm-production-definitions.md), [stage definitions](tcm-stage-definitions.md), [production final run](attempt-r3/tcm-production-run.md), [stage final run](attempt-r3/tcm-stage-run.md). Причини й часи історичних FAIL також звірено з TestNG XML та збереженими actualResult в обох TCM. Історію не перезаписано.
 
 Фінальна звірка: AC-04 має підтверджений UI PASS та докази; усі hooks остаточного запуску PASS; framework 193 PASS і completeness PASS; cleanup підтверджений; всі три UI-прогони та оновлені визначення звірені у двох TCM. Невиконаних дій у погодженому UI scope немає.
+
+
+## Наступний UI lifecycle scope
+
+За окремим запитом користувача перевірені редагування, видалення й перерахунок залишків. [Окремий lifecycle-звіт і докази](../cpma-1277-ui-lifecycle-r1/report.md). Історія цього UI create/reload прогону не змінена.

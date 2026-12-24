@@ -71,8 +71,11 @@ public class EquipmentServiceRequestUiTest extends BaseUITest {
         select("free");select("marked");select("pending");dialog.open();
         assertThat(page.getByTestId("equipment-bulk-service")).isDisabled();
         assertThat(dialog.root()).containsText("Усе вибране майно вже має службу або чекає відповіді на інший запит.");
-        var before=f.list(null,f.equipment.data.targetId);dialog.badge("volunteer").click();dialog.submit().click();
+        var before=f.list(null,f.equipment.data.targetId);
+        var beforeProvider=f.equipment.snapshots(List.of(free,marked,pending));
+        dialog.badge("volunteer").click();dialog.submit().click();
         assertThat(dialog.root()).isHidden();assertThat(f.list(null,f.equipment.data.targetId)).isEqualTo(before);
+        f.equipment.assertProviderOnly(beforeProvider,"VOLUNTEER");
     }
 
     @Test(groups="equipment-service-marking-retest") @TestCaseId("TC-EQU-SREQ-UI-003")
@@ -292,14 +295,13 @@ public class EquipmentServiceRequestUiTest extends BaseUITest {
     }
 
     @Test(groups="equipment-service-marking-retest") @TestCaseId("TC-EQU-SREQ-UI-015")
-    @Description("Без профільного порівняння: scoped служба A приймає запит на майно однієї загальної категорії та через UI Моє позначає майно іншої. A має decide/read/update лише на A, не update на фізичних target/control. У просторі A реальним bulk UI створює власну категорію й ставить на власну одиницю; тим самим actor через реальний endpoint призначає її обом позначеним віддаленим одиницям. GET categoryCount=3, serviceCategory, загальні категорії/фізичні поля й контроль незмінні, B не бачить категорії A. UI-призначення категорії віддаленому майну окремо не покривається.")
-    public void acceptClaimAndOwnServiceCategoryHaveNoCategoryProfileBlocker(){
+    @Description("Служба A не має фізично власного майна: UI прийняття requested і Моє для direct на target/control без update цих локацій. Категорія створюється через UI довідника; API тим самим scoped actor призначає її двом позначеним віддаленим одиницям. GET categoryCount=2, фізичні поля/control/B незмінні. UI-призначення віддаленому майну перевіряє окремий UI-016.")
+    public void acceptClaimAndRemoteServiceCategoryHaveNoCategoryProfileBlocker(){
         long general=f.extraCategory();
         long requested=f.createEquipment("mark-request",1,false).getFirst();
         long direct=f.createEquipment("mark-direct",1,true,general,"").getFirst();
-        long own=f.createOwnServiceEquipment("own-category",f.serviceA.getId());ok(f.editService(own,f.serviceA.getId(),UserRole.ADMIN));
         var control=f.equipment.snapshots(f.createEquipment("category-control",1,false));
-        var before=f.equipment.snapshots(List.of(requested,direct,own));long req=newRequest(requested);
+        var before=f.equipment.snapshots(List.of(requested,direct));long req=newRequest(requested);
         var actor=f.actor(getPlaywrightSessionProvider(),f.serviceA.getId(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);
         f.grantLastActor(f.serviceA.getId(),"equipment.update","equipment.read");
         f.verifyLastActorPermissions(f.equipment.data.targetId,false,"equipment.update");
@@ -309,22 +311,25 @@ public class EquipmentServiceRequestUiTest extends BaseUITest {
         page.waitForCondition(()->"ACCEPTED".equals(f.read(req).get("status")));f.assertMarkOnly(requested,before.get(requested),f.serviceA.getId());
         servicePage.openFree(f.equipment.data.marker);servicePage.action(direct,"claim");servicePage.confirmClaim();
         assertThat(servicePage.row(direct)).isHidden();f.assertMarkOnly(direct,before.get(direct),f.serviceA.getId());
-        f.trackOwnServiceCategories(f.serviceA.getId());list.open();list.selectGroupByName(f.equipment.data.marker+"-own-category");dialog.open();
-        servicePage.createBulkServiceCategory(f.equipment.data.marker+"-own-classification");
-        assertThat(dialog.submit()).isEnabled();attachScreenshot("TC-EQU-SREQ-UI-015 — own service category ready to save");
-        dialog.submit().click();assertThat(dialog.root()).isHidden();
-        var category=(Map<?,?>)f.equipment.read(own).get("serviceCategory");assertThat(category).isNotNull();long categoryId=((Number)category.get("id")).longValue();
+        for(long id:List.of(requested,direct))assertThat(((Number)((Map<?,?>)before.get(id).get("storage")).get("id")).longValue()).isNotEqualTo(f.serviceA.getId());
+        assertThat(f.equipment.data.stock(f.serviceA.getId())).isEmpty();
+        f.trackOwnServiceCategories(f.serviceA.getId());
+        servicePage.createServiceCategory(f.equipment.data.marker+"-remote-classification");
+        attachScreenshot("TC-EQU-SREQ-UI-015 — category created for remote-only service");
+        var createdCategories=(List<?>)f.serviceCategories(f.serviceA.getId()).get("categories");
+        assertThat(createdCategories).hasSize(1);
+        long categoryId=((Number)((Map<?,?>)createdCategories.getFirst()).get("id")).longValue();
         var assigned=f.assignServiceCategory(f.serviceA.getId(),categoryId,List.of(requested,direct),actor);ok(assigned);
         assertThat(assigned.jsonPath().getInt("updated")).isEqualTo(2);assertThat(assigned.jsonPath().getList("skipped")).isEmpty();
-        var after=f.equipment.snapshots(List.of(requested,direct,own));
-        for(long id:List.of(requested,direct,own)){
+        var after=f.equipment.snapshots(List.of(requested,direct));
+        for(long id:List.of(requested,direct)){
             assertThat(((Number)((Map<?,?>)after.get(id).get("service")).get("id")).longValue()).isEqualTo(f.serviceA.getId());
             assertThat(((Number)((Map<?,?>)after.get(id).get("serviceCategory")).get("id")).longValue()).isEqualTo(categoryId);
             for(var entry:before.get(id).entrySet())if(!Set.of("service","serviceCategory").contains(entry.getKey()))
                 assertThat(after.get(id).get(entry.getKey())).as("Mark/category preserves %s of %s",entry.getKey(),id).isEqualTo(entry.getValue());
         }
         var categories=f.serviceCategories(f.serviceA.getId());var rows=(List<?>)categories.get("categories");assertThat(rows).hasSize(1);
-        assertThat(((Number)((Map<?,?>)rows.getFirst()).get("equipmentCount")).intValue()).isEqualTo(3);
+        assertThat(((Number)((Map<?,?>)rows.getFirst()).get("equipmentCount")).intValue()).isEqualTo(2);
         assertThat((List<?>)f.serviceCategories(f.serviceB.getId()).get("categories")).isEmpty();
         f.equipment.assertUnchanged(control);assertThat(f.read(req).get("status")).isEqualTo("ACCEPTED");assertThat(f.list(f.serviceA.getId(),null)).hasSize(1);
         try{Allure.addAttachment("Service marking and category readback","application/json",new com.fasterxml.jackson.databind.ObjectMapper()
@@ -334,15 +339,18 @@ public class EquipmentServiceRequestUiTest extends BaseUITest {
     }
 
     @Test(groups="equipment-service-remote-category-ui") @TestCaseId("TC-EQU-SREQ-UI-016")
-    @Description("UI-категоризація віддаленого позначеного майна: ADMIN готує remote на target, own на A й непозначений контроль. Scoped A має equipment.read/update на A та read на target, явно не update на target/control. A створює категорію через UI; Майно служби показує remote/own, відкривається картка remote. Довідник категорій показує 2 без категорії; реальне посилання веде до майна, де remote має бути доступне для bulk призначення категорії. Жодного API assign у сценарії. GET категорії, фізичних полів і контролю після UI; відсутність remote у робочому списку є FAIL, а не пропуском чи API-обходом.")
+    @Description("Керівник служби A: штатна роль Керівник локації лише на A, без ручних permission grants. Лише позначені remote на target/control, stock A порожній. Effective read/update на A, не update на фізичних локаціях. UI створення категорії → assets → count 2 без категорії → список. UI-016 перевіряє саме перехід з count; пряме UI-призначення окремо перевіряє UI-017. API assign відсутній; блокер переходу дає FAIL.")
     public void remoteServiceCategoryCanBeAssignedThroughUiWithoutPhysicalUpdate(){
         long remote=f.createEquipment("remote-ui-category",1,false).getFirst();
-        long own=f.createOwnServiceEquipment("own-ui-category",f.serviceA.getId());
-        ok(f.editService(remote,f.serviceA.getId(),UserRole.ADMIN));ok(f.editService(own,f.serviceA.getId(),UserRole.ADMIN));
-        var before=f.equipment.snapshots(List.of(remote,own));var control=f.equipment.snapshots(f.createEquipment("untouched-ui-category",1,true));
-        var actor=f.actor(getPlaywrightSessionProvider(),f.serviceA.getId(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);
-        f.grantLastActor(f.serviceA.getId(),"equipment.update","equipment.read");
-        f.grantLastActor(f.equipment.data.targetId,"equipment.read","location.read");
+        long otherRemote=f.createEquipment("other-remote-ui-category",1,true).getFirst();
+        ok(f.editService(remote,f.serviceA.getId(),UserRole.ADMIN));ok(f.editService(otherRemote,f.serviceA.getId(),UserRole.ADMIN));
+        var before=f.equipment.snapshots(List.of(remote,otherRemote));var control=f.equipment.snapshots(f.createEquipment("untouched-ui-category",1,false));
+        long foreign=f.createEquipment("foreign-ui-category",1,true).getFirst();ok(f.editService(foreign,f.serviceB.getId(),UserRole.ADMIN));
+        var foreignBefore=f.equipment.snapshots(List.of(foreign));
+        for(long id:List.of(remote,otherRemote))assertThat(((Number)((Map<?,?>)before.get(id).get("storage")).get("id")).longValue()).isNotEqualTo(f.serviceA.getId());
+        assertThat(f.equipment.data.stock(f.serviceA.getId())).isEmpty();
+        var actor=f.serviceLocationHead(getPlaywrightSessionProvider());
+        f.verifyLastActorPermissions(f.serviceA.getId(),true,"equipment.read","equipment.update");
         f.verifyLastActorPermissions(f.equipment.data.targetId,false,"equipment.update");
         f.verifyLastActorPermissions(f.equipment.data.controlId,false,"equipment.update");
         injectSessionCookies(apiExecutor.sessionCookies(actor),sessionCookieDomain());injectWorkspaceView(actor,f.serviceA.getId());
@@ -355,7 +363,7 @@ public class EquipmentServiceRequestUiTest extends BaseUITest {
         long categoryId=((Number)((Map<?,?>)categoryRows.getFirst()).get("id")).longValue();
         assertThat(page.getByTestId("service-category-without-equipment")).containsText("2");
         attachScreenshot("TC-EQU-SREQ-UI-016 — category created and two units without category");
-        servicePage.openAssets();servicePage.assertAssetRows(List.of(remote,own));
+        servicePage.openAssets();servicePage.assertAssetRows(List.of(remote,otherRemote));
         attachScreenshot("TC-EQU-SREQ-UI-016 — remote unit is visible in service assets");
         page.getByTestId("service-assets-row-"+remote+"-open").click();
         var detail=page.getByRole(com.microsoft.playwright.options.AriaRole.DIALOG)
@@ -364,27 +372,101 @@ public class EquipmentServiceRequestUiTest extends BaseUITest {
         boolean detailEditVisible=page.getByTestId("equipment-detail-edit").isVisible();
         attachScreenshot("TC-EQU-SREQ-UI-016 — remote detail and available actions");
         page.keyboard().press("Escape");assertThat(detail).isHidden();
-        servicePage.openCategories();page.getByTestId("service-category-without-equipment").click();list.waitForLoaded();
+        servicePage.openCategories();
+        Allure.step("Open uncategorized service equipment through its real UI count", () -> {
+            page.getByTestId("service-category-without-equipment").click();
+            f.equipment.assertUnchanged(before);f.equipment.assertUnchanged(control);f.equipment.assertUnchanged(foreignBefore);
+            try{Allure.addAttachment("Remote category navigation readback","application/json",new com.fasterxml.jackson.databind.ObjectMapper()
+                    .writeValueAsString(Map.of("urlAfterClick",page.url(),"serviceId",f.serviceA.getId(),
+                            "physicalLocationIds",List.of(f.equipment.data.targetId,f.equipment.data.controlId),"remoteId",remote,"otherRemoteId",otherRemote,
+                            "categoryList",categories,"before",before,"afterClick",f.equipment.snapshots(List.of(remote,otherRemote)),
+                            "uiRequests",uiRequests)),".json");}
+            catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new RuntimeException(e);}
+            attachScreenshot("TC-EQU-SREQ-UI-016 — uncategorized count navigation");
+            // The count must open the service equipment list; a static count cannot provide category assignment.
+            assertThat(page).hasURL(java.util.regex.Pattern.compile(".*/equipment(?:/service/assets)?(?:\\?.*)?$"));
+        });
+        list.waitForLoaded();
         boolean remoteVisible=list.isEquipmentNameVisible(f.equipment.data.marker+"-remote-ui-category");
-        boolean ownVisible=list.isEquipmentNameVisible(f.equipment.data.marker+"-own-ui-category");
-        String listUrl=page.url();var after=f.equipment.snapshots(List.of(remote,own));
-        f.equipment.assertUnchanged(before);f.equipment.assertUnchanged(control);
+        boolean otherRemoteVisible=list.isEquipmentNameVisible(f.equipment.data.marker+"-other-remote-ui-category");
+        String listUrl=page.url();var after=f.equipment.snapshots(List.of(remote,otherRemote));
+        f.equipment.assertUnchanged(before);f.equipment.assertUnchanged(control);f.equipment.assertUnchanged(foreignBefore);
         try{Allure.addAttachment("Remote service category UI evidence","application/json",new com.fasterxml.jackson.databind.ObjectMapper()
-                .writeValueAsString(Map.of("serviceId",f.serviceA.getId(),"physicalLocationId",f.equipment.data.targetId,
-                        "categoryId",categoryId,"categoryList",categories,"remoteId",remote,"ownId",own,
-                        "ui",Map.of("linkedListUrl",listUrl,"remoteVisible",remoteVisible,"ownVisible",ownVisible,"remoteDetailEditVisible",detailEditVisible),
+                .writeValueAsString(Map.of("serviceId",f.serviceA.getId(),"physicalLocationIds",List.of(f.equipment.data.targetId,f.equipment.data.controlId),
+                        "categoryId",categoryId,"categoryList",categories,"remoteId",remote,"otherRemoteId",otherRemote,
+                        "ui",Map.of("linkedListUrl",listUrl,"remoteVisible",remoteVisible,"otherRemoteVisible",otherRemoteVisible,"remoteDetailEditVisible",detailEditVisible),
                         "before",before,"afterBeforeAssignment",after,"uiRequests",uiRequests)),".json");}
         catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new RuntimeException(e);}
         attachScreenshot("TC-EQU-SREQ-UI-016 — actual uncategorized equipment link destination");
         assertThat(remoteVisible).as("Посилання на 2 одиниці без категорії має давати службi A віддалене майно для UI-категоризації без equipment.update фізичної локації").isTrue();
+        assertThat(otherRemoteVisible).as("Друга позначена віддалена одиниця входить до фільтра A").isTrue();
+        assertThat(list.isEquipmentNameVisible(f.equipment.data.marker+"-foreign-ui-category")).isFalse();
+        assertThat(list.isEquipmentNameVisible(f.equipment.data.marker+"-untouched-ui-category")).isFalse();
         list.selectGroupByName(f.equipment.data.marker+"-remote-ui-category");dialog.open();
         page.getByTestId("equipment-bulk-service-category").click();page.getByTestId("equipment-bulk-service-category-"+categoryId).click();
         attachScreenshot("TC-EQU-SREQ-UI-016 — remote service category selected");dialog.submit().click();assertThat(dialog.root()).isHidden();
         var saved=f.equipment.read(remote);assertThat(((Number)((Map<?,?>)saved.get("serviceCategory")).get("id")).longValue()).isEqualTo(categoryId);
         for(var entry:before.get(remote).entrySet())if(!"serviceCategory".equals(entry.getKey()))assertThat(saved.get(entry.getKey())).as("Preserve %s",entry.getKey()).isEqualTo(entry.getValue());
-        f.equipment.assertUnchanged(Map.of(own,before.get(own)));f.equipment.assertUnchanged(control);
+        f.equipment.assertUnchanged(Map.of(otherRemote,before.get(otherRemote)));f.equipment.assertUnchanged(control);f.equipment.assertUnchanged(foreignBefore);
         assertThat((List<?>)f.serviceCategories(f.serviceB.getId()).get("categories")).isEmpty();
         attachScreenshot("TC-EQU-SREQ-UI-016 — remote category persisted");
+    }
+
+    @Test(groups="equipment-service-direct-category-ui") @TestCaseId("TC-EQU-SREQ-UI-017")
+    @Description("Керівник служби: штатна роль Керівник локації scoped на службу A, без ручних permission grants. Лише позначені remote на L1/L2, stock A порожній. UI довідник створення категорії → безпосередньо Майно служби → картка remote → Редагувати → Категорія служби → save. GET і повторне відкриття форми; фізичні поля, інша remote, B/unmarked незмінні. Лічильник Не вказано і API assign не використовуються.")
+    public void serviceHeadAssignsRemoteCategoryDirectlyFromServiceAssets(){
+        long remote=f.createEquipment("direct-assets-category",1,false).getFirst();
+        long other=f.createEquipment("direct-assets-other",1,true).getFirst();
+        long foreign=f.createEquipment("direct-assets-foreign",1,true).getFirst();
+        long free=f.createEquipment("direct-assets-free",1,false).getFirst();
+        ok(f.editService(remote,f.serviceA.getId(),UserRole.ADMIN));ok(f.editService(other,f.serviceA.getId(),UserRole.ADMIN));
+        ok(f.editService(foreign,f.serviceB.getId(),UserRole.ADMIN));
+        var before=f.equipment.snapshots(List.of(remote,other,foreign,free));
+        var uiMutations=new ArrayList<Map<String,Object>>();
+        page.onResponse(response->{if((response.url().contains("/equipment/"+remote)||response.url().contains("/categories/equipment"))&&!"GET".equals(response.request().method()))
+            uiMutations.add(Map.of("method",response.request().method(),"url",response.url(),"status",response.status(),"body",Objects.toString(response.request().postData(),"")));});
+        assertThat(f.equipment.data.stock(f.serviceA.getId())).isEmpty();
+        var actor=f.serviceLocationHead(getPlaywrightSessionProvider());
+        f.verifyLastActorPermissions(f.serviceA.getId(),true,"equipment.read","equipment.update");
+        for(long location:List.of(f.equipment.data.targetId,f.equipment.data.controlId))f.verifyLastActorPermissions(location,false,"equipment.update");
+        injectSessionCookies(apiExecutor.sessionCookies(actor),sessionCookieDomain());injectWorkspaceView(actor,f.serviceA.getId());
+        f.trackOwnServiceCategories(f.serviceA.getId());String name=f.equipment.data.marker+"-direct-assets-classification";
+        servicePage.createServiceCategory(name);
+        var categories=(List<?>)f.serviceCategories(f.serviceA.getId()).get("categories");assertThat(categories).hasSize(1);
+        long category=((Number)((Map<?,?>)categories.getFirst()).get("id")).longValue();
+        servicePage.openAssets();servicePage.assertAssetRows(List.of(remote,other));
+        page.getByTestId("service-assets-row-"+remote).click();
+        assertThat(page.getByTestId("service-assets-card")).isVisible();
+        var more=page.getByTestId("service-assets-card-more");if(more.isVisible())more.click();
+        var edit=page.getByTestId("service-assets-card-edit");
+        try{Allure.addAttachment("Direct assets category evidence","application/json",new com.fasterxml.jackson.databind.ObjectMapper()
+                .writeValueAsString(Map.of("serviceId",f.serviceA.getId(),"remoteId",remote,"categoryId",category,"url",page.url(),
+                        "editVisible",edit.isVisible(),"before",before,"afterBeforeEdit",f.equipment.snapshots(before.keySet()))),".json");}
+        catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new RuntimeException(e);}
+        attachScreenshot("TC-EQU-SREQ-UI-017 — service head remote asset actions");
+        assertThat(edit).isVisible();assertThat(edit).isEnabled();edit.click();
+        var form=page.getByRole(com.microsoft.playwright.options.AriaRole.DIALOG,new com.microsoft.playwright.Page.GetByRoleOptions().setName("Редагування майна"));
+        var choice=page.getByTestId("equipment-form-service-category");assertThat(choice).isEnabled();choice.click();
+        page.getByTestId("equipment-form-service-category-"+category).click();
+        attachScreenshot("TC-EQU-SREQ-UI-017 — remote service category selected");
+        // A selection can submit and close the form before the explicit save click is scheduled.
+        // Only persisted GET below proves success; a disappearing form by itself is insufficient.
+        try{if(form.isVisible())page.getByTestId("equipment-form-submit").click(new com.microsoft.playwright.Locator.ClickOptions().setTimeout(3000));}
+        catch(com.microsoft.playwright.TimeoutError e){if(form.isVisible())throw e;}
+        assertThat(form).isHidden();
+        var saved=f.equipment.read(remote);
+        try{Allure.addAttachment("Direct assets save readback","application/json",new com.fasterxml.jackson.databind.ObjectMapper()
+                .writeValueAsString(Map.of("uiMutations",uiMutations,"before",before,"after",saved,"expectedCategoryId",category)),".json");}
+        catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new RuntimeException(e);}
+        assertThat(saved.get("serviceCategory")).as("UI selection/save must persist the selected service category").isNotNull();
+        assertThat(((Number)((Map<?,?>)saved.get("serviceCategory")).get("id")).longValue()).isEqualTo(category);
+        for(var entry:before.get(remote).entrySet())if(!"serviceCategory".equals(entry.getKey()))assertThat(saved.get(entry.getKey())).as("Preserve %s",entry.getKey()).isEqualTo(entry.getValue());
+        f.equipment.assertUnchanged(Map.of(other,before.get(other),foreign,before.get(foreign),free,before.get(free)));
+        servicePage.openAssets();page.getByTestId("service-assets-row-"+remote).click();
+        assertThat(page.getByTestId("service-assets-card")).isVisible();
+        if(more.isVisible())more.click();edit.click();assertThat(choice).containsText(name);
+        attachScreenshot("TC-EQU-SREQ-UI-017 — remote category persisted after reopening");
+        Allure.addAttachment("Direct assets category persisted","application/json",saved.toString(),".json");
     }
 
     @Test(groups="equipment-service-completion") @TestCaseId("TC-EQU-SREQ-UI-014")
@@ -392,14 +474,32 @@ public class EquipmentServiceRequestUiTest extends BaseUITest {
     public void realBellNavigationAndColleagueInvalidationRequireActualDeliveries(){
         var actor=f.actor(getPlaywrightSessionProvider(),f.serviceA.getId(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);
         var colleague=f.actor(getPlaywrightSessionProvider(),f.serviceA.getId(),false,UserRole.ORDER_SOURCE_KEEPER);
+        var identity=apiExecutor.execute(USER_GET_ME,colleague);ok(identity);
+        boolean subscribed=identity.jsonPath().getBoolean("subscribedToNotifications");
+        var pollResponses=new ArrayList<Map<String,Object>>();
+        page.onResponse(response->{
+            if(response.url().contains("/notifications/browser-notifications"))try{
+                pollResponses.add(Map.of("url",response.url(),"status",response.status(),"body",response.text()));
+            }catch(RuntimeException unavailable){pollResponses.add(Map.of("error",unavailable.getClass().getSimpleName()));}
+        });
         injectSessionCookies(apiExecutor.sessionCookies(colleague),sessionCookieDomain());injectWorkspaceView(colleague,f.serviceA.getId());
         servicePage.openRequests();servicePage.assertRequestRows(List.of());
         var ids=f.createEquipment("bell-navigation",2,false);long first=newRequest(ids.get(0)),second=newRequest(ids.get(1));
         var bell=new NotificationBellPage(page);bell.openBell();
-        boolean delivered;
-        try{page.waitForCondition(()->bell.hasNotificationContaining("Запит №"+first),new com.microsoft.playwright.Page.WaitForConditionOptions().setTimeout(20000));delivered=true;}
-        catch(com.microsoft.playwright.TimeoutError missing){delivered=false;}
+        // Two 15-second UI poll periods plus asynchronous delivery; do not confuse a short wait with no delivery.
+        try{page.waitForCondition(()->bell.hasNotificationContaining("Запит №"+first)&&bell.hasNotificationContaining("Запит №"+second),
+                new com.microsoft.playwright.Page.WaitForConditionOptions().setTimeout(45000));}
+        catch(com.microsoft.playwright.TimeoutError missing){/* Preserve the actual inbox below. */}
+        boolean delivered=bell.hasNotificationContaining("Запит №"+first);
         boolean secondDelivered=bell.hasNotificationContaining("Запит №"+second);
+        try{Allure.addAttachment("Bell polling evidence","application/json",new com.fasterxml.jackson.databind.ObjectMapper()
+                .writeValueAsString(Map.of("subscribedToNotifications",subscribed,"waitMs",45000,"firstRequest",first,
+                        "secondRequest",second,"pollResponses",pollResponses)),".json");}
+        catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new RuntimeException(e);}
+        if(!delivered||!secondDelivered){
+            var pending=apiExecutor.execute(NOTIFICATION_BROWSER_GET,colleague);ok(pending);
+            Allure.addAttachment("Bell delivery diagnostic after UI timeout","application/json",pending.asString(),".json");
+        }
         attachScreenshot("TC-EQU-SREQ-UI-014 — actual notification inbox before decisions");
         var softly=new org.assertj.core.api.SoftAssertions();
         softly.assertThat(delivered).as("Реальна доставка потрібна для перевірки переходу").isTrue();

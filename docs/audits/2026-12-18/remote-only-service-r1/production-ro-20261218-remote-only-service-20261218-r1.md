@@ -1,0 +1,55 @@
+# TCM evidence
+
+```json
+{
+  "endpoint": "http://tcm.local",
+  "imported": {
+    "runId": 815,
+    "matched": 2,
+    "created": 2,
+    "updated": 0,
+    "skippedManual": 0,
+    "skippedOutOfScope": 0,
+    "unmatched": [],
+    "outOfScope": []
+  },
+  "run": {
+    "id": 815,
+    "name": "AUTO Equipment service requests / remote-only-service-20261218-r1",
+    "status": "COMPLETED",
+    "environment": "dev",
+    "version": null,
+    "assignee": "autotest",
+    "testPlanId": 127,
+    "testPlanName": "AUTO TP REQ-EQU-SREQ",
+    "startedAt": "2026-12-18T12:20:42.39594",
+    "completedAt": "2026-12-18T12:20:42.540603",
+    "createdAt": "2026-12-18T12:20:42.396038",
+    "items": [
+      {
+        "id": 23014,
+        "testId": "TC-EQU-SREQ-UI-015",
+        "title": "Служба без власного майна: UI прийняття/Моє та категорія віддаленим через API",
+        "status": "PASS",
+        "actualResult": null,
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-SREQ-UI-015",
+        "executedAt": "2026-12-18T14:18:26"
+      },
+      {
+        "id": 23015,
+        "testId": "TC-EQU-SREQ-UI-016",
+        "title": "Служба без власного майна: UI призначення категорії позначеному віддаленому майну",
+        "status": "FAIL",
+        "actualResult": "Page URL expected to match regex: .*/equipment(?:/service/assets)?(?:\\?.*)?$\nReceived: https://dev.cukerochka.sbs/equipment-categories\n\nCall log:\n  - Locator.expect with timeout 5000ms\n  - waiting for locator(\":root\")\n    9 × locator resolved to <html lang=\"uk\">…</html>\n      - unexpected value \"https://dev.cukerochka.sbs/equipment-categories\"",
+        "comment": null,
+        "defectId": null,
+        "automationTestId": "TC-EQU-SREQ-UI-016",
+        "executedAt": "2026-12-18T14:19:36"
+      }
+    ]
+  },
+  "readbackVerified": true
+}
+```

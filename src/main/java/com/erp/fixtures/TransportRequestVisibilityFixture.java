@@ -32,6 +32,7 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
     private final List<String> actorIds=new ArrayList<>();
     private final Set<UserRole> bound=new HashSet<>();
     private Map<String,Double> originalStock;
+    public final List<Long> requestIds=Collections.synchronizedList(new ArrayList<>());
 
     public TransportRequestVisibilityFixture(TestContext context,ApiExecutor api) {
         super(context,api);storages=new StorageFixture(context,api);regions=new StorageRegionFixture(context,api);
@@ -43,6 +44,11 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
     private StorageRegionResponse own(StorageRegionResponse r){regionIds.add(r.getId());manifest();return r;}
     private void bind(PlaywrightSessionProvider browser,StorageResponse location,UserRole slot) {
         var actor=users.createRestrictedOwner(browser,location);actorIds.add(actor.userId());
+        var access=new AccessFixture(testContext,apiExecutor);
+        assertThat(access.roleByName(TransportRequestRoleFixture.ROLE_NAME).getPermissionKeys()).contains("logistics-request.create").doesNotContain("location.read","resource.read","inventory.read");
+        access.ensureGrants(actor.userId(),
+                List.of(TransportRequestRoleFixture.ROLE_NAME),List.of(),
+                com.erp.models.access.GrantScopeKind.ALL,null);
         apiExecutor.setSessionForRole(slot,actor.username(),actor.password());bound.add(slot);apiExecutor.sessionCookies(slot);manifest();
     }
     @Step("Create owned REGIONS and FULL_ACCESS actors, visible/hidden locations and resource regions")
@@ -57,6 +63,16 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
         allowedResource=own(resources.createUniqueResource(marker+"-allowed"));
         revocableResource=own(resources.createUniqueResource(marker+"-revocable"));
         hiddenResource=own(resources.createUniqueResource(marker+"-hidden"));
+        var hiddenBody=com.erp.data.factories.ResourceDataFactory.uniqueResource(marker+"-hidden-weight",
+                testContext.get(com.erp.test_context.ContextKey.SHARED_UNIT_ID),testContext.get(com.erp.test_context.ContextKey.SHARED_RESOURCE_CATEGORY_ID))
+                .toBuilder().properties(List.of(com.erp.models.request.ResourcePropertyRequest.builder().name("Вага, г").value("777").build())).build();
+        resources.update(UserRole.ADMIN,hiddenResource.getId(),hiddenBody);
+        hiddenResource=resources.getById(UserRole.ADMIN,hiddenResource.getId());
+        assertThat(storages.update(UserRole.ADMIN,hidden.getId(),StorageDataFactory.fromExisting(hidden).alias(marker+"-hidden-alias").build()).statusCode()).isEqualTo(200);
+        hidden=storages.getById(UserRole.ADMIN,hidden.getId());
+        assertThat(storages.update(UserRole.ADMIN,visible.getId(),StorageDataFactory.fromExisting(visible).alias(marker+"-visible-alias").build()).statusCode()).isEqualTo(200);
+        visible=storages.getById(UserRole.ADMIN,visible.getId());
+        assertThat(call(LOGISTICS_ADDRESS_CREATE,UserRole.ADMIN,Map.of("address",marker+" secret address"),external.getId()).statusCode()).isEqualTo(200);
         locationRegion=own(regions.createRegion(visible,StorageAccessMode.FULL_ACCESS,marker+"-locations"));
         regions.addRegionLocations(locationRegion.getId(),visible.getId());regions.addRegionMembers(locationRegion.getId(),home.getId());
         resourceRegion=own(regions.createRegion(home,StorageAccessMode.RESOURCES,marker+"-resources"));
@@ -77,7 +93,7 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
     public void manifest() {
         Allure.addAttachment("Transport visibility owned manifest","application/json",json(Map.of(
                 "marker",marker,"locations",locations.stream().map(StorageResponse::getId).toList(),
-                "resources",catalog.stream().map(ResourceResponse::getId).toList(),"regions",regionIds,"actors",actorIds)),".json");
+                "resources",catalog.stream().map(ResourceResponse::getId).toList(),"regions",regionIds,"actors",actorIds,"requests",requestIds)),".json");
     }
     public static String json(Object value){try{return new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(value);}catch(Exception e){throw new IllegalStateException(e);}}
     public Response query(ApiEndpointDefinition endpoint,UserRole role,Map<String,?> params,Object... path){
@@ -106,6 +122,45 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
         if(revoke)regions.removeRegionResources(resourceRegion.getId(),revocableResource.getId());
         else regions.addRegionResources(resourceRegion.getId(),revocableResource.getId());
     }
+    public void revokeLocation(boolean revoke){
+        if(revoke)regions.removeRegionLocations(locationRegion.getId(),visible.getId());
+        else regions.addRegionLocations(locationRegion.getId(),visible.getId());
+    }
+    public Map<String,Object> body(boolean dictionaryFrom,boolean dictionaryTo,boolean dictionaryCargo){
+        var from=dictionaryFrom?Map.<String,Object>of("storageId",home.getId()):Map.<String,Object>of("name",hidden.getName(),"address",marker+" typed from");
+        var to=dictionaryTo?Map.<String,Object>of("storageId",visible.getId()):Map.<String,Object>of("name",external.getName(),"address",marker+" typed to");
+        var cargo=new LinkedHashMap<String,Object>(Map.of("type","OTHER","weightKg",12.5));
+        if(dictionaryCargo)cargo.put("resourceId",allowedResource.getId());else cargo.put("name",hiddenResource.getName());
+        return new LinkedHashMap<>(Map.of("from",from,"to",to,"cargo",List.of(cargo),
+                "loadingDate",java.time.LocalDate.now(java.time.ZoneId.of("Europe/Kyiv")).plusDays(2).toString(),
+                "loadingTime","10:30","comment",marker));
+    }
+    public Map<String,Object> submit(Map<String,Object> body){
+        var response=call(LOGISTICS_CREATE,restricted,body);
+        if(response.statusCode()==200)requestIds.add(response.jsonPath().getLong("id"));
+        assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
+        return read(response.jsonPath().getLong("id"));
+    }
+    public Map<String,Object> read(long id){var r=call(LOGISTICS_GET,restricted,null,id);assertThat(r.statusCode()).isEqualTo(200);return r.jsonPath().getMap("");}
+    public Map<String,Object> effects(){
+        var result=new LinkedHashMap<String,Object>();result.put("stock",stock());
+        var ids=new ArrayList<Long>();
+        for(var location:locations){var r=query(RELOCATION_GET_PAGE,UserRole.ADMIN,Map.of("senderIds",location.getId(),"receiverIds",location.getId(),"isOr",true,"size",500));assertThat(r.statusCode()).isEqualTo(200);ids.addAll(r.jsonPath().getList("content.id",Long.class));}
+        result.put("movements",new TreeSet<>(ids));
+        result.put("catalog",resources.getPage(UserRole.ADMIN,null,marker).stream().map(ResourceResponse::getId).sorted().toList());
+        result.put("locations",storages.getNamesInStorageContext(UserRole.ADMIN,fullHome.getId(),true).stream().filter(s->s.getName().contains(marker)).map(StorageResponse::getId).sorted().toList());
+        return result;
+    }
+    public StorageResponse aliasAnchor,aliasInside;
+    public StorageRegionResponse aliasRegion;
+    @Step("Owned REGIONS alias hides internal location names")
+    public void prepareAlias(){
+        aliasAnchor=own(storages.createRootStorage(marker+"-alias-anchor-private"));
+        aliasInside=own(storages.createRootStorage(marker+"-alias-inside-private"));
+        aliasRegion=own(regions.createRegion(aliasAnchor,StorageAccessMode.REGIONS,marker+"-region-alias"));
+        regions.addRegionLocations(aliasRegion.getId(),aliasInside.getId());regions.addRegionMembers(aliasRegion.getId(),home.getId());
+        assertThat(storages.getNamesInStorageContext(restricted,home.getId(),true)).anySatisfy(row->{assertThat(row.getId()).isEqualTo(aliasAnchor.getId());assertThat(row.getName()).isEqualTo(aliasRegion.getName());});
+    }
     public List<Long> mine(){return ids(query(LOGISTICS_MY,restricted,Map.of("size",500)),"content.id");}
     @Step("Snapshot owned stock and prove selection/submission has no inventory effects")
     public Map<String,Double> stock(){
@@ -117,6 +172,12 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
     public void cleanup(){
         var errors=new ArrayList<Throwable>();
         if(originalStock!=null)attempt(errors,()->assertThat(stock()).isEqualTo(originalStock));
+        for(long id:requestIds)attempt(errors,()->{
+            var r=call(LOGISTICS_GET,UserRole.ADMIN,null,id);assertThat(r.statusCode()).isEqualTo(200);var saved=r.jsonPath().getMap("");
+            if("NEW".equals(saved.get("status"))){assertThat(call(LOGISTICS_ACCEPT,UserRole.ADMIN,Map.of("version",saved.get("version")),id).statusCode()).isEqualTo(200);saved=call(LOGISTICS_GET,UserRole.ADMIN,null,id).jsonPath().getMap("");}
+            if("IN_WORK".equals(saved.get("status")))assertThat(call(LOGISTICS_CANCEL,UserRole.ADMIN,Map.of("version",saved.get("version")),id).statusCode()).isEqualTo(200);
+            assertThat(call(LOGISTICS_GET,UserRole.ADMIN,null,id).jsonPath().getString("status")).isIn("CANCELLED","DONE","DECLINED");
+        });
         for(var role:bound)attempt(errors,()->apiExecutor.restoreDefaultSessionForRole(role));
         attempt(errors,()->users.deactivateTrackedUsers());
         for(var id:actorIds)attempt(errors,()->assertThat(users.getUser(UserRole.ADMIN,id).isEnabled()).isFalse());
@@ -126,7 +187,7 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
         attempt(errors,()->TestArtifactCleanup.cleanupRegionsAndStorages(regions,storages));
         for(var s:locations)attempt(errors,()->assertThat(storages.getById(UserRole.ADMIN,s.getId()).getActive()).isFalse());
         for(var id:regionIds)attempt(errors,()->assertThat(call(STORAGE_REGION_GET_BY_ID,UserRole.ADMIN,null,id).statusCode()).isEqualTo(404));
-        Allure.addAttachment("Transport visibility cleanup verified",json(Map.of("marker",marker,"errors",errors.stream().map(Throwable::toString).toList(),"locations",locations.stream().map(StorageResponse::getId).toList(),"regions",regionIds,"resources",catalog.stream().map(ResourceResponse::getId).toList(),"actors",actorIds)));
+        Allure.addAttachment("Transport visibility cleanup verified",json(Map.of("marker",marker,"errors",errors.stream().map(Throwable::toString).toList(),"locations",locations.stream().map(StorageResponse::getId).toList(),"regions",regionIds,"resources",catalog.stream().map(ResourceResponse::getId).toList(),"actors",actorIds,"requests",requestIds)));
         if(!errors.isEmpty()){var e=new AssertionError("Transport visibility cleanup/inventory verification failed");errors.forEach(e::addSuppressed);throw e;}
     }
     private static void attempt(List<Throwable> errors,Runnable action){try{action.run();}catch(Throwable e){errors.add(e);}}

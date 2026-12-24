@@ -56,13 +56,15 @@ public class TransportRequestsPage extends BasePage {
     public void today(){testId("logistics-form-date").click();testId("logistics-form-date-today").click();testId("logistics-form-time-hour").click();page.getByRole(AriaRole.OPTION,new Page.GetByRoleOptions().setName("10").setExact(true)).click();testId("logistics-form-time-minute").click();page.getByRole(AriaRole.OPTION,new Page.GetByRoleOptions().setName("30").setExact(true)).click();}
     public void basic(TransportRequestFixture f){pick("from",f.from.getId(),f.from.getName());pick("to",f.to.getId(),f.to.getName());today();resource(f.resource.getId(),f.resource.getName());pallet("pieces").fill("600");}
     @Step("Submit form with real UI actions and retain returned ID for cleanup")
-    public long submit(TransportRequestFixture f){
+    public long submit(TransportRequestFixture f){return submitTracked(f.requestIds::add);}
+    public long submitVisibility(com.erp.fixtures.TransportRequestVisibilityFixture f){return submitTracked(f.requestIds::add);}
+    private long submitTracked(java.util.function.LongConsumer track){
         var response=page.waitForResponse(r->r.url().endsWith(LOGISTICS_CREATE.getPath()) && r.request().method().equals("POST"),()->testId("logistics-form-submit").click());
         org.assertj.core.api.Assertions.assertThat(response.status()).as(response.text()).isEqualTo(200);
         long id;
         try { id=new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.text()).get("id").asLong(); }
         catch(com.fasterxml.jackson.core.JsonProcessingException e){throw new IllegalStateException("Invalid transport response",e);}
-        f.requestIds.add(id);
+        track.accept(id);
         page.waitForURL("**/logistics/my-requests");return id;
     }
     @Step("Filter journal to this fixture's departure location")

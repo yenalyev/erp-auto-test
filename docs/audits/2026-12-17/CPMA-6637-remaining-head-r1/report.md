@@ -1,5 +1,9 @@
 # CPMA-6637: підтверджені проблеми під роллю керівника служби
 
+<!-- APPROVED FOREIGN CATEGORY READ -->
+> **Рішення користувача 18.12.2026:** API-читання категорій чужої служби керівником іншої служби/локації з 200 не є багом. Попередній висновок щодо витоку відкликано; історичні результати нижче збережені за старим контрактом. [Актуальний список — 3 проблеми](../CPMA-6637-remaining-head-r1/confirmed-problems.md), [погоджена вимога](../../../REQ-EQU-SCAT.md).
+
+
 **Під штатною роллю «Керівник локації (служби)» підтверджено всі чотири решти груп проблем.** Ретест ERP dev: **2 PASS / 6 FAIL / 0 SKIP**, configuration failures=0; cleanup **8/8 PASS**. Framework після змін: **193 PASS / 0 FAIL / 0 SKIP**, зокрема `RegressionSuiteCompletenessTest`.
 
 Дата: 17.12.2026, Europe/Kyiv. Frontend `https://dev.cukerochka.sbs`, API `https://dev.cukerochka.sbs/server`; фактичні endpoints підтверджені runner log. Production ERP не використовувався. Роботу агента завершено з доведеними дефектами, стан продукту в перевіреному scope — FAIL.

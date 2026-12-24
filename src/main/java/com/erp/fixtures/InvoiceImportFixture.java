@@ -46,8 +46,19 @@ public class InvoiceImportFixture {
 
     @Step("Arrange: власні parent/recipient/control локації та два ресурси")
     public void arrange() {
+        arrange(false);
+    }
+
+    public void arrangeService() {
+        arrange(true);
+    }
+
+    private void arrange(boolean service) {
         long root = location(storages.createRootStorage("invoice-import-parent")).getId();
-        recipient = location(storages.createChildStorage(root, "invoice-import-recipient"));
+        recipient = location(service ? storages.createStorage(
+                com.erp.data.factories.storage.StorageDataFactory.childStorage(root, "invoice-import-service")
+                        .features(Set.of(LocationFeature.SERVICE, LocationFeature.RELOCATIONS)).build())
+                : storages.createChildStorage(root, "invoice-import-recipient"));
         control = location(storages.createExternalChildStorage(root, "invoice-import-control"));
         resources.fetchSharedUnit(0);
         resources.fetchSharedResourceCategory();

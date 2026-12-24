@@ -20,6 +20,8 @@ public class InvoiceImportUiTest extends BaseUITest {
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN),sessionCookieDomain());
     }
     private InvoiceImportPage arrange() {
+        browserContext.clearCookies();
+        injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
         data=new InvoiceImportFixture(testContext,apiExecutor); data.arrange();
         injectWorkspaceView(UserRole.ADMIN,data.recipient.getId());
         return new InvoiceImportPage(page).open();
@@ -168,5 +170,48 @@ public class InvoiceImportUiTest extends BaseUITest {
         assertThat(ui.field("apply")).isDisabled();
         ui.attachScreenshot("TC-REL-IP-UI-005 — unknown template preview");
         ui.field("cancel").click(); data.assertUnchanged();
+    }
+
+    @Test @TestCaseId("TC-REL-IP-UI-006")
+    @Description("Керівник служби (штатний Керівник локації на динамічній SERVICE): XLSX import → apply → save без PDF/фото. Повторний GET і download мають зберегти оригінальні байти; контрольна локація й сусідній ресурс незмінні.")
+    public void serviceHeadSavesReceiptWithOnlyImportedXlsx() {
+        data = new InvoiceImportFixture(testContext, apiExecutor);
+        data.arrangeService();
+        data.bindOwner(getPlaywrightSessionProvider());
+        browserContext.clearCookies();
+        injectSessionCookies(cachedSessionCookies(UserRole.DYNAMIC_LOCATION_OWNER), sessionCookieDomain());
+        injectWorkspaceView(UserRole.DYNAMIC_LOCATION_OWNER, data.recipient.getId());
+        var ui = new InvoiceImportPage(page).open();
+        byte[] bytes = data.workbook(false, false);
+        ui.upload(bytes, "original-invoice.xlsx");
+        assertThat(ui.dialog()).isVisible();
+        ui.source(data.control.getName());
+        ui.field("remember").uncheck();
+        ui.attachScreenshot("TC-REL-IP-UI-006 — service head XLSX preview");
+        ui.field("apply").click();
+        assertThat(ui.dialog()).hasCount(0);
+        ui.attachScreenshot("TC-REL-IP-UI-006 — only imported XLSX before save");
+        var received = page.waitForResponse(r -> r.request().method().equals("POST")
+                && r.url().contains("/relocations/receive"), () -> new RelocationCreateInputPage(page).submit());
+        String body = received.text();
+        Allure.addAttachment("TC-REL-IP-UI-006 receive", "application/json", body, ".json");
+        long id = 0;
+        if (received.ok()) {
+            try { id = new com.fasterxml.jackson.databind.ObjectMapper().readTree(body).path("id").asLong(); }
+            catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+            data.trackRelocation(id);
+        }
+        org.assertj.core.api.Assertions.assertThat(received.status()).as(body).isBetween(200, 299);
+        var saved = data.savedRelocation(id);
+        Allure.addAttachment("TC-REL-IP-UI-006 persisted receipt", "application/json", new com.google.gson.Gson().toJson(saved), ".json");
+        org.assertj.core.api.Assertions.assertThat(saved.get("invoiceNumber")).isEqualTo(data.marker);
+        org.assertj.core.api.Assertions.assertThat(data.stock(data.recipient.getId(), data.resource.getId())).isEqualTo(1234.5);
+        org.assertj.core.api.Assertions.assertThat(data.stock(data.recipient.getId(), data.sibling.getId())).isZero();
+        org.assertj.core.api.Assertions.assertThat(data.stock(data.control.getId(), data.resource.getId())).isZero();
+        var original = apiExecutor.execute(com.erp.api.endpoints.ApiEndpointDefinition.INVOICE_GET_EXTERNAL_DOWNLOAD,
+                UserRole.DYNAMIC_LOCATION_OWNER, null, id, data.recipient.getId());
+        ui.attachScreenshot("TC-REL-IP-UI-006 — service head saved receipt");
+        org.assertj.core.api.Assertions.assertThat(original.statusCode()).as("Original XLSX download by service head").isEqualTo(200);
+        org.assertj.core.api.Assertions.assertThat(original.asByteArray()).containsExactly(bytes);
     }
 }

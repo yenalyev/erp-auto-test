@@ -148,8 +148,9 @@ def finalize(c, env):
         assert {r['testId']: r['status'] for r in run['items']} == {r['testId']: r['status'] for r in saved['run']['items']}
         runs.append(run)
     if runs:
-        latest = max(runs, key=lambda run: run['id'])
-        latest_status = {item['testId']: item['status'] for item in latest['items']}
+        latest_status = {}
+        for run in sorted(runs, key=lambda run: run['id']):
+            latest_status.update({item['testId']: item['status'] for item in run['items']})
         assert all(case['executionStatus'] == latest_status[case['testId']] for case in cases)
     save(env + '-final-readback', dict(endpoint=c.base_url, feature=actual, cases=cases, runs=runs, verified=True))
     print(env, 'final readback verified', actual['id'], 'runs', [r['id'] for r in runs], flush=True)

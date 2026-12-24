@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="2" passed="2" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-18T13:51:24 EET" name="Surefire suite" finished-at="2026-12-18T13:53:04 EET" duration-ms="100131">
+    <groups>
+      <group name="equipment-service-marking-retest">
+        <method signature="EquipmentServiceRequestUiTest.acceptClaimAndOwnServiceCategoryHaveNoCategoryProfileBlocker()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" name="acceptClaimAndOwnServiceCategoryHaveNoCategoryProfileBlocker" class="com.erp.tests.ui.EquipmentServiceRequestUiTest"/>
+      </group> <!-- equipment-service-marking-retest -->
+    </groups>
+    <test started-at="2026-12-18T13:51:24 EET" name="Surefire test" finished-at="2026-12-18T13:53:04 EET" duration-ms="100131">
+      <class name="com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest">
+        <test-method is-config="true" signature="globalSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:51:16 EET" name="globalSetup" finished-at="2026-12-18T13:51:24 EET" duration-ms="8114" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalSetup -->
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:51:24 EET" name="baseTestClassSetup" finished-at="2026-12-18T13:51:24 EET" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="setupFunctionalContext()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:51:24 EET" name="setupFunctionalContext" finished-at="2026-12-18T13:51:24 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setupFunctionalContext -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:51:24 EET" name="testSetup" finished-at="2026-12-18T13:51:24 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:51:24 EET" name="arrange" finished-at="2026-12-18T13:51:39 EET" duration-ms="14344" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="markedEquipmentCountsInServiceDashboardAndLocationFilters()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:51:39 EET" name="markedEquipmentCountsInServiceDashboardAndLocationFilters" finished-at="2026-12-18T13:51:48 EET" duration-ms="9471" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- markedEquipmentCountsInServiceDashboardAndLocationFilters -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:51:48 EET" name="cleanup" finished-at="2026-12-18T13:52:03 EET" duration-ms="15084" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:52:03 EET" name="testTeardown" finished-at="2026-12-18T13:52:03 EET" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:52:03 EET" name="classTeardown" finished-at="2026-12-18T13:52:03 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+        <test-method is-config="true" signature="globalTeardown()[pri:0, instance:com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest@1c9fbb61]" started-at="2026-12-18T13:53:04 EET" name="globalTeardown" finished-at="2026-12-18T13:53:04 EET" duration-ms="235" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- globalTeardown -->
+      </class> <!-- com.erp.tests.functional.equipment.EquipmentServiceRequestApiTest -->
+      <class name="com.erp.tests.ui.EquipmentServiceRequestUiTest">
+        <test-method is-config="true" signature="baseTestClassSetup()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:52:03 EET" name="baseTestClassSetup" finished-at="2026-12-18T13:52:03 EET" duration-ms="11" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- baseTestClassSetup -->
+        <test-method is-config="true" signature="testSetup()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:52:03 EET" name="testSetup" finished-at="2026-12-18T13:52:03 EET" duration-ms="147" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testSetup -->
+        <test-method is-config="true" signature="arrange()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:52:03 EET" name="arrange" finished-at="2026-12-18T13:52:07 EET" duration-ms="3714" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- arrange -->
+        <test-method signature="acceptClaimAndOwnServiceCategoryHaveNoCategoryProfileBlocker()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:52:07 EET" name="acceptClaimAndOwnServiceCategoryHaveNoCategoryProfileBlocker" finished-at="2026-12-18T13:52:42 EET" duration-ms="35056" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- acceptClaimAndOwnServiceCategoryHaveNoCategoryProfileBlocker -->
+        <test-method is-config="true" signature="cleanup()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:52:42 EET" name="cleanup" finished-at="2026-12-18T13:53:04 EET" duration-ms="21790" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- cleanup -->
+        <test-method is-config="true" signature="uiTestTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:53:04 EET" name="uiTestTeardown" finished-at="2026-12-18T13:53:04 EET" duration-ms="9" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- uiTestTeardown -->
+        <test-method is-config="true" signature="testTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:53:04 EET" name="testTeardown" finished-at="2026-12-18T13:53:04 EET" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testTeardown -->
+        <test-method is-config="true" signature="classTeardown()[pri:0, instance:com.erp.tests.ui.EquipmentServiceRequestUiTest@6ed922e1]" started-at="2026-12-18T13:53:04 EET" name="classTeardown" finished-at="2026-12-18T13:53:04 EET" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- classTeardown -->
+      </class> <!-- com.erp.tests.ui.EquipmentServiceRequestUiTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

@@ -1,0 +1,106 @@
+# Exact r2/r3 ownership cleanup and readback
+
+- Movement 34443: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34444: FINISHED confirmed by exact IDs journal.
+- Movement 34448: FINISHED confirmed by exact IDs journal.
+- Movement 34446: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34447: FINISHED confirmed by exact IDs journal.
+- Movement 34441: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34442: FINISHED confirmed by exact IDs journal.
+- Movement 34445: FINISHED confirmed by exact IDs journal.
+- Movement 34440: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34452: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34453: FINISHED confirmed by exact IDs journal.
+- Movement 34458: FINISHED confirmed by exact IDs journal.
+- Movement 34455: FINISHED confirmed by exact IDs journal.
+- Movement 34449: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34450: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34451: FINISHED confirmed by exact IDs journal.
+- Movement 34456: AUTO_FINISHED confirmed by exact IDs journal.
+- Movement 34457: FINISHED confirmed by exact IDs journal.
+- Movement 34454: FINISHED confirmed by exact IDs journal.
+- Map 6320: absent from active list after cleanup.
+- Map 6323: absent from active list after cleanup.
+- Map 6322: absent from active list after cleanup.
+- Map 6321: absent from active list after cleanup.
+- Map 6324: absent from active list after cleanup.
+- Map 6328: absent from active list after cleanup.
+- Map 6326: absent from active list after cleanup.
+- Map 6327: absent from active list after cleanup.
+- Map 6325: absent from active list after cleanup.
+- Location 20230: active=false confirmed by GET.
+- Location 20232: active=false confirmed by GET.
+- Location 20242: active=false confirmed by GET.
+- Location 20244: active=false confirmed by GET.
+- Location 20247: active=false confirmed by GET.
+- Location 20249: active=false confirmed by GET.
+- Location 20257: active=false confirmed by GET.
+- Location 20259: active=false confirmed by GET.
+- Location 20220: active=false confirmed by GET.
+- Location 20222: active=false confirmed by GET.
+- Location 20226: active=false confirmed by GET.
+- Location 20228: active=false confirmed by GET.
+- Location 20236: active=false confirmed by GET.
+- Location 20240: active=false confirmed by GET.
+- Location 20245: active=false confirmed by GET.
+- Location 20250: active=false confirmed by GET.
+- Location 20253: active=false confirmed by GET.
+- Location 20255: active=false confirmed by GET.
+- Location 20214: active=false confirmed by GET.
+- Location 20218: active=false confirmed by GET.
+- Location 20223: active=false confirmed by GET.
+- Location 20224: active=false confirmed by GET.
+- Location 20225: active=false confirmed by GET.
+- Location 20227: active=false confirmed by GET.
+- Location 20231: active=false confirmed by GET.
+- Location 20233: active=false confirmed by GET.
+- Location 20237: active=false confirmed by GET.
+- Location 20239: active=false confirmed by GET.
+- Location 20243: active=false confirmed by GET.
+- Location 20248: active=false confirmed by GET.
+- Location 20251: active=false confirmed by GET.
+- Location 20252: active=false confirmed by GET.
+- Location 20254: active=false confirmed by GET.
+- Location 20258: active=false confirmed by GET.
+- Location 20211: active=false confirmed by GET.
+- Location 20215: active=false confirmed by GET.
+- Location 20217: active=false confirmed by GET.
+- Location 20221: active=false confirmed by GET.
+- Location 20229: active=false confirmed by GET.
+- Location 20234: active=false confirmed by GET.
+- Location 20235: active=false confirmed by GET.
+- Location 20238: active=false confirmed by GET.
+- Location 20241: active=false confirmed by GET.
+- Location 20246: active=false confirmed by GET.
+- Location 20256: active=false confirmed by GET.
+- Location 20212: active=false confirmed by GET.
+- Location 20213: active=false confirmed by GET.
+- Location 20216: active=false confirmed by GET.
+- Location 20219: active=false confirmed by GET.
+- Resource 19064: active=false confirmed by GET.
+- Resource 19065: active=false confirmed by GET.
+- Resource 19071: active=false confirmed by GET.
+- Resource 19072: active=false confirmed by GET.
+- Resource 19073: active=false confirmed by GET.
+- Resource 19069: active=false confirmed by GET.
+- Resource 19070: active=false confirmed by GET.
+- Resource 19063: active=false confirmed by GET.
+- Resource 19066: active=false confirmed by GET.
+- Resource 19067: active=false confirmed by GET.
+- Resource 19068: active=false confirmed by GET.
+- Resource 19075: active=false confirmed by GET.
+- Resource 19076: active=false confirmed by GET.
+- Resource 19085: active=false confirmed by GET.
+- Resource 19086: active=false confirmed by GET.
+- Resource 19087: active=false confirmed by GET.
+- Resource 19080: active=false confirmed by GET.
+- Resource 19081: active=false confirmed by GET.
+- Resource 19082: active=false confirmed by GET.
+- Resource 19074: active=false confirmed by GET.
+- Resource 19083: active=false confirmed by GET.
+- Resource 19084: active=false confirmed by GET.
+- Resource 19077: active=false confirmed by GET.
+- Resource 19078: active=false confirmed by GET.
+- Resource 19079: active=false confirmed by GET.
+
+Errors: []

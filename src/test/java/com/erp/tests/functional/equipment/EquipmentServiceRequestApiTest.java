@@ -109,12 +109,20 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
         var denied=f.create(service(),List.of(own,other),creator);assertThat(denied.statusCode()).isEqualTo(403);
         f.equipment.assertUnchanged(before);assertThat(f.list(null,f.equipment.data.targetId)).isEmpty();
         var made=f.create(service(),List.of(own),creator);ok(made);long req=made.jsonPath().getLong("[0].id");var snapshot=f.read(req);
+        var foreign=f.create(f.serviceB.getId(),List.of(other),UserRole.ADMIN);ok(foreign);
+        long foreignId=foreign.jsonPath().getLong("[0].id");var foreignSnapshot=f.read(foreignId);
+        assertThat(f.cancel(foreignSnapshot,creator).statusCode()).isEqualTo(403);
+        assertThat(f.get(foreignId,creator).statusCode()).isEqualTo(403);
+        assertThat(f.read(foreignId)).isEqualTo(foreignSnapshot);
         assertThat(f.decide(List.of(f.decision(snapshot,"ACCEPTED",null)),creator).statusCode()).isEqualTo(403);
         assertThat(f.get(req,UserRole.ANONYMOUS).statusCode()).isIn(401,403);
         var decider=f.actor(getPlaywrightSessionProvider(),service(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);
         assertThat(f.mark(EQUIPMENT_SERVICE_CLAIM,f.serviceB.getId(),List.of(other),decider).statusCode()).isEqualTo(403);
+        assertThat(f.decide(List.of(f.decision(foreignSnapshot,"ACCEPTED",null)),decider).statusCode()).isEqualTo(403);
+        assertThat(f.read(foreignId)).isEqualTo(foreignSnapshot);
         assertThat(f.read(req)).isEqualTo(snapshot);f.equipment.assertUnchanged(before);
         ok(f.decide(List.of(f.decision(snapshot,"ACCEPTED",null)),decider));f.assertMarkOnly(own,before.get(own),service());
+        assertThat(f.read(foreignId)).isEqualTo(foreignSnapshot);
         f.equipment.assertUnchanged(Map.of(other,before.get(other)));
     }
 
@@ -183,22 +191,31 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
     }
 
     @Test(groups="equipment-service-role-retest") @TestCaseId("TC-EQU-SREQ-API-010")
-    @Description("Локаційний editor з equipment.update на власній target не є службою. Не може списати вільне та позначене службою A майно. Реальний PUT /status {status:RETIRED,comment}. Soft asserts з GET: очікувані відмови не змінюють майно. Якщо продукт прийняв, ADMIN відновлює тільки власну одиницю перед receipt cleanup.")
+    @Description("Керівник локації з чинною бізнес-роллю та інша служба B мають equipment.update/read на фізичній target, але не decide A чи service.manage target. Обидва не можуть списати вільне або позначене A майно. Реальний PUT /status {status:RETIRED,comment}; effective права й повторні GET, незмінний контроль. Якщо продукт прийняв, ADMIN відновлює тільки власну одиницю перед receipt cleanup.")
     public void locationEditorCannotWriteOffFreeOrMarkedEquipment(){
-        var role=f.actor(getPlaywrightSessionProvider(),f.equipment.data.targetId,true,UserRole.DYNAMIC_LOCATION_OWNER);
+        var role=f.locationHead(getPlaywrightSessionProvider(),f.equipment.data.targetId,UserRole.DYNAMIC_LOCATION_OWNER);
         f.grantLastActor(f.equipment.data.targetId,"equipment.update");
         f.verifyLastActorPermissions(f.equipment.data.targetId,false,"equipment.service.manage");
         f.verifyLastActorPermissions(service(),false,"equipment.service-request.decide");
+        var otherService=f.actor(getPlaywrightSessionProvider(),f.serviceB.getId(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);
+        f.grantLastActor(f.serviceB.getId(),"equipment.service.write-off");
+        f.grantLastActor(f.equipment.data.targetId,"equipment.update","equipment.read");
+        f.verifyLastActorPermissions(f.serviceB.getId(),true,"equipment.service-request.decide","equipment.service.write-off");
+        f.verifyLastActorPermissions(service(),false,"equipment.service-request.decide");
+        f.verifyLastActorPermissions(f.equipment.data.targetId,false,"equipment.service.manage");
+        f.verifyLastActorPermissions(f.equipment.data.targetId,false,"equipment.write-off");
+        var control=f.equipment.snapshots(f.createEquipment("writeoff-denied-control",1,true));
         var softly=new org.assertj.core.api.SoftAssertions();
-        for(boolean marked:List.of(false,true)){
-            long id=f.createEquipment(marked?"marked-retire":"free-retire",1,false).getFirst();
+        for(var actor:List.of(role,otherService))for(boolean marked:List.of(false,true)){
+            long id=f.createEquipment(actor.name()+(marked?"-marked-retire":"-free-retire"),1,false).getFirst();
             if(marked)ok(f.mark(EQUIPMENT_SERVICE_CLAIM,service(),List.of(id),UserRole.ADMIN));
             var before=f.equipment.read(id);
             try{
-                var r=apiExecutor.execute(EQUIPMENT_PUT_STATUS,role,Map.of("status","RETIRED","comment",f.equipment.data.marker),id);
-                Allure.addAttachment("Write-off by location marked="+marked,"application/json",r.asString(),".json");
-                softly.assertThat(r.statusCode()).as("Локація не списує marked=%s",marked).isIn(400,403);
+                var r=apiExecutor.execute(EQUIPMENT_PUT_STATUS,actor,Map.of("status","RETIRED","comment",f.equipment.data.marker),id);
+                Allure.addAttachment("Write-off by unauthorized actor="+actor+", marked="+marked,"application/json",r.asString(),".json");
+                softly.assertThat(r.statusCode()).as("Чужий actor=%s не списує marked=%s",actor,marked).isIn(400,403);
                 softly.assertThat(f.equipment.read(id)).as("Відмова не змінює майно").isEqualTo(before);
+                f.equipment.assertUnchanged(control);
             }finally{
                 if("RETIRED".equals(f.equipment.read(id).get("status")))ok(apiExecutor.execute(EQUIPMENT_PUT_STATUS,UserRole.ADMIN,Map.of("status","AVAILABLE"),id));
             }
@@ -286,12 +303,12 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
         assertThat(after.get("reason")).isEqualTo("Прийнято службою "+f.serviceB.getName());
     }
 
-    private UserRole locationActor(){return f.actor(getPlaywrightSessionProvider(),f.equipment.data.targetId,true,UserRole.DYNAMIC_LOCATION_OWNER);}
+    private UserRole locationActor(){return f.locationHead(getPlaywrightSessionProvider(),f.equipment.data.targetId,UserRole.DYNAMIC_LOCATION_OWNER);}
     private UserRole serviceActor(){return f.actor(getPlaywrightSessionProvider(),service(),false,UserRole.DYNAMIC_GLOBAL_ACTOR);}
     private long requestAs(long equipment,UserRole role){var r=f.create(service(),List.of(equipment),role);ok(r);return r.jsonPath().getLong("[0].id");}
 
     @Test(groups="equipment-service-completion") @TestCaseId("TC-EQU-SREQ-API-015")
-    @Description("Новий запит і скасування: creator target, два користувачі A та ізольований B. Обидві події реально створюються незалежно від наявності попереднього сповіщення. Destructive browser pulls накопичуються 15 с; позитив обом A, відсутність ініціатору/B; GET CANCELLED та незмінність майна.")
+    @Description("Новий запит і скасування: справжня бізнес-роль Керівник локації на target, два користувачі A та ізольований B. Обидві події реально створюються незалежно від наявності попереднього сповіщення. Destructive browser pulls накопичуються 15 с; позитив обом A, відсутність ініціатору/B; GET CANCELLED та незмінність майна.")
     public void cancellationNotifiesAllServiceUsersAndExcludesInitiatorAndOtherService(){
         var creator=locationActor();var a=serviceActor();var colleague=f.actor(getPlaywrightSessionProvider(),service(),false,UserRole.ORDER_SOURCE_KEEPER);
         var other=f.actor(getPlaywrightSessionProvider(),f.serviceB.getId(),false,UserRole.ORDER_ISOLATED_GATHERER);
@@ -312,7 +329,7 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
     }
 
     @Test(groups="equipment-service-completion") @TestCaseId("TC-EQU-SREQ-API-016")
-    @Description("A окремо приймає один запит і відхиляє інший з причиною; третій NEW незмінний. Події рішення повинні надійти creator локації, не ініціатору A та не B. Кожне вікно destructive pulls зберігається, відсутність new-request не блокує рішення. GET позначки/reason/контролю.")
+    @Description("A окремо приймає один запит і відхиляє інший з причиною; третій NEW незмінний. Події рішення повинні надійти Керівнику локації з чинною бізнес-роллю, не ініціатору A та не B. Кожне вікно destructive pulls зберігається, відсутність new-request не блокує рішення. GET позначки/reason/контролю.")
     public void acceptAndRejectNotifyLocationAndPreserveSiblingRequests(){
         var creator=locationActor();var a=serviceActor();var other=f.actor(getPlaywrightSessionProvider(),f.serviceB.getId(),false,UserRole.ORDER_SOURCE_KEEPER);
         var probe=new com.erp.fixtures.EquipmentServiceNotificationProbe(apiExecutor,creator,a,other);
@@ -347,7 +364,7 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
     }
 
     @Test(groups="equipment-service-completion") @TestCaseId("TC-EQU-SREQ-API-018")
-    @Description("Моє з активного запиту: A claim реального equipmentIds snapshot приймає тільки власний request. Creator отримує спеціальне сповіщення про прийняття назви із запиту; A/B не отримують. Контрольний request NEW і майно незмінні. New-request не є передумовою перевірки цієї події.")
+    @Description("Моє з активного запиту: A claim реального equipmentIds snapshot приймає тільки власний request. Керівник локації з чинною бізнес-роллю отримує спеціальне сповіщення про прийняття назви із запиту; A/B не отримують. Контрольний request NEW і майно незмінні. New-request не є передумовою перевірки цієї події.")
     public void claimFromRequestNotifiesLocationWithoutAffectingSibling(){
         var creator=locationActor();var a=serviceActor();var other=f.actor(getPlaywrightSessionProvider(),f.serviceB.getId(),false,UserRole.ORDER_SOURCE_KEEPER);
         var probe=new com.erp.fixtures.EquipmentServiceNotificationProbe(apiExecutor,creator,a,other);
@@ -405,9 +422,12 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
     }
 
     @Test(groups={"equipment-service-completion","equipment-service-role-retest"}) @TestCaseId("TC-EQU-SREQ-API-020")
-    @Description("ADMIN списує free; користувач A має decide A та equipment.update/read на фізичній target, effective права перевірені. Реальний PUT RETIRED/comment і GET: змінюється лише status, позначка A та фізичні поля збережені, контроль незмінний. Історичний 403 при grant update лише на A — помилка передумови. Перед cleanup ADMIN відновлює тільки власні одиниці й перевіряє AVAILABLE.")
+    @Description("ADMIN списує free; користувач A має equipment.service.write-off на A та equipment.update/read на фізичній target, effective права перевірені. Нове окреме право списання обов'язкове: decide/update не замінюють його. Реальний PUT RETIRED/comment і GET: змінюється лише status, позначка A та фізичні поля збережені, контроль незмінний. Перед cleanup ADMIN відновлює тільки власні одиниці й перевіряє AVAILABLE.")
     public void administratorAndMarkingServiceCanWriteOffTheirAllowedEquipment(){
-        var a=serviceActor();f.grantLastActor(f.equipment.data.targetId,"equipment.update","equipment.read");
+        var a=serviceActor();f.grantLastActor(service(),"equipment.service.write-off");
+        f.verifyLastActorPermissions(service(),true,"equipment.service.write-off");
+        f.verifyLastActorPermissions(f.equipment.data.targetId,false,"equipment.write-off");
+        f.grantLastActor(f.equipment.data.targetId,"equipment.update","equipment.read");
         long free=f.createEquipment("admin-writeoff",1,false).getFirst(),marked=f.createEquipment("service-writeoff",1,false).getFirst();
         var control=f.equipment.snapshots(f.createEquipment("writeoff-control",1,true));ok(f.mark(EQUIPMENT_SERVICE_CLAIM,service(),List.of(marked),UserRole.ADMIN));
         var before=f.equipment.snapshots(List.of(free,marked));

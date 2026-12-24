@@ -227,6 +227,10 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
                 .isCloseTo(RELOCATE_AMOUNT, within(0.001));
     }
 
+    private final List<ResourceResponse> producedRetestResources = new ArrayList<>();
+    private TechnologicalMapResponse producedRetestMap;
+    private RelocationResponse producedRetestMovement;
+
     @Test(priority = 20)
     @TestCaseId("TC-RVW-BOM-002")
     @Story("Self-produced product with tracked component")
@@ -235,26 +239,86 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
     public void testSelfProducedProductWithTrackedComponent() {
         String suffix = uniqueSuffix();
         ResourceResponse alcohol = resourceFixture.createUniqueResource("RVW-ALC-P-" + suffix);
+        producedRetestResources.add(alcohol);
         ResourceResponse product = resourceFixture.createUniqueResource("RVW-P-P-" + suffix);
-
-        TechnologicalMapResponse map = createMap(
-                "RVW-BOM-D1",
+        producedRetestResources.add(product);
+        ResourceResponse control = resourceFixture.createUniqueResource("RVW-CTRL-P-" + suffix);
+        producedRetestResources.add(control);
+        var map = createMap("RVW-BOM-D1",
                 List.of(new ResourceUsageRequest(alcohol.getId(), ALC_PER_UNIT)),
                 List.of(new ResourceUsageRequest(product.getId(), 1.0)));
-
+        producedRetestMap = map;
         double producedAmount = 10.0;
         double movedAmount = 4.0;
-        ManufacturingItemResponse produced = produce(map, producedAmount);
-        RelocationResponse sent = relocateProduced(product.getId(), movedAmount, produced.getBatchNumber());
+        var produced = produce(map, producedAmount);
+        var sent = relocateProduced(product.getId(), movedAmount, produced.getBatchNumber());
+        producedRetestMovement = sent;
+        evidence("BOM-002 produced batch movement", sent);
+        assertThat(sent.getItems().getFirst().getBatches()).singleElement().satisfies(batch -> {
+            assertThat(batch.getBatchNumber()).isEqualTo(produced.getBatchNumber());
+            assertThat(batch.getBatchUuid()).isNotNull();
+            assertThat(batch.getIsProduced()).isTrue();
+        });
+        var ordinary = readViewer(viewerParams(List.of(alcohol.getId())));
+        var saved = productionFixture.getById(UserRole.ADMIN, produced.getId(), productionStorageId);
+        var recipe = productionFixture.getBatchRecipe(UserRole.ADMIN, productionStorageId,
+                product.getId(), produced.getBatchNumber());
+        evidence("BOM-002 persisted production", saved);
+        evidence("BOM-002 persisted batch recipe", recipe);
+        assertThat(recipe.getTechMapId()).isEqualTo(map.getId());
+        assertThat(saved.getInput()).singleElement().satisfies(input -> {
+            assertThat(input.getResource().getId()).isEqualTo(alcohol.getId());
+            assertThat(input.getTotalAmount()).isEqualTo(20.0);
+        });
+        assertThat(saved.getBatchNumber()).isEqualTo(produced.getBatchNumber());
+        var exactParams = viewerParams(List.of(alcohol.getId()));
+        exactParams.put("relocationIds", List.of(sent.getId()));
+        var exact = readViewer(exactParams);
+        var rootParams = viewerParams(List.of(product.getId()));
+        rootParams.put("relocationIds", List.of(sent.getId()));
+        var root = readViewer(rootParams);
+        var excluded = readViewer(viewerParams(List.of(control.getId())));
+        SoftAssertions softly = new SoftAssertions();
+        for (var result : List.of(ordinary, exact)) {
+            softly.assertThat(amountOf(result.getSums(), alcohol.getId())).as("component sum").isEqualTo(8.0);
+            var rows = rowsForRelocation(result.getContent(), sent.getId());
+            softly.assertThat(rows).as("exact produced relocation row").hasSize(1);
+            if (rows.size() == 1) {
+                softly.assertThat(rows.getFirst().getIsProduct()).isTrue();
+                softly.assertThat(totallyUsageOf(rows.getFirst(), alcohol.getId())).isEqualTo(8.0);
+            }
+        }
+        softly.assertThat(rowsForRelocation(root.getContent(), sent.getId())).hasSize(1);
+        softly.assertThat(amountOf(root.getSums(), product.getId())).isEqualTo(movedAmount);
+        softly.assertThat(excluded.getContent()).isEmpty();
+        softly.assertThat(amountOf(excluded.getSums(), control.getId())).isZero();
+        softly.assertThat(inventoryFixture.getResourceStock(productionStorageId, product.getId(), UserRole.ADMIN)).isEqualTo(6.0);
+        softly.assertThat(inventoryFixture.getResourceStock(productionStorageId, alcohol.getId(), UserRole.ADMIN)).isEqualTo(STOCK_PAD - 20.0);
+        softly.assertThat(inventoryFixture.getResourceStock(productionStorageId, control.getId(), UserRole.ADMIN)).isZero();
+        softly.assertAll();
+    }
 
-        double expected = movedAmount * ALC_PER_UNIT;
-        assertAmount(fetchSums(List.of(alcohol.getId())), alcohol.getId(), expected);
-
-        ResourceRelocationViewerResponse row = findByRelocationId(
-                fetchJournal(List.of(alcohol.getId())), sent.getId());
-        assertThat(row.getIsProduct()).isTrue();
-        assertThat(row.getProduct().getId()).isEqualTo(product.getId());
-        assertThat(totallyUsageOf(row, alcohol.getId())).isCloseTo(expected, within(0.001));
+    @org.testng.annotations.AfterMethod(alwaysRun = true)
+    @Step("BOM-002 cleanup: finished movement, zero owned stock, inactive map/resources")
+    public void cleanupProducedRetest() {
+        if (producedRetestResources.isEmpty()) return;
+        SoftAssertions softly = new SoftAssertions();
+        if (producedRetestMovement != null) softly.check(() ->
+                relocationFixture.resolve(UserRole.ADMIN, producedRetestMovement.getId(), receiverUnitId, RelocationState.FINISHED));
+        if (producedRetestMap != null) softly.check(() -> {
+            assertThat(techMapFixture.deactivateTechMap(UserRole.ADMIN, producedRetestMap.getId(), productionStorageId).statusCode()).isEqualTo(200);
+            createdMaps.remove(producedRetestMap);
+        });
+        for (var resource : producedRetestResources) softly.check(() -> {
+            for (var location : List.of(productionStorageId, receiverUnitId)) {
+                if (inventoryFixture.getResourceStock(location, resource.getId(), UserRole.ADMIN) != 0)
+                    inventoryFixture.resetResourceStock(location, resource.getId(), 0, UserRole.ADMIN);
+            }
+            assertThat(resourceFixture.deactivate(UserRole.ADMIN, resource.getId()).statusCode()).isEqualTo(200);
+            assertThat(resourceFixture.getById(UserRole.ADMIN, resource.getId()).getActive()).isFalse();
+        });
+        producedRetestResources.clear(); producedRetestMap = null; producedRetestMovement = null;
+        softly.assertAll();
     }
 
     @Test(priority = 30)
@@ -613,48 +677,46 @@ public class ResourceViewerBomApiTest extends BaseFunctionalTest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Інвентаризація створює службову партію «Без №»; FIFO-видача розкладається за картою, що існувала на дату переміщення")
     public void testInventoryCreatedProductFallsBackToHistoricalTechMap() {
-        int mapAgeDays = Integer.getInteger("rvw.inventory.techMapAgeDays", 0);
-        assertThat(mapAgeDays).as("tech map age in days").isNotNegative();
-        if (mapAgeDays > 0) {
-            requireDatabase("TC-RVW-BOM-031 з історичною датою техкарти потребує БД");
+        verifyInventoryFallback(0);
+    }
+
+    @Test(priority = 121)
+    @TestCaseId("TC-RVW-BOM-038")
+    @Story("CPMA-1065 control: tech map three days before inventory")
+    @Description("Карта B×2 → A з датою −3 дні; інвентаризація A=10; FIFO-видача 4; B=8, isProduct=true. Зміна created_at лише власної карти через БД.")
+    public void testInventoryFallbackWithThreeDayOldMap() {
+        requireDatabase("TC-RVW-BOM-038: контроль −3 дні потребує БД");
+        verifyInventoryFallback(3);
+    }
+
+    private com.erp.fixtures.InventoryBomFallbackFixture inventoryBomScenario;
+
+    private void verifyInventoryFallback(int ageDays) {
+        inventoryBomScenario = new com.erp.fixtures.InventoryBomFallbackFixture(testContext, apiExecutor, productionStorageId);
+        inventoryBomScenario.arrange(map -> {
+            if (ageDays > 0) {
+                createdMaps.add(map);
+                var date = LocalDate.now(java.time.ZoneId.of("Europe/Kyiv")).minusDays(ageDays);
+                backdateTechMap(map.getId(), date);
+                var saved = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_GET_BY_ID,
+                        UserRole.ADMIN, null, map.getId(), inventoryBomScenario.sender.getId());
+                assertThat(saved.statusCode()).isEqualTo(200);
+                assertThat(saved.as(TechnologicalMapResponse.class).getDateTime()
+                        .atZone(java.time.ZoneId.of("Europe/Kyiv")).toLocalDate()).isEqualTo(date);
+                createdMaps.remove(map);
+            } else {
+                assertThat(map.getDateTime().atZone(java.time.ZoneId.of("Europe/Kyiv")).toLocalDate())
+                        .isEqualTo(LocalDate.now(java.time.ZoneId.of("Europe/Kyiv")));
+            }
+        });
+        inventoryBomScenario.assertViewer();
+    }
+
+    @org.testng.annotations.AfterMethod(alwaysRun = true)
+    public void cleanupInventoryBomScenario() {
+        if (inventoryBomScenario != null) {
+            try { inventoryBomScenario.cleanup(); } finally { inventoryBomScenario = null; }
         }
-        String suffix = uniqueSuffix();
-        ResourceResponse alcohol = resourceFixture.createUniqueResource("RVW-ALC-NB-" + suffix);
-        ResourceResponse product = resourceFixture.createUniqueResource("RVW-P-NB-" + suffix);
-
-        TechnologicalMapResponse map = createMap(
-                "RVW-BOM-NB",
-                List.of(new ResourceUsageRequest(alcohol.getId(), ALC_PER_UNIT)),
-                List.of(new ResourceUsageRequest(product.getId(), 1.0)));
-
-        if (mapAgeDays > 0) {
-            LocalDate mapDate = LocalDate.now().minusDays(mapAgeDays);
-            backdateTechMap(map.getId(), mapDate);
-            Response mapResponse = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_GET_BY_ID,
-                    UserRole.ADMIN, null, map.getId(), productionStorageId);
-            assertThat(mapResponse.statusCode()).isEqualTo(200);
-            map = mapResponse.as(TechnologicalMapResponse.class);
-            assertThat(map.getDateTime().atZone(java.time.ZoneOffset.UTC).toLocalDate())
-                    .as("API confirms tech map date before inventory creation").isEqualTo(mapDate);
-        }
-
-        createInventoryStock(product.getId(), 10.0);
-        double movedAmount = 4.0;
-        LocalDate movementDate = LocalDate.now();
-        RelocationResponse sent = sendWithoutBatchAndDate(product.getId(), movedAmount, movementDate);
-        evidence("TC-RVW-BOM-031 — tech map before inventory and movement",
-                Map.of("map", map, "relocation", sent, "mapAgeDays", mapAgeDays));
-
-        Map<String, Object> params = viewerParams(List.of(alcohol.getId()));
-        params.put("end", movementDate.plusDays(1).toString());
-        double expected = movedAmount * ALC_PER_UNIT;
-        var viewer = readViewer(params);
-        assertAmount(viewer.getSums(), alcohol.getId(), expected);
-
-        ResourceRelocationViewerResponse row = findByRelocationId(
-                viewer.getContent(), sent.getId());
-        assertThat(row.getIsProduct()).isTrue();
-        assertThat(totallyUsageOf(row, alcohol.getId())).isCloseTo(expected, within(0.001));
     }
 
     @Test(priority = 130)

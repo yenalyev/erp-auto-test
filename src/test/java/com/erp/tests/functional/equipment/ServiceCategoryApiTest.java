@@ -68,20 +68,26 @@ public class ServiceCategoryApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-API-005")
-    @Description("AC13 role retest: actual Керівник локації on owned physical target, no added permission keys and no grants on service A. Category list A must be 403/404; unchanged category data and persisted role/grants/effective.")
-    public void locationEditorCannotReadServiceCategoryDirectory(){
+    @Description("AC13, явне уточнення користувача 18.12.2026: штатний Керівник локації може читати чужий довідник через API з 200. На A немає equipment.read/update; перевіряються точні категорії A та незмінність даних. Історичний FAIL 403/404 належить попередньому контракту й не є поточним дефектом.")
+    public void locationHeadCanReadServiceCategoryDirectory(){
         f.category("private");var before=f.categories(f.service());var role=f.data.locationHead(getPlaywrightSessionProvider(),f.data.equipment.data.targetId,UserRole.DYNAMIC_GLOBAL_ACTOR);
         f.data.verifyLastActorPermissions(f.service(),false,"equipment.read","equipment.update");
-        var response=apiExecutor.execute(SERVICE_CATEGORIES_LIST,role,null,f.service());ServiceCategoryFixture.evidence("Forbidden category directory",response);
-        assertThat(f.categories(f.service())).isEqualTo(before);assertThat(response.statusCode()).as(response.asString()).isIn(403,404);
+        var response=apiExecutor.execute(SERVICE_CATEGORIES_LIST,role,null,f.service());ServiceCategoryFixture.evidence("Permitted category directory read",response);
+        assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
+        assertThat(response.jsonPath().<Map<String,Object>>getList("categories")).isEqualTo(before);
+        assertThat(f.categories(f.service())).isEqualTo(before);
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-API-006")
-    @Description("AC13 role retest: actual Керівник локації scoped only to service B, no manual permissions; cannot list/update/delete/assign A categories or swap A category ID into B path. All responses asserted independently, GET control unchanged.")
-    public void foreignServiceCannotReadOrMutateCategory(){
+    @Description("AC13, явне уточнення користувача 18.12.2026: керівник служби B може читати категорії A (200), але не створює/перейменовує/видаляє/призначає їх і не підмінює A ID у B path. Штатна роль без ручних permissions; усі відмови й точний readback, категорії та обладнання незмінні.")
+    public void foreignServiceHeadCanReadButCannotMutateCategory(){
         long category=f.category("private"),id=f.equipment("marked",true);var before=f.data.equipment.snapshots(List.of(id));var categories=f.categories(f.service());
         var role=f.data.locationHead(getPlaywrightSessionProvider(),f.data.serviceB.getId(),UserRole.DYNAMIC_GLOBAL_ACTOR);
-        var responses=List.of(apiExecutor.execute(SERVICE_CATEGORIES_LIST,role,null,f.service()),f.rename(f.service(),category,f.name("forbidden"),role),
+        var response=apiExecutor.execute(SERVICE_CATEGORIES_LIST,role,null,f.service());
+        assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
+        assertThat(response.jsonPath().<Map<String,Object>>getList("categories")).isEqualTo(categories);
+        ServiceCategoryFixture.evidence("Permitted category directory read",response);
+        var responses=List.of(f.create(f.service(),f.name("forbidden-create"),role),f.rename(f.service(),category,f.name("forbidden"),role),
                 apiExecutor.execute(SERVICE_CATEGORY_DELETE,role,null,f.service(),category),f.assign(category,List.of(id),role),f.rename(f.data.serviceB.getId(),category,f.name("forbidden"),role));
         f.data.equipment.assertUnchanged(before);assertThat(f.categories(f.service())).isEqualTo(categories);
         ServiceCategoryFixture.evidence("Foreign service category access responses",responses.stream().map(r->Map.of("status",r.statusCode(),"body",r.asString())).toList());
@@ -140,20 +146,19 @@ public class ServiceCategoryApiTest extends BaseFunctionalTest {
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-API-010")
-    @Description("Явне уточнення користувача: служба категоризує позначене нею майно лише своєю категорією. Scoped A має read/update лише на A, read без update на фізичній target. A призначає свою категорію remote-майну, чужа категорія Б відхиляється без змін. B не змінює майно A навіть своєю категорією. Повторні GET бізнес-полів, позначки, глобальної категорії й контролю.")
+    @Description("Явне уточнення користувача: тільки штатний Керівник локації на службі, без вручну доданих permissions. Керівник A призначає свою категорію remote-майну без update фізичної target; чужа категорія Б відхиляється без змін. Керівник B не змінює майно A навіть своєю категорією. Повторні GET бізнес-полів, позначки, глобальної категорії й контролю.")
     public void markingServiceAssignsOnlyOwnCategoryWithoutPhysicalLocationUpdate(){
         long category=f.category("own-category"),id=f.equipment("remote-service-category",true),control=f.equipment("belongs-B",false);
         ok(f.data.editService(control,f.data.serviceB.getId(),UserRole.ADMIN));
         var foreign=f.create(f.data.serviceB.getId(),f.name("foreign-category"),UserRole.ADMIN);assertThat(foreign.statusCode()).isEqualTo(201);long foreignId=foreign.jsonPath().getLong("id");
         var before=f.data.equipment.read(id);var unchanged=f.data.equipment.snapshots(List.of(control));
-        var serviceA=f.actor(getPlaywrightSessionProvider(),true,false);
-        f.data.grantLastActor(f.data.equipment.data.targetId,"equipment.read","location.read");
+        var serviceA=f.data.serviceLocationHead(getPlaywrightSessionProvider());
         f.data.verifyLastActorPermissions(f.data.equipment.data.targetId,false,"equipment.update");
         f.data.verifyLastActorPermissions(f.data.serviceB.getId(),false,"equipment.update");
         ok(f.assign(category,List.of(id,control),serviceA));f.assertCategoryOnly(id,before,category);f.data.equipment.assertUnchanged(unchanged);
         var assigned=f.data.equipment.snapshots(List.of(id,control));
         var rejected=f.assign(foreignId,List.of(id),serviceA);assertThat(rejected.statusCode()).as(rejected.asString()).isIn(403,404);f.data.equipment.assertUnchanged(assigned);
-        var serviceB=f.data.actor(getPlaywrightSessionProvider(),f.data.serviceB.getId(),false,UserRole.DYNAMIC_LOCATION_OWNER);f.data.grantLastActor(f.data.serviceB.getId(),"equipment.update");
+        var serviceB=f.data.locationHead(getPlaywrightSessionProvider(),f.data.serviceB.getId(),UserRole.DYNAMIC_LOCATION_OWNER);
         var skipped=apiExecutor.execute(SERVICE_CATEGORY_ASSIGN,serviceB,Map.of("equipmentIds",List.of(id),"categoryId",foreignId),f.data.serviceB.getId());
         ServiceCategoryFixture.evidence("Foreign service cannot categorize marked A equipment",skipped);ok(skipped);assertThat(skipped.jsonPath().getInt("updated")).isZero();
         assertThat(skipped.jsonPath().getList("skipped",String.class)).containsExactly((String)before.get("inventoryNumber"));f.data.equipment.assertUnchanged(assigned);
