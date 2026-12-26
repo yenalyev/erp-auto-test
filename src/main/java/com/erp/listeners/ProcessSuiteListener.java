@@ -56,6 +56,10 @@ public class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethod
     }
 
     public static void restrict(XmlSuite target, XmlSuite source, Set<String> ids) {
+        restrict(target,source,ids,null);
+    }
+
+    static void restrict(XmlSuite target, XmlSuite source, Set<String> ids, java.util.Map<String,Integer> matches) {
         Set<String> missing = new HashSet<>(ids);
         List<XmlTest> tests = new ArrayList<>();
         for (XmlTest test : source.getTests()) {
@@ -72,6 +76,7 @@ public class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethod
                     for (String id : TestCaseIdExtractor.getTestCaseIds(method)) {
                         String key = id.toUpperCase(Locale.ROOT);
                         if (ids.contains(key)) {
+                            if (matches != null) matches.merge(key,1,Integer::sum);
                             methods.add(name);
                             missing.remove(key);
                         }
@@ -88,6 +93,8 @@ public class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethod
                 tests.add(test);
             }
         }
+        if (matches != null && matches.values().stream().anyMatch(count -> count > 1))
+            throw new IllegalStateException("AMBIGUOUS_ID");
         if (tests.isEmpty() || !missing.isEmpty()) {
             throw new IllegalStateException("Automation IDs unavailable in suite: " + missing);
         }

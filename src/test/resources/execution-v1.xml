@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Execution V1" parallel="none" configfailurepolicy="continue">
+    <listeners>
+        <listener class-name="com.erp.listeners.ExecutionFileListener"/>
+        <listener class-name="com.erp.listeners.TestCaseIdListener"/>
+    </listeners>
+    <test name="Empty until selection is verified"/>
+</suite>
