@@ -26,7 +26,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 /** Only registered by the dedicated process entry point. Resolve before running any fixtures. */
-public final class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethodListener {
+public class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethodListener {
     @Override
     public void alter(List<XmlSuite> suites) {
         String name = System.getProperty("tcm.process.suite", "");

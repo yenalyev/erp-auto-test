@@ -34,6 +34,13 @@ public class TcmApiClient {
                 .then().statusCode(200).extract().as(TcmSuiteDto.class);
     }
 
+    public static String fetchManifest(java.util.UUID id,long project,String remote) {
+        return given().baseUri(ConfigProvider.getTcmBaseUrl()).header(API_TOKEN_HEADER,ConfigProvider.getTcmApiToken())
+                .queryParam("projectId",project).queryParam("remoteRunId",remote)
+                .when().get("/api/autotest/manifests/{id}",id)
+                .then().statusCode(200).extract().jsonPath().getString("payload");
+    }
+
     public static TcmSuiteDto fetchFeatureSuite(long featureId) {
         return given()
                 .baseUri(ConfigProvider.getTcmBaseUrl())
