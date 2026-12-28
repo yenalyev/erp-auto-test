@@ -1,6 +1,7 @@
 """Run the local ERP API/UI pilot on disposable Docker stacks."""
 
 import argparse
+import erp_resources as resources
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
@@ -785,38 +786,46 @@ class Run:
         key = hashlib.sha256(json.dumps([
             POSTGRES_SEED_FORMAT_VERSION, self.manifest["seedSha256"],
             self.manifest["schemaVersion"], self.images["postgres"],
-            POSTGRES_INITDB_ARGS,
+            POSTGRES_INITDB_ARGS, POSTGRES_SEED_TOC_FILTER,
         ]).encode()).hexdigest()
-        cache = self.output.parent / ".database-seeds"
-        cache.mkdir(exist_ok=True)
-        record = cache / f"{key}.json"
-        lock = cache / f"{key}.lock"
+        record = resources.ROOT / "seeds" / (key + ".json")
+        record.parent.mkdir(parents=True, exist_ok=True)
         try:
-            lock.mkdir()
-        except FileExistsError as failure:
-            raise RuntimeError("This database seed is already being prepared in the artifact directory") from failure
-        try:
-            if record.exists():
-                owner = read_json(record)["resourceRunId"]
-                if not canonical_uuid(owner):
-                    raise ValueError("Invalid cached database seed owner")
+            with resources.gate("seed-" + key, timeout=660):
+                self.check_cancel()
+                previous = resources.read(record, {})
+                owner = previous.get("resourceRunId")
                 volume = f"erp-pilot-{owner}-db-seed-pg"
-                candidates = docker("volume", "ls", "--filter", f"label=erp.local.seed={key}",
-                                    "--format", "{{.Name}}")
-                if volume in candidates.splitlines():
+                if owner and canonical_uuid(owner) and self.seed_available(volume, owner, key):
                     self.database_seed_volume = volume
                     self.database_seed_state = "CACHE_HIT"
-                    return
-            self.database_seed_state = "BUILDING"
-            self.snapshot()
-            self.database_seed_volume = self.build_database_seed(key, record)
-            self.database_seed_state = "CACHE_BUILT"
+                else:
+                    self.database_seed_state = "BUILDING"
+                    self.snapshot()
+                    self.database_seed_volume = self.build_database_seed(key, record)
+                    self.database_seed_state = "CACHE_BUILT"
+                    owner = self.args.run_id
+                resources.write(record, {"resourceRunId": owner, "lastUsed": time.time()})
+                resources.write(resources.ROOT / "seed-use" / (owner + ".json"),
+                                {"key": key, "lastUsed": time.time()})
         except Exception:
             self.database_seed_state = "CACHE_ERROR"
             raise
         finally:
             self.database_seed_seconds = round(time.monotonic() - started, 1)
-            lock.rmdir()
+
+    def seed_available(self, volume, owner, key):
+        candidates = docker("volume", "ls", "--filter", f"label=erp.local.seed={key}",
+                            "--filter", f"label=erp.local.run={owner}", "--format", "{{.Name}}")
+        if volume not in candidates.splitlines():
+            return False
+        # Read-only probe. A failed engine call is not evidence of data corruption.
+        probe = docker("run", "--rm", "--pull=never", "--network", "none", "--read-only",
+                       "--mount", f"type=volume,src={volume},dst=/seed,readonly,volume-nocopy",
+                       "--entrypoint", "sh", self.images["postgres"], "-c",
+                       "test -s /seed/PG_VERSION && test -d /seed/base && "
+                       "LC_ALL=C pg_controldata /seed 2>/dev/null | grep -q 'shut down$' && echo ready || echo invalid")
+        return probe.strip() == "ready"
 
     def build_database_seed(self, key, record):
         folder = self.output / "database-seed"
@@ -1561,7 +1570,10 @@ class Run:
             self.stop_metrics.set()
             sampler.join()
             try:
-                self.cleanup(preserve=self.keep_workers_on_cancel and self.exit_code == 130)
+                self.cleanup(preserve=bool(
+                    (self.keep_workers_on_cancel and self.exit_code == 130)
+                    or (self.exit_code not in (0, 130) and resources.settings()["enabled"])
+                    or ("run:" + self.args.run_id in resources.settings()["pins"])))
             except Exception as failure:
                 self.error = f"{self.error or 'Run finished'}. {failure}"
                 if not self.exit_code:
@@ -1649,7 +1661,7 @@ def main():
     run = Run(args)
     signal.signal(signal.SIGTERM, lambda *_: setattr(run, "terminating", True))
     signal.signal(signal.SIGINT, lambda *_: setattr(run, "terminating", True))
-    return run.execute()
+    return resources.managed_run(run)
 
 
 if __name__ == "__main__":

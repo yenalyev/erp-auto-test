@@ -98,7 +98,7 @@ class WorkerPreparationTest(unittest.TestCase):
                      "--cache-db-seed", "--restore-jobs", "2", "--manifest", "manifest.json",
                      "--dump", "dev.dump", "--realm", "realm.json", "--output", "target/run"]
         with (patch("run_local_parallel.sys.argv", arguments), patch("run_local_parallel.signal.signal"),
-              patch("run_local_parallel.Run") as runner):
+              patch("erp_resources.managed_run"), patch("run_local_parallel.Run") as runner):
             main()
             self.assertTrue(runner.call_args.args[0].cache_database_seed)
             self.assertEqual(runner.call_args.args[0].restore_jobs, 2)
@@ -107,6 +107,8 @@ class WorkerPreparationTest(unittest.TestCase):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         root = Path(folder.name)
+        (root / "test-cache").mkdir()
+        self.enterContext(patch("erp_resources.ROOT", root / "test-cache"))
         manifest = root / "manifest.json"
         manifest.write_text('{"aut": {}}', encoding="utf-8")
         run = Run(SimpleNamespace(
@@ -305,7 +307,7 @@ class WorkerPreparationTest(unittest.TestCase):
         run.prepare_database_seed()
         self.assertEqual(run.database_seed_state, "CACHE_BUILT")
 
-        with patch("run_local_parallel.docker", return_value=volume):
+        with patch("run_local_parallel.docker", side_effect=[volume,"ready"]):
             run.prepare_database_seed()
 
         self.assertEqual(run.database_seed_state, "CACHE_HIT")
@@ -377,9 +379,10 @@ class WorkerPreparationTest(unittest.TestCase):
         self.assertTrue(all(worker["preparationSeconds"] is not None for worker in summary["workers"]))
 
     def test_failure_and_cancellation_drain_active_workers_before_cleanup(self):
-        for cancelled in (False, True):
-            with self.subTest(cancelled=cancelled):
+        for cancelled, enabled in ((False, False), (False, True), (True, False), (True, True)):
+            with self.subTest(cancelled=cancelled, maintenance=enabled):
                 run = self.make_run(keep_workers=True)
+                write_json(run.output.parent / "test-cache" / "policy.json", {"enabled": enabled})
                 first_pair = Barrier(2, timeout=5)
                 peer_finished = Event()
 
@@ -408,7 +411,7 @@ class WorkerPreparationTest(unittest.TestCase):
                 self.assertEqual(run.prepare.call_count, 2)
                 run.verify_isolation.assert_not_called()
                 run.tests.assert_not_called()
-                run.cleanup.assert_called_once_with(preserve=cancelled)
+                run.cleanup.assert_called_once_with(preserve=cancelled or enabled)
                 self.assertEqual(run.workers[2]["state"], "CANCELLED" if cancelled else "ABORTED")
 
 
