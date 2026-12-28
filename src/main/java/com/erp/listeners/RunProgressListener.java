@@ -45,6 +45,7 @@ public class RunProgressListener implements ITestListener, ISuiteListener {
         if (progressFile == null) {
             return;
         }
+        SuiteDiscovery.publish(suite, progressFile);
         log.info("Run progress file: {}", progressFile);
         startedByMethod.clear();
         total.set(suite.getAllMethods().stream()

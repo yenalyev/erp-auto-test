@@ -16,6 +16,7 @@
     <properties>
         <env>dev</env>
         <suite>smoke</suite>
+        <suite.failIfNoTests>true</suite.failIfNoTests>
         <test.suite.xmlFile>src/test/resources/suites/${suite}.xml</test.suite.xmlFile>
         <surefire.reportsDirectory>${project.build.directory}/surefire-reports</surefire.reportsDirectory>
         <!-- Java  -->
@@ -350,7 +351,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven-surefire-plugin.version}</version>
                 <configuration>
-                    <failIfNoTests>true</failIfNoTests>
+                    <failIfNoTests>${suite.failIfNoTests}</failIfNoTests>
                     <reportsDirectory>${surefire.reportsDirectory}</reportsDirectory>
                     <suiteXmlFiles>
                         <suiteXmlFile>${test.suite.xmlFile}</suiteXmlFile>

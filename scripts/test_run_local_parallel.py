@@ -13,6 +13,37 @@ from run_local_parallel import (REPOSITORY, REGRESSION_SUITE, Run, allow_nameles
                                 historical_class_durations, main, plan_regression, write_json)
 
 
+class DiscoveryTest(unittest.TestCase):
+    def test_parallel_merge_rejects_missing_duplicate_or_foreign_parts(self):
+        from run_local_parallel import merge_discovery
+        import hashlib
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            paths = [root / f"worker-{i}" / "suite-manifest-1.json" for i in (1, 2)]
+            expected = dict.fromkeys(paths, "regression")
+            def publish(path, code, run="run"):
+                path.parent.mkdir(exist_ok=True)
+                data = json.dumps(dict(version=1, adapter="ERP", parts=1, selectionId="selection", runId=run,
+                                       suite="regression", projectId=7, env="local-parallel",
+                                       methods=[dict(name=f"Example#{code}()", ids=[code])])).encode()
+                path.write_bytes(data)
+                path.with_suffix(".json.sha256").write_text(hashlib.sha256(data).hexdigest())
+            args = root, "run", "selection", 7, "regression", expected
+            publish(paths[0], "A")
+            with self.assertRaises(ValueError):
+                merge_discovery(*args)
+            publish(paths[1], "A")
+            with self.assertRaises(ValueError):
+                merge_discovery(*args)
+            publish(paths[1], "B", "other")
+            with self.assertRaises(ValueError):
+                merge_discovery(*args)
+            publish(paths[1], "B")
+            merge_discovery(*args)
+            result = json.loads((root / "suite-manifest.json").read_bytes())
+            self.assertEqual((2, 2), (result["parts"], len(result["methods"])))
+
+
 class WorkerPreparationTest(unittest.TestCase):
     def test_worker_user_profile_preserves_custom_fields_and_verification(self):
         provider_type = "org.keycloak.userprofile.UserProfileProvider"

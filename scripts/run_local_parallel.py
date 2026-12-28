@@ -338,6 +338,45 @@ class PreparationAborted(Exception):
     pass
 
 
+def merge_discovery(output, run_id, selection, project, suite, expected, selected=None):
+    """Require exactly one discovery for every scheduled Maven invocation."""
+    paths = sorted(output.glob("worker-*/suite-manifest-*.json"))
+    if not expected or set(paths) != set(expected) or len(paths) != len(expected):
+        raise ValueError("Missing or duplicate worker manifest")
+    methods, owners = {}, {}
+    for path in paths:
+        if path.is_symlink() or path.stat().st_size > 8388608:
+            raise ValueError("Invalid worker manifest")
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != path.with_suffix(".json.sha256").read_text():
+            raise ValueError("Worker manifest checksum mismatch")
+        part = json.loads(data)
+        if (part["runId"] != run_id or part["selectionId"] != selection or part["projectId"] != project
+                or part["suite"] != expected[path] or part["env"] != "local-parallel"
+                or part["version"] != 1 or part["parts"] != 1 or part["adapter"] != "ERP"):
+            raise ValueError("Worker manifest belongs to another run")
+        for method in part["methods"]:
+            name, ids = method["name"], method["ids"]
+            if name in methods or len(ids) != len(set(ids)) or (selected and selected.intersection(ids).intersection(owners)):
+                raise ValueError("Duplicate worker method or Automation ID")
+            methods[name] = method
+            owners.update(dict.fromkeys(ids, name))
+    if not methods or selected and (not selected.issubset(owners)
+                                    or any(selected.isdisjoint(m["ids"]) for m in methods.values())):
+        raise ValueError("Incomplete parallel selection")
+    payload = dict(version=1, selectionId=selection, projectId=project, runId=run_id, adapter="ERP",
+                   suite="local-parallel-" + suite, env="local", parts=len(paths),
+                   methods=[methods[name] for name in sorted(methods)])
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+    if len(data) > 8388608:
+        raise ValueError("Oversized aggregate")
+    temp = output / "discovery.tmp"
+    temp.write_bytes(data)
+    with (output / "suite-manifest.json.sha256").open("x") as digest:
+        digest.write(hashlib.sha256(data).hexdigest())
+    temp.rename(output / "suite-manifest.json")
+
+
 class Run:
     def __init__(self, args):
         self.args = args
@@ -357,6 +396,16 @@ class Run:
         self.retained_count = 0
         self.output = args.output.resolve()
         self.output.mkdir(parents=True, exist_ok=True)
+        self.selection_id = getattr(args, "selection_id", None)
+        self.selected_ids = None
+        if getattr(args, "fixed_sha", None):
+            raw = (self.output / "fixed-selection.json").read_bytes()
+            if hashlib.sha256(raw).hexdigest() != args.fixed_sha:
+                raise ValueError("Invalid fixed selection")
+            data = json.loads(raw)
+            self.selected_ids = {test["code"] for test in data["tests"]}
+            if not self.selected_ids or data["id"] != self.selection_id or data["source"] != "FULL_SELECTION":
+                raise ValueError("Empty or unrelated fixed selection")
         self.manifest = read_json(args.manifest)
         self.started = time.monotonic()
         self.phase = "PREFLIGHT"
@@ -1044,6 +1093,23 @@ class Run:
             f"-Drunner.progress.file={destination}/progress-{index}.json",
             f"-Dtcm.results.file={destination}/tcm-results.jsonl", f"-Dtcm.remote.run.id={self.args.run_id}",
         ]
+        if self.selection_id:
+            args.extend([f"-Drunner.discovery.id={self.selection_id}", f"-Dtcm.project.id={self.args.project_id}"])
+        if self.selected_ids:
+            original = (Path(suite_file or worker.get("suiteFile")).name
+                        if suite_file or worker.get("suiteFile") else None)
+            source = f"{destination}/{original}" if original else f"src/test/resources/suites/{suite}.xml"
+            codes = worker["folder"] / "fixed-ids.json"
+            codes.write_text(json.dumps(sorted(self.selected_ids)), encoding="utf-8")
+            args.extend(["-Dsuite.failIfNoTests=false", f"-Drunner.fixed.source={source}", f"-Drunner.fixed.ids={destination}/{codes.name}"])
+            suite_file = worker["folder"] / "fixed.xml"
+            suite_file.write_text('<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">\n'
+                                  '<suite name="Fixed worker"><listeners>'
+                                  '<listener class-name="com.erp.listeners.FixedWorkerListener"/>'
+                                  '<listener class-name="com.erp.listeners.RunProgressListener"/>'
+                                  '<listener class-name="com.erp.listeners.TestCaseIdListener"/>'
+                                  '<listener class-name="com.erp.listeners.TcmReportListener"/>'
+                                  '</listeners></suite>', encoding="utf-8")
         if worker["profile"] == "api-only":
             args.append("-Dauth.browser.disabled=true")
         suite_file = suite_file or worker.get("suiteFile")
@@ -1159,7 +1225,7 @@ class Run:
                 if self.suite_name != "regression" and code == 0 and worker["progress"].get("skipped", 0):
                     worker["error"] = "Pilot suite contains skipped tests"
                     code = 1
-                if code == 0 and not worker["progress"].get("completed"):
+                if code == 0 and not worker["progress"].get("completed") and not self.selected_ids:
                     worker["error"] = "Pilot suite produced no test progress"
                     code = 1
                 result = next(pending[name], None) if code == 0 else None
@@ -1205,7 +1271,7 @@ class Run:
     def finish_dynamic_job(self, worker, process_code):
         job = worker.pop("activeJob")
         report = self.save_dynamic_result(worker, job)
-        if report is None or not report["completed"] or (process_code and not
+        if report is None or (not report["completed"] and not getattr(self, "selected_ids", None)) or (process_code and not
                 (report["failed"] or report["configurationFailures"])):
             job.update(state="INFRA_ERROR", exitCode=process_code or 1,
                        error="Maven exited without a valid result; see maven.log")
@@ -1309,6 +1375,16 @@ class Run:
         return False
 
     def collect(self):
+        if getattr(self, "selection_id", None) and self.exit_code != 130:
+            expected = {}
+            for worker in self.workers:
+                parts = ["regression"] * len(worker["jobs"]) if self.dynamic_dispatch else worker["suites"]
+                for index, name in enumerate(parts, 1):
+                    expected[worker["folder"] / f"suite-manifest-{index}.json"] = name
+            if self.dynamic_dispatch and len(expected) != len(self.dynamic_jobs):
+                raise ValueError("Not all regression jobs were dispatched")
+            merge_discovery(self.output, self.args.run_id, self.selection_id, self.args.project_id,
+                            self.suite_name, expected, self.selected_ids)
         allure = self.output / "target" / "allure-results"
         allure.mkdir(parents=True, exist_ok=True)
         with (self.output / "tcm-results.jsonl").open("w", encoding="utf-8") as outbox:
@@ -1525,6 +1601,9 @@ def main():
         print(framework_fingerprint())
         return 0
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--selection-id")
+    parser.add_argument("--project-id", type=int)
+    parser.add_argument("--fixed-sha")
     parser.add_argument("--run-id", default=str(uuid.uuid4()))
     parser.add_argument("--workers", type=int, choices=sorted(WORKER_ASSIGNMENTS), default=2)
     parser.add_argument("--startup-workers", type=int,

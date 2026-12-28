@@ -44,6 +44,7 @@ public final class ManifestSuiteListener extends ProcessSuiteListener {
             case "AC" -> feature==null && ac!=null && scope==ac;
             case "FEATURE" -> ac==null && feature!=null && scope==feature;
             case "FEATURE_IMPACT" -> ac==null && feature==null && scope<0;
+            case "FULL_SELECTION" -> ac==null && feature==null && scope==project;
             case "BUSINESS_PROCESS" -> ac==null && feature==null && scope>0;
             default -> false;
         };

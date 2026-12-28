@@ -60,6 +60,11 @@ public class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethod
     }
 
     static void restrict(XmlSuite target, XmlSuite source, Set<String> ids, java.util.Map<String,Integer> matches) {
+        restrict(target,source,ids,matches,false);
+    }
+
+    static void restrict(XmlSuite target, XmlSuite source, Set<String> ids, java.util.Map<String,Integer> matches,
+                         boolean partialWorker) {
         Set<String> missing = new HashSet<>(ids);
         List<XmlTest> tests = new ArrayList<>();
         for (XmlTest test : source.getTests()) {
@@ -73,8 +78,8 @@ public class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethod
                     if (type.getExcludedMethods().stream().anyMatch(name::matches)) continue;
                     var annotation = method.getAnnotation(org.testng.annotations.Test.class);
                     if (annotation == null || !annotation.enabled()) continue;
-                    for (String id : TestCaseIdExtractor.getTestCaseIds(method)) {
-                        String key = id.toUpperCase(Locale.ROOT);
+                    for (String key : TestCaseIdExtractor.getTestCaseIds(method).stream()
+                            .map(id->id.toUpperCase(Locale.ROOT)).distinct().toList()) {
                         if (ids.contains(key)) {
                             if (matches != null) matches.merge(key,1,Integer::sum);
                             methods.add(name);
@@ -95,7 +100,7 @@ public class ProcessSuiteListener implements IAlterSuiteListener, IInvokedMethod
         }
         if (matches != null && matches.values().stream().anyMatch(count -> count > 1))
             throw new IllegalStateException("AMBIGUOUS_ID");
-        if (tests.isEmpty() || !missing.isEmpty()) {
+        if (!partialWorker && (tests.isEmpty() || !missing.isEmpty())) {
             throw new IllegalStateException("Automation IDs unavailable in suite: " + missing);
         }
         target.setParameters(source.getParameters());
