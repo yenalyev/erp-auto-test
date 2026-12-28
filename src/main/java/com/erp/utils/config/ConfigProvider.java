@@ -27,7 +27,6 @@ public class ConfigProvider {
         log.info("Base URL (frontend): {}", config.baseUrl());
         log.info("Backend URL (API): {}", getBackendUrl());
         log.info("Keycloak URL: {}", config.keycloakUrl());
-        log.info("Auth Username: {}", getAdminUsername());
         if (config.botApiTestsEnabled()) {
             log.info("Bot OAuth: tokenUrl={}, clientId={}, secretConfigured={}",
                     config.botOAuthTokenUrl(),

@@ -1,0 +1,26 @@
+name: ERP image checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_image_inputs.py
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          scan-type: fs
+          scan-ref: src
+          scanners: secret
+          exit-code: '1'
+          output: /tmp/erp-source-scan
+      - run: docker build --build-arg VCS_REF=$GITHUB_SHA --build-arg FRAMEWORK_SOURCE_SHA256=$(python3 scripts/run_local_parallel.py --framework-fingerprint) -t erp-test:check .
+      - uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: erp-test:check
+          scanners: secret
+          exit-code: '1'
+          output: /tmp/erp-image-scan

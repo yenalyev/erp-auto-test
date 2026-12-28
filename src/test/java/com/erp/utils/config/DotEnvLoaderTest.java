@@ -9,6 +9,20 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class DotEnvLoaderTest {
 
     @Test
+    public void mapsRuntimePasswordWithoutReplacingSystemProperties() {
+        String previous = System.getProperty("user.admin.password");
+        try {
+            System.clearProperty("user.admin.password");
+            assertThat(DotEnvLoader.applyEnvironmentOverrides(Map.of("ERP_ADMIN_PASSWORD", "fixture"))).isOne();
+            assertThat(DotEnvLoader.applyEnvironmentOverrides(Map.of("ERP_ADMIN_PASSWORD", "other"))).isZero();
+            assertThat(System.getProperty("user.admin.password")).isEqualTo("fixture");
+        } finally {
+            if (previous == null) System.clearProperty("user.admin.password");
+            else System.setProperty("user.admin.password", previous);
+        }
+    }
+
+    @Test
     public void mapsContainerEnvironmentWithoutOverridingCliProperties() {
         String previousUrl = System.getProperty("tcm.base.url");
         String previousToken = System.getProperty("tcm.api.token");

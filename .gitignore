@@ -70,3 +70,6 @@ test-output/
 .env.staging
 .env.stage
 src/test/resources/google-credentials.json
+.runtime-secrets/
+.env.*
+!.env.*.example

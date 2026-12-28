@@ -57,7 +57,7 @@ public interface TestConfig extends Config {
     String dbUsername();
 
     @Key("db.password")
-    @DefaultValue("postgres")
+    @DefaultValue("")
     String dbPassword();
 
     // Other Settings

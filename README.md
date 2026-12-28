@@ -378,3 +378,16 @@ API. У передумовах і `@Description` називайте роль а�
 та деактивує тимчасових користувачів. Локації архівуються після прибирання залежних
 даних відповідно до правил suite. Для створення паролів потрібен Playwright.
 Локальні перевірки `-Dsuite=framework` працюють із синтетичними відповідями.
+
+## Runtime credentials and release image
+
+Для dev і staging передавайте ERP_KEYCLOAK_CLIENT_SECRET, ERP_ADMIN_PASSWORD, ERP_DB_PASSWORD, ERP_SSH_PASSWORD та за потреби ERP_DEFAULT_PASSWORD. TCM_API_TOKEN потрібен старому listener. Файловий адаптер працює без нього. Вищий пріоритет мають системні властивості, потім змінні середовища, далі файл .env профілю. Для локальної розробки доступні .runtime-secrets/dev.properties, staging.properties і local.properties з тими самими ключами. Обмежте доступ власником. Не передавайте паролі через аргументи Maven.
+
+Перед публікацією змініть раніше закомічені секрети Keycloak, адміністратора, SSH, БД і TCMS. Перевірте окремо обидва профілі, відкличте старі ключі, перевірте журнали доступу й попередні образи та кеші. Видалення значень із робочого дерева залишає історію Git без змін.
+
+Після ротації й перевірки чистої ревізії запустіть Python 3.12+ та Docker Buildx з підтримкою OCI export.
+
+    python scripts/check_image_inputs.py
+    python scripts/build_release_image.py registry.example/qa/erp
+
+У target/<git-sha>/ з’являться tests.tar і release.json. Скрипт не публікує образ. Для перенесення збережіть digest OCI та перевірте його в реєстрі. Встановлюйте image, revision і executionVersion з одного release.json. Ідентифікатор локального Docker image не замінює digest маніфесту.

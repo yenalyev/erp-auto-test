@@ -10,7 +10,7 @@ ENV PATH="${MAVEN_HOME}/bin:${PATH}"
 ENV MAVEN_OPTS="-Dfile.encoding=UTF-8"
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends curl ca-certificates \
+    && apt-get install -y --no-install-recommends curl ca-certificates python3 \
     && curl -fsSL --connect-timeout 15 --max-time 120 --retry 2 \
        "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" \
        -o /tmp/apache-maven.tar.gz \
@@ -25,6 +25,8 @@ WORKDIR /workspace/erp-auto-test
 COPY pom.xml ./
 RUN mvn --batch-mode --no-transfer-progress dependency:go-offline -DskipTests
 
+# Scan a read-only BuildKit bind mount before creating a source layer.
+RUN --mount=type=bind,target=/inputs python3 /inputs/scripts/check_image_inputs.py
 COPY src ./src
 RUN mvn --batch-mode --no-transfer-progress test-compile -DskipTests
 
@@ -35,6 +37,7 @@ RUN if [ "$WARM_SUREFIRE" = true ]; then \
     fi
 
 LABEL com.erp.test.framework.source-sha256="${FRAMEWORK_SOURCE_SHA256}" \
+      com.erp.test.execution.version="1" \
       org.opencontainers.image.title="erp-auto-test" \
       org.opencontainers.image.revision="${VCS_REF}"
 

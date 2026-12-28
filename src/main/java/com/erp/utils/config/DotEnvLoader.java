@@ -22,6 +22,11 @@ final class DotEnvLoader {
 
     private static Map<String, String> buildMappings() {
         Map<String, String> mappings = new LinkedHashMap<>();
+        mappings.put("ERP_KEYCLOAK_CLIENT_SECRET", "auth.keycloak.client.secret");
+        mappings.put("ERP_DB_PASSWORD", "db.password");
+        mappings.put("ERP_SSH_PASSWORD", "ssh.password");
+        mappings.put("ERP_ADMIN_PASSWORD", "user.admin.password");
+        mappings.put("ERP_DEFAULT_PASSWORD", "default.password");
         mappings.put("CLIENT_SECRET", "bot.oauth.client.secret");
         mappings.put("BOT_OAUTH_CLIENT_SECRET", "bot.oauth.client.secret");
         mappings.put("CLIENT_ID", "bot.oauth.client.id");
@@ -45,10 +50,7 @@ final class DotEnvLoader {
             log.info("Loaded {} container environment overrides", environmentOverrides);
         }
         Path file = resolveEnvFile(env);
-        if (file == null) {
-            return;
-        }
-        try {
+        if (file != null) try {
             int loaded = 0;
             for (String line : Files.readAllLines(file)) {
                 loaded += applyLine(line.strip());
@@ -56,6 +58,20 @@ final class DotEnvLoader {
             log.info("Loaded {} entries from {}", loaded, file.toAbsolutePath());
         } catch (IOException e) {
             log.warn("Failed to read {}: {}", file, e.getMessage());
+        }
+        if (env.matches("dev|staging|local")) {
+            Path local = resolveProjectRoot().resolve(".runtime-secrets").resolve(env + ".properties");
+            if (Files.isRegularFile(local)) {
+                java.util.Properties overrides = new java.util.Properties();
+                try (var reader = Files.newBufferedReader(local)) {
+                    overrides.load(reader);
+                } catch (IOException | IllegalArgumentException ignored) {
+                    throw new IllegalStateException("Cannot read local ERP credentials");
+                }
+                Map<String, String> values = new java.util.HashMap<>();
+                overrides.stringPropertyNames().forEach(k -> values.put(k, overrides.getProperty(k)));
+                applyEnvironmentOverrides(values);
+            }
         }
     }
 

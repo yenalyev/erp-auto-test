@@ -236,7 +236,7 @@ def plan_regression(root, worker_count, run_history=None, dynamic=False):
 def framework_fingerprint():
     root = REPOSITORY
     digest = hashlib.sha256()
-    inputs = [root / name for name in (".dockerignore", "Dockerfile", "pom.xml")]
+    inputs = [root / name for name in (".dockerignore", "Dockerfile", "pom.xml", "scripts/check_image_inputs.py")]
     inputs.extend(path for path in (root / "src").rglob("*") if path.is_file())
     for path in sorted(inputs, key=lambda entry: entry.relative_to(root).as_posix()):
         digest.update(path.relative_to(root).as_posix().encode("utf-8") + b"\0")

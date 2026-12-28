@@ -27,7 +27,7 @@ $revision = & git -C $repoRoot rev-parse HEAD
 if ($LASTEXITCODE -ne 0 -or $revision -cnotmatch '^[0-9a-f]{40}$') {
     throw 'Could not read the Git revision of the local framework.'
 }
-$status = & git -C $repoRoot status --porcelain --untracked-files=normal -- Dockerfile .dockerignore pom.xml src
+$status = & git -C $repoRoot status --porcelain --untracked-files=normal -- Dockerfile .dockerignore pom.xml src scripts/check_image_inputs.py
 if ($LASTEXITCODE -ne 0) { throw 'Could not read the status of the framework build inputs.' }
 $fingerprint = Get-FrameworkFingerprint
 
