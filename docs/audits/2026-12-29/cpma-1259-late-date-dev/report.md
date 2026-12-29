@@ -19,6 +19,15 @@
 
 Suite framework — 195 PASS, 0 FAIL, 0 SKIP. Обидва методи RegressionSuiteCompletenessTest пройшли. Повну ERP-регресію не запускали.
 
+## TCM
+
+В обох системах результати стосуються ERP dev. Критерій уточнено за описом дефекту. Після імпорту перевірено вимогу, зв’язки кейсів та обидва статуси. Прогони попередніх перевірок збережено.
+
+| Система | Вимога | FAIL | PASS | Прогін | Доказ |
+| --- | --- | --- | --- | --- | --- |
+| Production | [AC-05](http://tcm.local/projects/1?feature=219) | [UI-022](http://tcm.local/test-cases/3140) | [UI-021](http://tcm.local/test-cases/3139) | [№841](http://tcm.local/test-runs/841) | [Звірка](tcm-production-r1.md) |
+| Stage | [AC-05](http://localhost:18100/projects/1?feature=149) | [UI-022](http://localhost:18100/test-cases/3142) | [UI-021](http://localhost:18100/test-cases/3141) | [№521](http://localhost:18100/test-runs/521) | [Звірка](tcm-stage-r1.md) |
+
 ## План до запуску
 
 | AC | Кейс | Метод | Запланована перевірка |
