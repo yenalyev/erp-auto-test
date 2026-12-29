@@ -47,7 +47,8 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
     @Description("resourceSearch у списку й /total: повна назва, підрядок та інший регістр; точні рядки та об'єм.")
     public void searchesUsedMaterialAndUpdatesTotal() {
         var journal = openWithAllDates();
-        assertThat(journal.resourceSearchInput()).hasAttribute("placeholder", "Назва матеріалу...");
+        assertThat(journal.resourceSearchInput()).hasAttribute("placeholder", "Пошук...");
+        assertThat(journal.resourceSearchInput().locator("xpath=ancestor::label")).containsText("Матеріал");
         journal.filterByResource(fixture.materialA.getName()).expectProducts(fixture.matchingProducts())
                 .waitForDisplayedTotalVolume(BigDecimal.valueOf(16));
         journal.filterByResource(fixture.materialTerm.toUpperCase(Locale.ROOT))
@@ -57,8 +58,8 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
 
     @Test
     @TestCaseId("TC-NSP-RF-UI-002")
-    @Description("Без збігів — Записів не знайдено й 0. Очищення матеріалу зберігає назву виробу; "
-            + "загальна Очистити скидає обидва поля та повертає всі записи.")
+    @Description("Без збігів — «Нічого не знайдено» й 0. Очищення матеріалу зберігає назву виробу; "
+            + "кнопка «Скинути фільтри» скидає обидва поля та повертає всі записи.")
     public void handlesNoMatchesAndClearsFilters() {
         var journal = openWithAllDates();
         journal.filterByResource(fixture.materialTerm + "-missing").expectProducts(List.of())
@@ -66,18 +67,18 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
         journal.attachScreenshot("TC-NSP-RF-UI-002 — порожня вибірка");
         journal.filterByResource("").expectProducts(fixture.allProducts())
                 .waitForDisplayedTotalVolume(BigDecimal.valueOf(28));
-        journal.awaitResourceFilter("", () -> page.getByPlaceholder("Назва продукту...")
+        journal.awaitResourceFilter("", () -> page.getByTestId("non-series-production-product-search")
                 .fill(fixture.alpha.getProduct())).expectProducts(List.of(fixture.alpha.getProduct()));
         journal.filterByResource(fixture.materialB.getName()).expectProducts(List.of())
                 .waitForDisplayedTotalVolume(BigDecimal.ZERO);
         journal.filterByResource("").expectProducts(List.of(fixture.alpha.getProduct()))
                 .waitForDisplayedTotalVolume(BigDecimal.valueOf(2));
-        assertThat(page.getByPlaceholder("Назва продукту...")).hasValue(fixture.alpha.getProduct());
+        assertThat(page.getByTestId("non-series-production-product-search")).hasValue(fixture.alpha.getProduct());
         journal.filterByResource(fixture.materialTerm);
         journal.clearAllFilters(fixture.materialTerm).expectProducts(fixture.allProducts())
                 .waitForDisplayedTotalVolume(BigDecimal.valueOf(28));
         assertThat(journal.resourceSearchInput()).hasValue("");
-        assertThat(page.getByPlaceholder("Назва продукту...")).hasValue("");
+        assertThat(page.getByTestId("non-series-production-product-search")).hasValue("");
         journal.attachScreenshot("TC-NSP-RF-UI-002 — фільтри очищено");
     }
 
@@ -89,7 +90,7 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
         var journal = openWithAllDates().filterByResource(fixture.materialTerm);
         journal.expectProducts(fixture.matchingProducts()).waitForDisplayedTotalVolume(BigDecimal.valueOf(16));
         journal.awaitResourceFilter(fixture.materialTerm,
-                () -> page.getByPlaceholder("Назва продукту...").fill(fixture.both.getProduct()))
+                () -> page.getByTestId("non-series-production-product-search").fill(fixture.both.getProduct()))
                 .expectProducts(List.of(fixture.both.getProduct())).waitForDisplayedTotalVolume(BigDecimal.valueOf(3));
         journal.attachScreenshot("TC-NSP-RF-UI-003 — поєднані фільтри перед експортом");
         var rows = XlsxWorkbookReader.firstSheet(journal.exportFiltered(fixture.materialTerm));
@@ -115,7 +116,7 @@ public class NonSeriesResourceFilterUiTest extends BaseUITest {
         page.getByRole(AriaRole.COMBOBOX).last().click();
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("25").setExact(true)).click();
         assertThat(page.getByText("Сторінка 1 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Далі").setExact(true)).click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Наступна сторінка").setExact(true)).click();
         assertThat(page.getByText("Сторінка 2 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
         journal.filterByResource(fixture.materialTerm).expectProducts(fixture.matchingProducts())
                 .waitForDisplayedTotalVolume(BigDecimal.valueOf(16));

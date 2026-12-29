@@ -24,6 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Виробництво")
 @Feature("CPMA-1263 — журнал без горизонтальної прокрутки")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class ProductionResponsiveUiTest extends BaseUITest {
     private static final String GROUP = "production-responsive";
     private static final String PRODUCTION = "TC-MFG-RESP-UI-001";
@@ -75,14 +76,16 @@ public class ProductionResponsiveUiTest extends BaseUITest {
         var record = data.createDisassemble();
         var journal = openJournal();
         journal.selectDisassemble();
-        var row = journal.record("disassemble", record.getId(), record.getBatchNumber());
+        String outputBatch = record.getOutputs().getFirst().getBatchNumber();
+        assertThat(outputBatch).isNotBlank();
+        var row = journal.record("disassemble", record.getId(), outputBatch);
         String shift = record.getShift() == null ? "Зміна не вказана" : record.getShift().getName();
         verifyJournal(journal, row, DISASSEMBLE,
                 new Columns(List.of("Локація", "Зміна", "Номер партії"), List.of("Локація Зміна"),
                         List.of("Зміна", "Номер партії")),
-                List.of(record.getItemForDisassemble().getName(), record.getBatchNumber(), record.getStorage().getName(),
+                List.of(record.getItemForDisassemble().getName(), outputBatch, record.getStorage().getName(),
                         record.getTechnologicalMap().getName(), shift, UI_DATE.format(record.getDate())),
-                List.of(List.of(record.getItemForDisassemble().getName(), record.getBatchNumber()),
+                List.of(List.of(record.getItemForDisassemble().getName(), outputBatch),
                         List.of(record.getStorage().getName(), shift)),
                 "/updateDisassemble/" + record.getId() + "?storageId=" + data.storageId(),
                 () -> data.assertUnchanged(record));

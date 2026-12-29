@@ -104,6 +104,6 @@ public class EquipmentDictionaryPage extends BasePage {
         if (response.status() != 200) {
             throw new AssertionError("Equipment dictionary GET failed: HTTP " + response.status());
         }
-        assertThat(page.locator("table")).isVisible();
+        assertThat(page.locator("table").or(page.getByTestId("equipment-models-empty")).first()).isVisible();
     }
 }

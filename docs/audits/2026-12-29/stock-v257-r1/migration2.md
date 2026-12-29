@@ -1,0 +1,89 @@
+# PostgreSQL 17.0 · V238, V248, V257, V282, V283
+
+```text
+Backend e8564bbccdb0b3fecf35af8be55645caa772bea6
+SET
+CREATE TABLE
+INSERT 0 1
+CREATE TABLE
+INSERT 0 2
+CREATE TABLE
+INSERT 0 4
+CREATE TABLE
+INSERT 0 9
+CREATE TABLE
+INSERT 0 3
+CREATE TABLE
+INSERT 0 7
+SELECT 4
+SELECT 9
+BEGIN
+SET
+CREATE TABLE
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+COMMENT
+CREATE INDEX
+CREATE INDEX
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+DROP TRIGGER
+NOTICE:  trigger "resource_operation_history_correction" for relation "resource_operation_history" does not exist, skipping
+CREATE TRIGGER
+CREATE FUNCTION
+COMMIT
+BEGIN
+SET
+CREATE FUNCTION
+DELETE 0
+COMMIT
+BEGIN
+SET
+INSERT 0 6
+COMMIT
+UPDATE 6
+SELECT 1
+DO
+BEGIN
+SET
+CREATE FUNCTION
+DELETE 1
+SELECT 5
+SELECT 16
+CREATE INDEX
+ANALYZE
+DO
+COMMIT
+ after_v282 
+------------
+   20.00000
+(1 row)
+
+BEGIN
+SET
+SELECT 2
+SELECT 5
+CREATE INDEX
+ANALYZE
+DO
+COMMIT
+ after_v283 
+------------
+   16.00000
+(1 row)
+
+DO
+INSERT 0 1
+UPDATE 1
+DELETE 1
+DO
+          result          | repaired | preserved | shortened 
+--------------------------+----------+-----------+-----------
+ TC-REM-DATE-MIG-001 PASS |    11886 |  27.00000 |        14
+(1 row)
+
+
+```

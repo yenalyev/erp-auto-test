@@ -25,7 +25,7 @@ public class OrderListPage extends BasePage {
 
     private static final String PAGE_TITLE = "Замовлення";
     private static final String CREATE_BUTTON = "Створити замовлення";
-    private static final String EMPTY_STATE = "Замовлень не знайдено";
+    private static final String EMPTY_STATE_ID = "order-list-empty";
     private static final String RESOURCE_FILTER_PLACEHOLDER = "Всі ресурси";
     private static final String RESOURCE_FILTER_SEARCH = "Пошук...";
     private static final String TAKE_TO_WORK_BUTTON = "Взяти в роботу";
@@ -99,7 +99,7 @@ public class OrderListPage extends BasePage {
                 return false;
             }
             return journalTableWrapper().count() > 0
-                    || page.getByText(EMPTY_STATE).isVisible();
+                    || page.getByTestId(EMPTY_STATE_ID).isVisible();
         }, new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
@@ -137,7 +137,7 @@ public class OrderListPage extends BasePage {
     }
 
     public boolean hasEmptyState() {
-        return page.getByText(EMPTY_STATE).isVisible();
+        return page.getByTestId(EMPTY_STATE_ID).isVisible();
     }
 
     public boolean isJournalTableVisible() {

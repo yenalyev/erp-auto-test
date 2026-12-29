@@ -12,11 +12,16 @@ import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.io.ByteArrayInputStream;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Map;
 
 import static com.erp.api.endpoints.ApiEndpointDefinition.EXPORT_REMAINDER_GET;
+import static com.erp.api.endpoints.ApiEndpointDefinition.STORAGE_INVENTORY_STOCK_HISTORY;
+import static com.erp.tests.functional.analytics.StockBackfill.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Експорт даних")
@@ -106,6 +111,79 @@ public class RemainderExportDateApiTest extends BaseFunctionalTest {
             assertThat(amounts.get(matching.getFirst() - 1))
                     .as("Кількість на включній межі %s", date).isEqualByComparingTo(amount);
         }
+    }
+
+    @Test
+    @TestCaseId("TC-REM-DATE-API-005")
+    @Description("Два GET inventory/history?resourceId для контрольної пари. Відомий дефект V257: "
+            + "подвійний рух давав −35148 замість 11886 на початок 01.11 за Києвом.")
+    public void referenceHistoryMatchesMovements() throws Exception {
+        var item = reference(getDbHelper());
+        Allure.addAttachment("Контрольний розрахунок", item.current() + " - " + item.movement()
+                + " = " + item.expected() + ", V257 = " + item.original().add(item.delta()));
+        assertThat(item.expected()).isEqualByComparingTo(REFERENCE_AMOUNT);
+        for (int read = 1; read <= 2; read++) {
+            assertThat(history(item)).as("Історія, читання %s", read).isEqualByComparingTo(item.expected());
+        }
+    }
+
+    @Test
+    @TestCaseId("TC-REM-DATE-API-006")
+    @Description("GET export-remainder?atDate=2026-11-01. Перевірити всі внутрішні пари з ненульовою "
+            + "відновленою поправкою. На розбіжностях повторити читання через inventory/history?resourceId.")
+    public void affectedBalancesMatchMovements() throws Exception {
+        var items = candidates(getDbHelper());
+        assertThat(items.stream().filter(i -> i.original().compareTo(i.expected()) == 0).count())
+                .as("Вибірка містить помилкові поправки").isPositive();
+        verifyWorkbook(items);
+    }
+
+    @Test
+    @TestCaseId("TC-REM-DATE-API-007")
+    @Description("GET export-remainder?atDate=2026-11-01. Звірити правильні ненульові поправки V257 "
+            + "за рухами без відбору за фактичним результатом ремонту.")
+    public void correctBackfillsArePreserved() throws Exception {
+        var controls = candidates(getDbHelper()).stream().filter(Item::wasCorrect).toList();
+        assertThat(controls).as("Є поправки, які не можна відкочувати").isNotEmpty();
+        verifyWorkbook(controls);
+    }
+
+    private void verifyWorkbook(List<Item> items) throws Exception {
+        var book = workbook(export(Map.of("atDate", DAY.toString())));
+        List<String> problems = new ArrayList<>();
+        int absentZeros = 0;
+        for (var item : items) {
+            var amounts = book.getOrDefault(item.key(), List.of());
+            if (amounts.isEmpty() && item.expected().signum() == 0) {
+                absentZeros++;
+                continue;
+            }
+            if (amounts.size() != 1 || amounts.getFirst().compareTo(item.expected()) != 0) {
+                problems.add(item.ids() + " current=" + item.current() + " movement=" + item.movement()
+                        + " expected=" + item.expected() + " XLSX=" + amounts + " history=" + history(item));
+            }
+        }
+        Allure.addAttachment("V257 · звірка", "pairs=" + items.size() + " absentZeros=" + absentZeros
+                + " mismatches=" + problems.size() + "\n" + String.join("\n", problems));
+        assertThat(problems).as("Залишок на початок %s", DAY).isEmpty();
+    }
+
+    private record Interval(long storageId, long resourceId, String fromDate, String toDate,
+                            BigDecimal amount, BigDecimal correction) {}
+
+    private BigDecimal history(Item item) throws Exception {
+        var response = apiExecutor.executeWithQueryParams(STORAGE_INVENTORY_STOCK_HISTORY, UserRole.ADMIN,
+                Map.of("resourceId", item.resourceId()), item.storageId());
+        assertThat(response.statusCode()).as("Історія %s", item.ids()).isEqualTo(200);
+        var intervals = new com.fasterxml.jackson.databind.ObjectMapper().readValue(response.asByteArray(), Interval[].class);
+        var matches = java.util.Arrays.stream(intervals).filter(i -> !DAY.isBefore(LocalDate.parse(i.fromDate()))
+                && !DAY.isAfter(LocalDate.parse(i.toDate()))).toList();
+        if (matches.isEmpty()) return null;
+        assertThat(matches).as("Без перекриття інтервалів %s", item.ids()).hasSize(1);
+        var row = matches.getFirst();
+        assertThat(row.storageId()).isEqualTo(item.storageId());
+        assertThat(row.resourceId()).isEqualTo(item.resourceId());
+        return row.amount().add(row.correction());
     }
 
     private byte[] export(Map<String, Object> params) {

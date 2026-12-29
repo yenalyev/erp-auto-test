@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resources page",
+  "type": "object",
+  "required": ["content", "page"],
+  "properties": {
+    "content": { "$ref": "resource-list-schema.json" },
+    "page": {
+      "type": "object",
+      "required": ["number", "size", "totalElements", "totalPages"],
+      "properties": {
+        "number": { "type": "integer", "minimum": 0 },
+        "size": { "type": "integer", "minimum": 1 },
+        "totalElements": { "type": "integer", "minimum": 0 },
+        "totalPages": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

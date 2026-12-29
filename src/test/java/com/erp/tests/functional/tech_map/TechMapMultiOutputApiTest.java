@@ -62,15 +62,25 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
         assertThat(identities).doesNotContainNull().doesNotHaveDuplicates();
         data.assertPipeStock(before, 1, 0.18);
 
-        var update = TechnologicalMapDataFactory.fromExisting(data.source).build();
+        var update = TechnologicalMapDataFactory.fromExisting(data.source).saveMode("MINOR").build();
         update.getOutput().stream().filter(row -> row.getResourceId().equals(data.second.getId()))
                 .findFirst().orElseThrow().setAdjustableAmount(false);
         var changed = Allure.step("Вимкнути ознаку для майбутніх записів", () -> apiExecutor.execute(
                 ApiEndpointDefinition.TECH_MAP_UPDATE_NAME, UserRole.ADMIN, update, data.source.getId()));
         data.trackMap(changed);
         assertThat(changed.statusCode()).as(changed.asString()).isEqualTo(200);
-        assertThat(changed.jsonPath().getLong("id")).isEqualTo(data.source.getId());
-        assertScrapFlagOnMap(false);
+        // An adjustable output is a structural change, even in MINOR mode.
+        // Existing production records must still point at the original map.
+        long revisionId = changed.jsonPath().getLong("id");
+        assertThat(revisionId).isNotEqualTo(data.source.getId());
+        var revision = data.maps.getById(UserRole.ADMIN, revisionId, data.location.getId());
+        assertThat(revision.getGroupId()).isEqualTo(data.source.getGroupId());
+        assertThat(revision.getVersion()).isEqualTo(data.source.getVersion() + 1);
+        assertThat(revision.getOutput()).filteredOn(row -> row.getResource().getId().equals(data.second.getId()))
+                .singleElement().satisfies(row -> {
+                    assertThat(row.getAdjustableAmount()).isFalse();
+                    assertThat(row.getAmount()).isEqualTo(0.25);
+                });
 
         var editedOutputs = outputs.stream().map(output -> new ManufacturingRunRequest.Output(output.resourceId(),
                 output.batchNumber(), output.resourceId().equals(data.second.getId()) ? new BigDecimal("0.18") : null)).toList();
@@ -89,6 +99,7 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
         data.cleanupProductions();
         assertThat(data.stock(data.location.getId())).isEqualTo(before);
 
+        data.source = revision;
         long laterId = createRecord(data.pipeCuttingRun("after-flag-off", 1, null));
         data.assertPipeCutting(laterId, 1, new BigDecimal("0.25"), false);
         data.assertPipeStock(before, 1, 0.25);
@@ -223,7 +234,7 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
         var control = data.stock(data.control.getId());
         var saved = data.create(request);
         assertWeights(saved.getId(), request);
-        var snapshot = TechnologicalMapDataFactory.fromExisting(saved).build();
+        var snapshot = TechnologicalMapDataFactory.fromExisting(saved).saveMode("MINOR").build();
         Collections.reverse(snapshot.getOutput());
         var changed = snapshot.getOutput().getFirst().getWeightSpec();
         changed.setMinWeight(changed.getMinWeight().add(new BigDecimal("0.25")));
@@ -252,7 +263,7 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
         assertWeights(saved.getId(), request);
         var before = data.stock(data.location.getId());
         for (int variant = 0; variant < 5; variant++) {
-            var invalid = TechnologicalMapDataFactory.fromExisting(saved).build();
+            var invalid = TechnologicalMapDataFactory.fromExisting(saved).saveMode("MINOR").build();
             invalid.setName(data.marker + "-invalid-weight-" + variant);
             var last = invalid.getOutput().getLast().getWeightSpec();
             if (variant == 0) last.setMinWeight(new BigDecimal("-0.01"));
@@ -418,7 +429,7 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
         assertThat(saved.getOutput()).extracting(row -> row.getResource().getId())
                 .containsExactlyInAnyOrder(data.first.getId(), data.second.getId());
         assertThat(saved.getOutput()).extracting(row -> row.getAmount()).containsExactlyInAnyOrder(2.0, 3.0);
-        var request = TechnologicalMapDataFactory.fromExisting(saved).build();
+        var request = TechnologicalMapDataFactory.fromExisting(saved).saveMode("MINOR").build();
         request.getOutput().stream().filter(row -> row.getResourceId().equals(data.second.getId()))
                 .findFirst().orElseThrow().setAmount(java.math.BigDecimal.valueOf(4));
         var response = Allure.step("PUT збереженого snapshot зі зміною другого виходу", () -> apiExecutor.execute(
@@ -452,7 +463,7 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
             assertThat(create.statusCode()).as("POST direct cycle: %s", create.asString()).isEqualTo(400);
             assertThat(data.maps.getActiveTechMapsByName(data.location.getId(), UserRole.ADMIN, loop.getName())).isEmpty();
 
-            var change = TechnologicalMapDataFactory.fromExisting(data.source).build();
+            var change = TechnologicalMapDataFactory.fromExisting(data.source).saveMode("MINOR").build();
             change.setOutput(outputs);
             var edit = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_UPDATE_NAME, UserRole.ADMIN, change, data.source.getId());
             data.trackMap(edit);
@@ -469,7 +480,7 @@ public class TechMapMultiOutputApiTest extends BaseFunctionalTest {
         assertThat(rejected.statusCode()).as("Cycle rejected: %s", rejected.asString()).isEqualTo(400);
         assertThat(rejected.asString()).containsIgnoringCase("цикл");
         assertThat(data.maps.getActiveTechMapsByName(data.location.getId(), UserRole.ADMIN, cyclic.getName())).isEmpty();
-        var snapshot = TechnologicalMapDataFactory.fromExisting(step).build();
+        var snapshot = TechnologicalMapDataFactory.fromExisting(step).saveMode("MINOR").build();
         snapshot.setOutput(List.of(new ResourceUsageRequest(data.raw.getId(), 1.0)));
         var update = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_UPDATE_NAME, UserRole.ADMIN, snapshot, step.getId());
         data.trackMap(update);

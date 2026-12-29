@@ -520,11 +520,11 @@ public class BattalionRelocationEditUiTest extends BaseUITest {
     private void assertCorrectForm(Form form) {
         switch (form) {
             case LOCATION -> {
-                assertThat(page.getByText("Форма видачі", new com.microsoft.playwright.Page.GetByTextOptions()
+                assertThat(page.getByText("Редагування видачі", new com.microsoft.playwright.Page.GetByTextOptions()
                         .setExact(true)).count()).isEqualTo(1);
-                assertThat(page.getByText("Форма видачі на екіпаж").count()).isZero();
+                assertThat(page.getByText("Редагування видачі на екіпаж").count()).isZero();
             }
-            case CREW -> assertThat(page.getByText("Форма видачі на екіпаж").count()).isEqualTo(1);
+            case CREW -> assertThat(page.getByText("Редагування видачі на екіпаж").count()).isEqualTo(1);
             case FLY_POINT -> {
                 assertThat(page.getByText("Точка вильоту (звідки)").count()).isPositive();
                 assertThat(page.getByText("Точка вильоту (куди)").count()).isPositive();

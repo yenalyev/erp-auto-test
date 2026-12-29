@@ -24,6 +24,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 @Epic("Production")
 @Feature("Зміна та працівники в Excel виробництва й розбирання")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class ProductionShiftExportUiTest extends BaseUITest {
     private ProductionShiftExportFixture data;
 
@@ -57,9 +58,9 @@ public class ProductionShiftExportUiTest extends BaseUITest {
     public void disassemblyDownloadMatchesVisibleShift() throws Exception {
         var journal = new DisassembleExcelExportPage(page).open();
         selectDay();
-        journal.search(data.disassemblySearch(), data.disassembled.getBatchNumber());
-        expectJournalShift(data.disassembled.getBatchNumber());
-        expectJournalBlank(data.disassembledWithoutShift.getBatchNumber());
+        journal.search(data.disassemblySearch(), data.disassembled.getOutputs().getFirst().getBatchNumber());
+        expectJournalShift(data.disassembled.getOutputs().getFirst().getBatchNumber());
+        expectJournalBlank(data.disassembledWithoutShift.getOutputs().getFirst().getBatchNumber());
         journal.attachScreenshot("Журнал розбирання та працівники збереженої зміни");
         var bytes = download(journal.exportButton(), "Розбирання.xlsx");
         ProductionShiftExportAssertions.verify(bytes, data, DISASSEMBLY);

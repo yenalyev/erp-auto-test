@@ -17,8 +17,15 @@ public class EquipmentStatePage extends BasePage {
     public void onlyState(String label){
         page.getByRole(AriaRole.BUTTON,new Page.GetByRoleOptions().setName(Pattern.compile("^Статус"))).click();
         var reset=page.getByRole(AriaRole.OPTION,new Page.GetByRoleOptions().setName("Скинути").setExact(true));
-        if(reset.isVisible())reset.click();
-        page.getByRole(AriaRole.OPTION,new Page.GetByRoleOptions().setName(label).setExact(true)).click();
+        Locator target = page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(label).setExact(true));
+        assertThat(target).isVisible();
+        if (reset.isVisible()) {
+            reset.click();
+            assertThat(reset).hasCount(0);
+        }
+        target.click();
+        assertThat(page.locator("[role='option'][data-selected-option]")).hasCount(1);
+        assertThat(target).hasAttribute("data-selected-option", "");
         page.keyboard().press("Escape");
     }
     @Step("UI: стан одиниці {inventory} — {label}")

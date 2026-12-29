@@ -152,7 +152,7 @@ public class EquipmentBulkEditUiTest extends BaseUITest {
         });
         assertThat(queries).isNotEmpty(); String query = queries.getLast();
         assertThat(query).contains("sort=name,DESC,ignorecase");
-        Locator rows = page.locator("[data-slot='table-container']").first().locator("tbody tr")
+        Locator rows = header.locator("xpath=ancestor::table[1]").locator(":scope > tbody > tr")
                 .filter(new Locator.FilterOptions().setHasText(fixture.data.marker + "-mixed"));
         assertThat(rows).hasCount(2);
         assertThat(rows.first()).containsText(fixture.data.marker + "-mixed-b");

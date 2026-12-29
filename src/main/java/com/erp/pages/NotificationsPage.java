@@ -144,7 +144,7 @@ public class NotificationsPage extends BasePage {
 
     public boolean hasTemplateRows() {
         Locator rows = page.locator("table tbody tr");
-        return rows.count() > 0 && !page.getByText("Немає шаблонів").isVisible();
+        return rows.count() > 0 && !page.getByTestId("notification-templates-empty").isVisible();
     }
 
     public void expectLogColumns() {

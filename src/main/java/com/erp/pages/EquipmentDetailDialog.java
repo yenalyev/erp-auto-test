@@ -81,9 +81,11 @@ public class EquipmentDetailDialog extends BasePage {
     }
 
     public String currentAssignee() {
-        return dialog().locator("dl > div").filter(new Locator.FilterOptions().setHas(
+        Locator field = dialog().locator("dl > div").filter(new Locator.FilterOptions().setHas(
                 page.getByText("Закріплене за:", new Page.GetByTextOptions().setExact(true))))
-                .locator("dd").innerText().strip();
+                .locator("dd");
+        Locator name = field.locator("span.break-words");
+        return name.isVisible() ? name.innerText().strip() : field.innerText().strip();
     }
 
     public boolean historyContains(String text) {
@@ -139,9 +141,7 @@ public class EquipmentDetailDialog extends BasePage {
 
     /** Returns the unit from its current assignee via «Повернути» in the unit dialog. */
     public EquipmentDetailDialog returnFromAssignee(String note) {
-        dialog().getByRole(AriaRole.BUTTON,
-                        new Locator.GetByRoleOptions().setName(RETURN_ACTION).setExact(true))
-                .click();
+        dialog().getByTestId("equipment-detail-return").click();
         Locator returnDialog = page.getByRole(AriaRole.DIALOG)
                 .filter(new Locator.FilterOptions().setHas(
                         page.getByRole(AriaRole.HEADING,

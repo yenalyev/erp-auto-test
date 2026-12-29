@@ -217,7 +217,13 @@ public class StorageRelationInventoryTest extends StorageApiTestBase {
 
             double stockAfter = inventoryFixture.getResourceStock(
                     externalStorage.getId(), resourceId, UserRole.ADMIN);
-            assertThat(stockAfter).isEqualTo(targetAmount);
+            // Validate the location itself, separately from the multi-location projection.
+            var item = inventoryFixture.findItemIncludingZero(externalStorage.getId(), resourceId, UserRole.ADMIN);
+            io.qameta.allure.Allure.addAttachment("External stock after PUT", "multi=" + stockAfter
+                    + ", location=" + (item == null ? "absent" : item.getAmount()));
+            assertThat(item).as("Location inventory must contain the submitted resource").isNotNull();
+            assertThat(item.getAmount()).as("Direct location inventory").isEqualTo(targetAmount);
+            assertThat(stockAfter).as("Multi-location inventory").isEqualTo(targetAmount);
         } finally {
             inventoryFixture.closeSession(externalStorage.getId());
         }

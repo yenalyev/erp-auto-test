@@ -1,8 +1,11 @@
 package com.erp.tests.functional.production;
 
+import com.erp.enums.UserRole;
 import com.erp.fixtures.ProductionFixture;
 import com.erp.models.common.ProductionJournalFilterScenario;
+import com.erp.models.query.ProductionJournalQuery;
 import com.erp.models.response.ManufacturingItemResponse;
+import com.erp.test_context.ContextKey;
 import com.erp.tests.functional.BaseFunctionalTest;
 import com.erp.utils.config.ConfigProvider;
 import com.erp.utils.helpers.ProductionJournalApiAssertions;
@@ -10,6 +13,7 @@ import com.erp.utils.helpers.ProductionJournalFilterCatalog;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import lombok.extern.slf4j.Slf4j;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.SkipException;
 
@@ -23,15 +27,31 @@ abstract class ProductionJournalFilterApiTestBase extends BaseFunctionalTest {
     protected ProductionFixture productionFixture;
     protected ProductionJournalFilterCatalog catalog;
     protected long storageId;
+    private Long seededProductionId;
 
     @BeforeClass(alwaysRun = true, dependsOnMethods = "baseTestClassSetup")
     @Step("Завантажити базовий журнал виробництва для сценаріїв фільтрів")
     public void loadProductionJournalFilterCatalog() {
         productionFixture = new ProductionFixture(testContext, apiExecutor);
         storageId = ConfigProvider.getPrimaryTestLocationId();
+        if (ConfigProvider.isIsolatedLocalWorker()
+                && productionFixture.getJournalPage(ProductionJournalQuery.uiDefaults(storageId)).isEmpty()) {
+            productionFixture.prepareContext(storageId);
+            seededProductionId = productionFixture.createWithUniqueBatch(UserRole.PRIMARY_LOCATION_OWNER,
+                    storageId, testContext.get(ContextKey.PRODUCTION_TECH_MAP), 1D).getId();
+            assertThat(productionFixture.getJournalPage(ProductionJournalQuery.uiDefaults(storageId)))
+                    .extracting(ManufacturingItemResponse::getId).contains(seededProductionId);
+        }
         catalog = ProductionJournalFilterCatalog.load(productionFixture, storageId);
         log.info("Production journal filter catalog ready — storageId={}, baselineSize={}, unfilteredTotal={}",
                 storageId, catalog.baseline().size(), catalog.unfilteredTotal());
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void removeSeededProduction() {
+        if (seededProductionId != null) {
+            productionFixture.deleteAs(UserRole.PRIMARY_LOCATION_OWNER, seededProductionId, storageId);
+        }
     }
 
     protected void verifyApiFilter(ProductionJournalFilterScenario scenario) {

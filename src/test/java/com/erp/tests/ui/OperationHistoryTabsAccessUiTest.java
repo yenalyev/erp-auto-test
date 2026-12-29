@@ -352,7 +352,9 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         try (Network network = new Network()) {
             history = start(actor, scenario.parent.getId()).select(RESOURCES);
             Reply resources = network.latest("resources");
-            page.waitForCondition(() -> history.visibleCardTitles().count() > 0);
+            // Without any totals the resource tab renders only its empty state.
+            assertThat(history.activePanel().getByTestId("operation-history-empty")).isVisible();
+            assertThat(history.visibleCardTitles()).hasCount(0);
             org.assertj.core.api.Assertions.assertThat(params(resources.url).get("storageIds"))
                     .as("Real UI requests only P").containsExactly(String.valueOf(scenario.parent.getId()));
             Allure.addAttachment("LOCATION parent resource payload", "application/json", resources.body, ".json");
@@ -362,14 +364,13 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
             soft.assertThat(parent.jsonPath().getList("totalAddedResources")).as("Empty P: API received totals").isEmpty();
             soft.assertThat(new io.restassured.path.json.JsonPath(resources.body).getList("operationHistoryList"))
                     .as("Empty P: actual UI response operations").isEmpty();
-            soft.assertThat(history.summaryCard("Отримано").locator("li").count()).as("Empty P: received card entries").isZero();
-            soft.assertThat(history.summaryCard("Отримано").innerText()).as("Empty P: received card empty state").contains("Немає операцій");
+            assertThat(history.summaryCard("Отримано")).hasCount(0);
             history.attachScreenshot("TC-HIST-TABS-UI-020 — LOCATION parent, resources must exclude children");
             for (int i : List.of(0, 1, 2)) {
                 String marker = scenario.resourceItems.get(i).getName();
                 soft.assertThat(resources.body).as("LOCATION parent must not expose child resource %s", i).doesNotContain(marker);
                 soft.assertThat(history.resourceRow(marker).count()).as("UI child resource %s", i).isZero();
-                soft.assertThat(history.summaryCard("Отримано").innerText()).as("Received card child %s", i).doesNotContain(marker);
+                assertThat(history.activePanel()).not().containsText(marker);
             }
             Allure.step("Direct A/B and mixed P+A remain forbidden in the same session", () -> {
                 for (var ids : List.of(List.of(scenario.locations.get(0).getId()), List.of(scenario.locations.get(1).getId()),
@@ -392,7 +393,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
                     .as("Own P API received resource IDs").containsExactly(own.getId());
             soft.assertThat(response.jsonPath().getList("totalAddedResources.amount", Double.class))
                     .as("Own P API received amounts").containsExactly(7.0);
-            history.open().select(RESOURCES);
+            history.open(data.today, data.today.plusDays(1)).select(RESOURCES);
             assertThat(history.resourceRow(own.getName())).hasCount(1);
             assertThat(history.summaryCard("Отримано")).containsText(own.getName());
             soft.assertThat(history.summaryCard("Отримано").locator("li").count()).as("Own P: one received card entry").isEqualTo(1);
@@ -907,7 +908,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         Allure.addAttachment(name + " parsed rows", "application/json", rowsJson, ".json");
         org.assertj.core.api.Assertions.assertThat(sheets).hasSize(1);
         org.assertj.core.api.Assertions.assertThat(sheets.values().iterator().next().getFirst()).containsExactly(
-                "Дата", "Обладнання", "Склад/локація", "Тип операції", "Повідомлення", "Коментар", "Номер накладної");
+                "Дата", "Майно", "Склад/локація", "Тип операції", "Повідомлення", "Коментар", "Номер накладної");
         var labels = Map.of("ADDED", "Додано", "SENT", "Відправлено", "RECEIVED", "Отримано", "PRODUCED", "Вироблено", "WRITE_OFF", "Списано");
         var formatter = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm").withZone(exportZone);
         List<List<String>> expected = new ArrayList<>();
@@ -1045,7 +1046,7 @@ public class OperationHistoryTabsAccessUiTest extends BaseUITest {
         if (denied) {
             page.navigate(ConfigProvider.getBaseUrl() + "/history?startDate=" + data.today + "&endDate=" + data.today.plusDays(1));
             assertThat(page.getByText("У вас немає прав для перегляду цієї сторінки.", new Page.GetByTextOptions().setExact(true))).isVisible();
-        } else history.open();
+        } else history.open(data.today, data.today.plusDays(1));
         var annotation = org.testng.Reporter.getCurrentTestResult().getMethod().getConstructorOrMethod().getMethod().getAnnotation(TestCaseId.class);
         history.attachScreenshot(annotation.value()[0] + " — initial workspace/session");
         return history;

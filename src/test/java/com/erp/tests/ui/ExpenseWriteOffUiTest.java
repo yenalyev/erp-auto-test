@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 @Epic("Inventory") @Feature("REQ-WMS-EXPENSE — Списання витрат")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class ExpenseWriteOffUiTest extends BaseUITest {
     private ExpenseWriteOffFixture f;
     private ExpenseWriteOffPage journal;
@@ -130,9 +131,18 @@ public class ExpenseWriteOffUiTest extends BaseUITest {
         assertThat(page.getByRole(AriaRole.TAB,new Page.GetByRoleOptions().setName("Списання витрат").setExact(true))).isVisible();
         assertThat(page.getByRole(AriaRole.TAB,new Page.GetByRoleOptions().setName("Списання МШП").setExact(true))).isVisible();
         assertThat(page.getByTestId("expense-write-offs-create")).isEnabled();
-        for(String col:List.of("Дата","Локація","Ресурси","Створив","Опис","Люди · люд-год","Дії"))
-            assertThat(page.locator("th").filter(new Locator.FilterOptions().setHasText(col))).isVisible();
-        attachScreenshot("TC-EXP-UI-001 — expense journal and columns");
+        // The empty state replaces the table. Verify headers against our own persisted row.
+        long id = createDescription(f.marker + " columns");
+        try {
+            journal.open();
+            assertThat(journal.row(id)).isVisible();
+            for (String col : List.of("Дата", "Локація", "Ресурси", "Створив", "Опис", "Люди · люд-год", "Дії"))
+                assertThat(page.locator("thead th").filter(new Locator.FilterOptions().setHasText(col))).isVisible();
+            attachScreenshot("TC-EXP-UI-001 — expense journal and columns");
+        } finally {
+            f.remove(id, f.a.getId());
+        }
+        f.assertBaseline();
         sidebar.selectWorkspaceByName(f.b.getName());
         // A workspace change redirects to the first allowed page. Reopen the write-off group.
         sidebar.openGroup("Списання");
@@ -221,8 +231,9 @@ public class ExpenseWriteOffUiTest extends BaseUITest {
         try {
             openLocation();journal.createForm();journal.description().fill(f.marker+" batch-ui");journal.material(f.raw.getName());journal.amount().fill("2");
             assertThat(journal.submit()).isDisabled();
-            page.locator("select").filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.OPTION,
-                    new Page.GetByRoleOptions().setName("Оберіть партію...").setExact(true)))).selectOption(uuid);
+            Locator batch = page.locator("button[data-testid^='expense-write-off-row-'][data-testid$='-batch']");
+            batch.click();
+            page.getByTestId(batch.getAttribute("data-testid") + "-" + uuid).click();
             attachScreenshot("TC-EXP-UI-005 — explicitly selected batch");assertThat(journal.submit()).isEnabled();
             var response=journal.save("POST");assertThat(response.status()).as(response.text()).isEqualTo(200);
             id=new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.body()).path("id").asLong();f.track(id,f.a.getId());

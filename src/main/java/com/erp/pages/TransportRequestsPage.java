@@ -69,9 +69,14 @@ public class TransportRequestsPage extends BasePage {
     }
     @Step("Filter journal to this fixture's departure location")
     public void filterFrom(String name){
-        page.getByRole(AriaRole.BUTTON,new Page.GetByRoleOptions().setName("Звідки").setExact(true)).click();
-        page.getByRole(AriaRole.COMBOBOX).last().fill(name);
-        page.getByRole(AriaRole.OPTION).filter(new Locator.FilterOptions().setHasText(name)).click();page.keyboard().press("Escape");
+        Locator toggle = testId("logistics-filters-toggle");
+        if (toggle.isVisible() && "false".equals(toggle.getAttribute("aria-expanded"))) {
+            toggle.click();
+        }
+        searchManagerLocation("from", name);
+        page.locator("[data-testid^='logistics-filter-from-option-']")
+                .filter(new Locator.FilterOptions().setHasText(name)).click();
+        page.keyboard().press("Escape");
     }
     @Step("Search the manager {side} filter through its real input: {name}")
     public void searchManagerLocation(String side,String name){

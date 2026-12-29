@@ -101,9 +101,9 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
         form.waitForLiveGlobalPlanWarning(context.plan().getDescription());
         assertThat(form.getGlobalPlanLinkHref(context.plan().getId()))
                 .isEqualTo("/global-plans/" + context.plan().getId());
-        form.fillInputAmount(0, amount(context.map())).requestStructuralUpdateConfirmation();
+        form.fillInputAmount(0, amount(context.map())).requestStructuralUpdateConfirmation(context.map().getId());
         form.attachScreenshot("TC-GP-HINT-UI-001 — confirmation");
-        assertThat(form.getReassignConfirmationTitle()).isEqualTo("Створити нову версію техкарти?");
+        assertThat(form.getReassignConfirmationTitle()).isEqualTo("Як зберегти зміни?");
         assertThat(form.getReassignConfirmationText()).contains(context.plan().getDescription(),
                 "призначте ресурс знову", "повторно", "згенеруйте");
         form.dismissReassignConfirmation();
@@ -128,14 +128,16 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-GP-HINT-UI-003")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Керівник створеної локації без global-plan::update змінює input amount повним UI PUT без confirmation. Нова версія активна; GP лишається на попередній версії. Відомий ризик: стара реалізація відкриває модалку всім редакторам.")
+    @Description("Керівник створеної локації без global-plan::update змінює input amount повним UI PUT без попередження про перерозподіл. Нова версія активна; GP лишається на попередній версії. Відомий ризик: стара реалізація відкриває модалку всім редакторам.")
     public void nonUpdaterSavesStructuralEditWithoutModal() {
         var context = arrange("Hint-owner-save", true);
         login(UserRole.PRIMARY_LOCATION_OWNER, false);
         var form = open(context.map()).fillInputAmount(0, amount(context.map()));
-        form.saveAndWaitForConfirmationOrUpdate();
+        form.requestStructuralUpdateConfirmation(context.map().getId());
+        assertThat(form.isReassignConfirmationVisible()).as("No global-plan reassignment warning").isFalse();
+        form.confirmNewVersion(context.map().getId(), "Зміна норми ресурсу");
         form.attachScreenshot("TC-GP-HINT-UI-003 — save outcome");
-        assertThat(form.isReassignConfirmationVisible()).as("Modal requires global-plan::update").isFalse();
+        assertThat(form.isReassignConfirmationVisible()).as("No reassignment warning after save").isFalse();
         var updated = maps.getActiveTechMapsByName(storageId, UserRole.ADMIN, context.map().getName())
                 .stream().max(Comparator.comparing(TechnologicalMapResponse::getVersion)).orElseThrow();
         assertThat(updated.getId()).isNotEqualTo(context.map().getId());
@@ -214,7 +216,7 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
         var context = arrange("Hint-rename", true);
         String renamed = context.map().getName() + " renamed";
         var response = maps.updateTechMap(UserRole.ADMIN, context.map().getId(),
-                TechnologicalMapDataFactory.withRenamed(context.map(), renamed));
+                TechnologicalMapDataFactory.withRenamed(context.map(), renamed).toBuilder().saveMode("MINOR").build());
         assertThat(response.statusCode()).isEqualTo(200);
         var updated = response.as(TechnologicalMapResponse.class);
         assertThat(updated.getId()).isEqualTo(context.map().getId());
@@ -257,13 +259,15 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-GP-HINT-UI-009")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Невикористана карта: у ADMIN немає warning або confirmation; structural UI PUT одразу створює version+1, без жодного GP snapshot.")
+    @Description("Невикористана карта: у ADMIN немає попередження про перерозподіл у формі та діалозі. PUT створює version+1, без жодного GP snapshot.")
     public void unusedMapSavesWithoutWarningOrModal() {
         var context = arrange("Hint-unused", false);
         login(UserRole.ADMIN, true);
         var form = open(context.map());
         assertThat(form.isLiveGlobalPlanWarningVisible()).isFalse();
-        form.fillInputAmount(0, amount(context.map())).saveAndWaitForConfirmationOrUpdate();
+        form.fillInputAmount(0, amount(context.map())).requestStructuralUpdateConfirmation(context.map().getId());
+        assertThat(form.isReassignConfirmationVisible()).as("No global-plan reassignment warning").isFalse();
+        form.confirmNewVersion(context.map().getId(), "Зміна норми ресурсу");
         form.attachScreenshot("TC-GP-HINT-UI-009 — unused map saved");
         assertThat(form.isReassignConfirmationVisible()).isFalse();
         var updated = maps.getActiveTechMapsByName(storageId, UserRole.ADMIN, context.map().getName()).getFirst();
@@ -273,7 +277,7 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
 
     @Test @TestCaseId("TC-GP-HINT-UI-010")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Ізольований non-admin керівник локації з global-plan.read/manage grants бачить warning/modal; manage розгортається у global-plan::update. Після відкликання manage та нового входу warning/modal зникають; structural UI save лишається доступним. isAdmin=false підтверджено через /users/me.")
+    @Description("Ізольований non-admin керівник локації з global-plan.read/manage grants бачить попередження про перерозподіл; manage розгортається у global-plan::update. Після відкликання manage та нового входу попередження про перерозподіл зникає; structural UI save лишається доступним. isAdmin=false підтверджено через /users/me.")
     public void granularPermissionControlsHintsIndependentlyOfAdminRole() {
         var context = arrange("Hint-granular", true);
         var storage = new StorageFixture(testContext, apiExecutor).getById(UserRole.ADMIN, storageId);
@@ -282,7 +286,7 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
         apiExecutor.setSessionForRole(UserRole.DYNAMIC_LOCATION_OWNER, actor.username(), actor.password());
         loginActor(true);
         var form = open(context.map()).waitForLiveGlobalPlanWarning(context.plan().getDescription());
-        form.fillInputAmount(0, amount(context.map())).requestStructuralUpdateConfirmation();
+        form.fillInputAmount(0, amount(context.map())).requestStructuralUpdateConfirmation(context.map().getId());
         form.attachScreenshot("TC-GP-HINT-UI-010 — non-admin granted update");
         assertThat(form.isReassignConfirmationVisible()).isTrue();
         form.dismissReassignConfirmation();
@@ -296,7 +300,9 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
         loginActor(false);
         form = open(context.map());
         assertThat(form.isLiveGlobalPlanWarningVisible()).isFalse();
-        form.fillInputAmount(0, amount(context.map())).saveAndWaitForConfirmationOrUpdate();
+        form.fillInputAmount(0, amount(context.map())).requestStructuralUpdateConfirmation(context.map().getId());
+        assertThat(form.isReassignConfirmationVisible()).as("No global-plan reassignment warning").isFalse();
+        form.confirmNewVersion(context.map().getId(), "Зміна норми ресурсу");
         form.attachScreenshot("TC-GP-HINT-UI-010 — update revoked, direct save");
         assertThat(form.isReassignConfirmationVisible()).isFalse();
         var active = maps.getActiveTechMapsByName(storageId, UserRole.ADMIN, context.map().getName());
@@ -381,7 +387,8 @@ public class GlobalPlanTechMapHintsUiTest extends BaseUITest {
 
     private TechnologicalMapResponse mutate(TechnologicalMapResponse map) {
         var response = maps.updateTechMap(UserRole.ADMIN, map.getId(),
-                TechnologicalMapDataFactory.withFirstInputAmount(map, map.getInput().getFirst().getAmount() + 1));
+                TechnologicalMapDataFactory.withFirstInputAmount(map, map.getInput().getFirst().getAmount() + 1)
+                        .toBuilder().saveMode("MAJOR").comment("Зміна витрат для перевірки плану").build());
         assertThat(response.statusCode()).isEqualTo(200);
         var updated = response.as(TechnologicalMapResponse.class);
         assertThat(updated.getVersion()).isEqualTo(map.getVersion() + 1);

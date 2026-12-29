@@ -23,10 +23,12 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class EquipmentCommentUiTest extends BaseUITest {
     private EquipmentCommentFixture fixture;
     @BeforeMethod(alwaysRun = true)
-    public void prepareComments() {
+    public void prepareComments(java.lang.reflect.Method test) {
         fixture = new EquipmentCommentFixture(testContext, apiExecutor); fixture.prepare();
         injectSessionCookies(cachedSessionCookies(UserRole.ADMIN), sessionCookieDomain());
-        injectWorkspaceView(UserRole.ADMIN, fixture.source);
+        // Start in the receiving workspace so the journal does not carry sender filters over.
+        injectWorkspaceView(UserRole.ADMIN, test.getName().equals("receiveOffersOptionalComment")
+                ? fixture.target : fixture.source);
     }
     @AfterMethod(alwaysRun = true)
     public void cleanupComments() { if (fixture != null) fixture.cleanup(); }
@@ -87,7 +89,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
         if (initial != EquipmentStatus.AVAILABLE) assertThat(fixture.status(item.getId(), initial, "setup reason").statusCode()).isEqualTo(200);
         var before = fixture.history(item.getId());
         var list = new EquipmentListPage(page).openForStorage(fixture.source);
-        if (initial == EquipmentStatus.RETIRED) list.includeStatus("Списане");
+        if (initial == EquipmentStatus.RETIRED) list.includeStatus("Списано");
         list.openUnitDialog(item.getName());
         button(action).click(); attachScreenshot("TC-EQC-UI-003 — " + action);
         Locator input = page.getByRole(AriaRole.DIALOG).locator("textarea").last();
@@ -104,7 +106,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
                 assertThat(fixture.status(next.getId(), initial, "setup reason").statusCode()).isEqualTo(200);
             var snapshot = fixture.history(next.getId());
             var nextList = new EquipmentListPage(page).openForStorage(fixture.source);
-            if (initial == EquipmentStatus.RETIRED) nextList.includeStatus("Списане");
+            if (initial == EquipmentStatus.RETIRED) nextList.includeStatus("Списано");
             nextList.openUnitDialog(next.getName()); button(action).click();
             page.getByTestId("equipment-status-comment").fill(text);
             var response = page.waitForResponse(r -> r.url().endsWith("/" + next.getId() + "/status") && r.request().method().equals("PUT"),
@@ -134,9 +136,9 @@ public class EquipmentCommentUiTest extends BaseUITest {
         dialog.assignTo(fixture.employeeName);
         String text = fixture.marker + " Стан при поверненні ✓";
         // Let Playwright wait for the modal animation/actionability rather than forcing a click.
-        button("Повернути").click();
+        page.getByTestId("equipment-detail-return").click();
         Locator returnDialog = page.getByRole(AriaRole.DIALOG).filter(new Locator.FilterOptions().setHas(
-                page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Повернути обладнання").setExact(true))));
+                page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Повернути майно").setExact(true))));
         returnDialog.locator("textarea").fill(text);
         var returned = page.waitForResponse(r -> r.url().contains("/assignments/return") && r.request().method().equals("PUT"),
                 () -> returnDialog.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Повернути").setExact(true)).click());
@@ -159,13 +161,13 @@ public class EquipmentCommentUiTest extends BaseUITest {
         assertThat(comment).isVisible();
         comment.fill(fixture.marker + " Отримано без пошкоджень");
         attachScreenshot("TC-EQC-UI-005 — коментар надходження");
-        page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Скасувати").setExact(true)).click();
+        page.getByTestId("equipment-create-back").click();
         assertThat(fixture.item(control.getId())).usingRecursiveComparison().isEqualTo(control);
         assertThat(fixture.history(control.getId())).usingRecursiveComparison().isEqualTo(before);
         for (String text : List.of("", fixture.marker + " Отримано без пошкоджень")) {
             String name = fixture.marker + " ui-receipt-" + UUID.randomUUID();
             var create = new EquipmentCreatePage(page).openForStorage(fixture.source)
-                    .ensureSupplier(fixture.supplierName).fillItem(0, name, fixture.marker);
+                    .ensureSupplier(fixture.supplierName).fillItem(0, name, fixture.marker).selectProvider(0, "МОУ");
             comment.fill(text);
             attachScreenshot("TC-EQC-UI-005 — надходження перед збереженням");
             var response = page.waitForResponse(r -> URI.create(r.url()).getPath().endsWith("/api/v1/equipment/receipts")
@@ -228,13 +230,14 @@ public class EquipmentCommentUiTest extends BaseUITest {
     public void receiveOffersOptionalComment(boolean withComment) {
         var item = fixture.create("receive-ui"); fixture.send(item.getId(), "setup send");
         var journal = new RelocationPage(page).open();
-        new AppSidebarPage(page).selectWorkspaceByName(fixture.targetName);
         journal.openInTransitTab();
-        page.locator("[data-slot='toggle-group-item']").filter(new Locator.FilterOptions().setHasText("Обладнання")).click();
+        journal.selectEquipmentType();
         journal.filterByEquipment(item.getName()).openAcceptDialog(item.getName());
         attachScreenshot("TC-EQC-UI-007 — форма приймання обладнання");
-        Locator dialog = page.getByRole(AriaRole.ALERTDIALOG).or(page.getByRole(AriaRole.DIALOG)).last();
-        Locator comment = dialog.locator("textarea"); assertThat(comment).isVisible();
+        Locator dialog = page.getByTestId("relocation-receive-dialog");
+        dialog.getByTestId("relocation-receive-comment-toggle").click();
+        Locator comment = dialog.getByTestId("relocation-receive-comment");
+        assertThat(comment).isVisible();
         String text = withComment ? fixture.marker + " Прийнято без пошкоджень ✓" : "";
         String expectedComment = withComment ? "setup send " + text : "setup send";
         comment.fill(text); journal.confirmAcceptDialog();
@@ -369,7 +372,7 @@ public class EquipmentCommentUiTest extends BaseUITest {
     private boolean unitHistoryComment(EquipmentResponse item, String label, String text, int expectedRows) {
         var list = new EquipmentListPage(page).openForStorage(fixture.source);
         if (item.getStorage().getId().equals(fixture.target)) new AppSidebarPage(page).selectWorkspaceByName(fixture.targetName);
-        if (item.getStatus() == EquipmentStatus.RETIRED) list.includeStatus("Списане");
+        if (item.getStatus() == EquipmentStatus.RETIRED) list.includeStatus("Списано");
         if (item.getStatus() == EquipmentStatus.IN_TRANSIT) list.includeStatus("В дорозі");
         list.openUnitDialog(item.getName());
         Locator table = new EquipmentRestoreHistoryPage(page).unitTable();

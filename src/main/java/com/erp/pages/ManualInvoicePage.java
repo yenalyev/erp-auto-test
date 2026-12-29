@@ -25,7 +25,10 @@ public final class ManualInvoicePage extends BasePage {
     @Step("Відкрити «Генерація накладних» із сайдбару")
     public void openFromSidebar() {
         page.navigate(ConfigProvider.getBaseUrl());
+        // The home route redirects after the sidebar mounts. Wait for the landing page first.
+        page.locator("main h1").first().waitFor();
         navLink().click();
+        page.waitForURL("**/relocation-invoices**");
         createButton().waitFor();
     }
 

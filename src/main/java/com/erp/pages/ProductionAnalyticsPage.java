@@ -36,7 +36,6 @@ public class ProductionAnalyticsPage extends BasePage {
     public static final String TAB_ASSEMBLY = "Виготовлення";
     public static final String TAB_DISASSEMBLY = "Розбір";
     public static final String TAB_NON_SERIES = "Несерійне виробництво";
-    private static final String PERIOD_LABEL = "Період";
     private static final String EMPTY_STATE = "Немає даних для відображення";
     private static final String ONLY_MATERIALS_TEST_ID = "production-input-raw-resources-checkbox";
     private static final String EXPENSE_SEARCH_PLACEHOLDER = "Пошук за назвою...";
@@ -65,7 +64,7 @@ public class ProductionAnalyticsPage extends BasePage {
         if (isAccessForbidden()) {
             throw new AssertionError(pageDump("403 на /analytics/production"));
         }
-        periodLabel().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        previousPeriodButton().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 
@@ -114,13 +113,17 @@ public class ProductionAnalyticsPage extends BasePage {
 
     public ProductionAnalyticsPage openDailyTab() {
         tab(TAB_DAILY).click();
-        periodLabel().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        previousPeriodButton().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 
     public ProductionAnalyticsPage openStatisticsTab() {
         tab(TAB_STATISTICS).click();
-        periodLabel().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(tab(TAB_STATISTICS))
+                .hasAttribute("aria-selected", "true");
+        page.getByTestId("production-analytics-export-excel")
+                .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        previousPeriodButton().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 
@@ -143,6 +146,8 @@ public class ProductionAnalyticsPage extends BasePage {
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         tab(productionType).click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(tab(productionType))
+                .hasAttribute("aria-selected", "true");
         return this;
     }
 
@@ -152,21 +157,15 @@ public class ProductionAnalyticsPage extends BasePage {
 
     /** Selects an option from the shared top filter bar on either analytics view. */
     public ProductionAnalyticsPage selectFilterOption(String label, String optionName) {
-        Locator trigger = filterGroup(label).getByRole(AriaRole.COMBOBOX).first();
+        Locator trigger = filterTrigger(label);
         trigger.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         trigger.click();
 
-        Locator search = page.getByPlaceholder("Пошук...");
-        if (search.count() > 0 && search.last().isVisible()) {
-            search.last().fill(optionName);
-        }
+        trigger.locator("input:visible").fill(optionName);
         Locator option = page.getByRole(AriaRole.OPTION,
-                        new Page.GetByRoleOptions().setName(optionName).setExact(true))
-                .or(page.locator("[cmdk-item], [data-slot='command-item']")
-                        .filter(new Locator.FilterOptions().setHasText(optionName)))
-                .first();
+                new Page.GetByRoleOptions().setName(optionName).setExact(true));
         option.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -340,18 +339,22 @@ public class ProductionAnalyticsPage extends BasePage {
                 .first();
     }
 
-    private Locator periodLabel() {
-        return page.getByText(PERIOD_LABEL, new Page.GetByTextOptions().setExact(true));
+    private Locator previousPeriodButton() {
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Попередній період").setExact(true));
     }
 
     private Locator periodFilterGroup() {
-        return periodLabel().locator("xpath=ancestor::div[1]");
+        return previousPeriodButton().locator("xpath=ancestor::div[1]");
     }
 
-    private Locator filterGroup(String label) {
-        return page.getByText(label, new Page.GetByTextOptions().setExact(true))
-                .first()
-                .locator("xpath=ancestor::div[contains(@class,'flex-col')][1]");
+    private Locator filterTrigger(String label) {
+        String id = switch (label) {
+            case "Локації" -> "location";
+            case "Категорії", "Категорії матеріалів" -> "category";
+            case "Вироби", "Матеріали" -> "resource";
+            default -> throw new IllegalArgumentException("Unknown analytics filter " + label);
+        };
+        return page.getByTestId("production-analytics-filter-" + id);
     }
 
     private Locator onlyMaterialsCheckbox() {

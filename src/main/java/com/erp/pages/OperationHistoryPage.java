@@ -26,7 +26,10 @@ public class OperationHistoryPage extends BasePage {
     public static final String EQUIPMENT_OP_PRODUCED = "Виготовлено";
 
     public OperationHistoryPage open() {
-        LocalDate today = LocalDate.now();
+        return open(LocalDate.now());
+    }
+
+    public OperationHistoryPage open(LocalDate today) {
         String url = ConfigProvider.getBaseUrl() + PATH
                 + "?startDate=" + today
                 + "&endDate=" + today.plusDays(1);
@@ -55,7 +58,8 @@ public class OperationHistoryPage extends BasePage {
                 .filter(new Locator.FilterOptions().setHasNotText("Майно"))
                 .first();
         try {
-            resourceCardTitle.waitFor(new Locator.WaitForOptions()
+            resourceCardTitle.or(page.getByTestId("operation-history-empty")).first()
+                    .waitFor(new Locator.WaitForOptions()
                     .setState(WaitForSelectorState.VISIBLE)
                     .setTimeout(uiTimeoutMs()));
         } catch (Exception e) {
@@ -230,20 +234,9 @@ public class OperationHistoryPage extends BasePage {
         return rows.count() > 0;
     }
 
-    /**
-     * Resource table is empty only when it has no operation rows.
-     * Page-wide «Немає даних за вибраний період» is ignored: the equipment table
-     * (and a leftover placeholder under filled resource rows) uses the same copy.
-     */
+    /** A failed load or an empty equipment tab is not an empty resource journal. */
     public boolean isResourceTableEmptyStateVisible() {
-        if (hasResourceOperationDataRows()) {
-            return false;
-        }
-        Locator empty = resourceTable().getByText("Немає даних за вибраний період");
-        if (empty.count() == 0) {
-            empty = resourceTable().getByText("Немає записів за вибраний період");
-        }
-        return empty.count() > 0 && empty.first().isVisible();
+        return !hasResourceOperationDataRows() && page.getByTestId("operation-history-empty").isVisible();
     }
 
     public OperationHistoryPage filterUsedOperations(String resourceName) {

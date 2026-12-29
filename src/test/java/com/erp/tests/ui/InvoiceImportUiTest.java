@@ -38,7 +38,7 @@ public class InvoiceImportUiTest extends BaseUITest {
         ui.upload(data.workbook(false,false),"invoice.xlsx");
         assertThat(ui.dialog()).isVisible();
         assertThat(ui.field("number")).hasValue(data.marker);
-        assertThat(ui.field("date")).hasValue("2026-11-05");
+        assertThat(ui.field("date")).hasText("05.11.2026");
         assertThat(ui.field("row-5")).containsText(data.resource.getName());
         assertThat(ui.field("row-5")).containsText("Знайдено");
         assertThat(ui.field("row-5-quantity")).hasValue("1234.5");
@@ -91,9 +91,10 @@ public class InvoiceImportUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-REL-IP-UI-004")
-    @Description("Реальний user flow: XLSX → SUGGESTED → ручний candidate → remember → apply → submit multipart з оригінальним файлом. GET journal та залишків, replay того самого файлу за збереженим alias. Cleanup видаляє отримання й власні mappings. Відомий дефект dev 2026-12-08: після імпорту оригінальний XLSX не зберігається, hasExternalInvoicePhoto=false; очікується збережений оригінал.")
+    @Description("Реальний user flow: XLSX → SUGGESTED → ручний candidate → remember → apply → submit multipart з оригінальним файлом. GET journal та залишків, replay того самого файлу за збереженим alias. Cleanup видаляє отримання й власні mappings. Оригінальний XLSX завантажується зі списку документів отримання і звіряється побайтово.")
     public void rememberedMappingAndReceiptPersist() {
         var ui=arrange();
+        long serviceId = data.createInvoiceService();
         String externalId = data.marker + "-A";
         String externalName = data.resource.getName() + " extra";
         byte[] bytes = data.workbook(false, false, externalName);
@@ -125,6 +126,8 @@ public class InvoiceImportUiTest extends BaseUITest {
         org.assertj.core.api.Assertions.assertThat(replay.jsonPath().getString("lines[0].status")).isEqualTo("MATCHED");
         org.assertj.core.api.Assertions.assertThat(replay.jsonPath().getLong("lines[0].resourceId")).isEqualTo(data.resource.getId());
         data.assertUnchanged(mappedBaseline);
+        page.getByTestId("relocation-input-invoice-service").click();
+        page.getByTestId("relocation-input-invoice-service-" + serviceId).click();
         var received=page.waitForResponse(response -> response.request().method().equals("POST")
                         && response.url().contains("/relocations/receive"),
                 () -> new RelocationCreateInputPage(page).submit());
@@ -143,9 +146,7 @@ public class InvoiceImportUiTest extends BaseUITest {
         Allure.addAttachment("GET saved receipt","application/json",new com.google.gson.Gson().toJson(saved),".json");
         org.assertj.core.api.Assertions.assertThat(saved.get("invoiceNumber")).isEqualTo(data.marker);
         org.assertj.core.api.Assertions.assertThat(saved.get("date")).isEqualTo("2026-11-05");
-        org.assertj.core.api.Assertions.assertThat(saved.get("hasExternalInvoicePhoto")).isEqualTo(true);
-        var original=apiExecutor.execute(com.erp.api.endpoints.ApiEndpointDefinition.INVOICE_GET_EXTERNAL_DOWNLOAD,
-                UserRole.ADMIN,null,id,data.recipient.getId());
+        var original = downloadOriginal(saved, id, UserRole.ADMIN);
         org.assertj.core.api.Assertions.assertThat(original.statusCode()).isEqualTo(200);
         org.assertj.core.api.Assertions.assertThat(original.asByteArray()).containsExactly(bytes);
         List<Map<String,Object>> items=(List<Map<String,Object>>)saved.get("items");
@@ -159,6 +160,15 @@ public class InvoiceImportUiTest extends BaseUITest {
         org.assertj.core.api.Assertions.assertThat(data.stock(data.recipient.getId(),data.sibling.getId())).isZero();
         org.assertj.core.api.Assertions.assertThat(data.stock(data.control.getId(),data.resource.getId())).isZero();
         ui.attachScreenshot("TC-REL-IP-UI-004 — receipt saved in journal");
+    }
+
+    private io.restassured.response.Response downloadOriginal(Map<String, Object> saved, long id, UserRole role) {
+        var files = (List<?>) saved.get("files");
+        org.assertj.core.api.Assertions.assertThat(files).hasSize(1);
+        var file = (Map<?, ?>) files.getFirst();
+        org.assertj.core.api.Assertions.assertThat(file.get("name").toString()).endsWith(".xlsx");
+        return apiExecutor.execute(com.erp.api.endpoints.ApiEndpointDefinition.RELOCATION_FILE_GET,
+                role, null, id, ((Number) file.get("id")).longValue(), data.recipient.getId());
     }
 
     @Test @TestCaseId("TC-REL-IP-UI-005")
@@ -208,8 +218,7 @@ public class InvoiceImportUiTest extends BaseUITest {
         org.assertj.core.api.Assertions.assertThat(data.stock(data.recipient.getId(), data.resource.getId())).isEqualTo(1234.5);
         org.assertj.core.api.Assertions.assertThat(data.stock(data.recipient.getId(), data.sibling.getId())).isZero();
         org.assertj.core.api.Assertions.assertThat(data.stock(data.control.getId(), data.resource.getId())).isZero();
-        var original = apiExecutor.execute(com.erp.api.endpoints.ApiEndpointDefinition.INVOICE_GET_EXTERNAL_DOWNLOAD,
-                UserRole.DYNAMIC_LOCATION_OWNER, null, id, data.recipient.getId());
+        var original = downloadOriginal(saved, id, UserRole.DYNAMIC_LOCATION_OWNER);
         ui.attachScreenshot("TC-REL-IP-UI-006 — service head saved receipt");
         org.assertj.core.api.Assertions.assertThat(original.statusCode()).as("Original XLSX download by service head").isEqualTo(200);
         org.assertj.core.api.Assertions.assertThat(original.asByteArray()).containsExactly(bytes);

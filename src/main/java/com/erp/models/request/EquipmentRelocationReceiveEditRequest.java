@@ -31,6 +31,7 @@ public class EquipmentRelocationReceiveEditRequest {
     private Boolean isPaidByCash;
     private BigDecimal paidAmount;
     private Boolean removeInvoiceFile;
+    private List<Long> removedFileIds;
     private String sendingPersonName;
     private String sendingPersonRank;
     private String receivingPersonName;

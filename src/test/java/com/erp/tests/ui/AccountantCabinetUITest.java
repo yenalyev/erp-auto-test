@@ -61,7 +61,7 @@ public class AccountantCabinetUITest extends BaseUITest {
     private static final List<String> EXPECTED_MAIN_SECTIONS = List.of(
             "Виробництво",
             "Залишки",
-            "Обладнання",
+            AppSidebarPage.GROUP_EQUIPMENT,
             "Логістика",
             "Експорт даних"
     );
@@ -124,8 +124,8 @@ public class AccountantCabinetUITest extends BaseUITest {
             Після логіну перевіряється:
             — редирект на /production і активний розділ «Виробництво»
             — селектор локацій у sidebar (перша доступна локація обрана за замовчуванням)
-            — розділи sidebar: Виробництво, Залишки, Обладнання, Логістика, Експорт даних
-            — словники: Техкарти, Довідники ресурсів (PageTabs: Ресурси, Ціни)
+            — розділи sidebar: Виробництво, Залишки, Майно, Логістика, Експорт даних
+            — словники: Техкарти, Ресурси (PageTabs: Ресурси, Ціни)
             — PageTabs у «Виробництво»: Несерійне виробництво
             — фільтри журналу: Продукт, Категорія, Тип робіт, Період
             """)

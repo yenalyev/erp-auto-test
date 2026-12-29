@@ -47,7 +47,7 @@ public class ProductionEmptyInputsUiTest extends BaseUITest {
     }
 
     @Test(dataProvider = "roles") @TestCaseId("TC-PROD-EMPTY-UI-001")
-    @Description("Реальний екран створення: по черзі очистити кількість, дату та номер партії; жодного POST/зміни складу. Заповнення відновлює можливість збереження.")
+    @Description("Порожні кількість і номер партії блокують запис. Дата обов’язкова, календар не дозволяє її очистити. Перевіряємо відсутність POST і змін складу.")
     public void blankRequiredFieldsPreventSubmission(BusinessRole role) {
         var form = openForm(role);
         form.waitUntilSubmitEnabled();
@@ -58,15 +58,23 @@ public class ProductionEmptyInputsUiTest extends BaseUITest {
         assertThat(form.isSubmitEnabled()).as("Empty amount").isFalse();
         form.attachScreenshot("Empty production amount — " + role);
         form.fillAmount("1").waitUntilSubmitEnabled();
-        form.fillDate("");
-        assertThat(form.isSubmitEnabled()).as("Empty date").isFalse();
-        form.fillDate(date).waitUntilSubmitEnabled();
-        form.fillBatchNumber("");
-        // The browser required attribute may enforce this even when the React button is enabled.
-        assertThat(!form.isSubmitEnabled() || Boolean.FALSE.equals(page.locator("form").first()
-                .evaluate("form => form.checkValidity()"))).as("Empty batch must be blocked").isTrue();
-        if (form.isSubmitEnabled()) form.submit();
-        form.attachScreenshot("Empty batch number — " + role);
+        form.verifyDateCannotBeCleared();
+        assertThat(form.getDate()).isEqualTo(date);
+        // Hold the real suggestion until the empty field has been checked.
+        String suggestions = "**/api/v1/productions/batch-number**";
+        var pending = new java.util.ArrayList<com.microsoft.playwright.Route>();
+        page.route(suggestions, pending::add);
+        try {
+            form.fillBatchNumber("");
+            assertThat(form.getBatchNumber()).isEmpty();
+            assertThat(!form.isSubmitEnabled() || Boolean.FALSE.equals(page.locator("form").first()
+                    .evaluate("form => form.checkValidity()"))).as("Empty batch must be blocked").isTrue();
+            if (form.isSubmitEnabled()) form.submit();
+            form.attachScreenshot("Empty batch number — " + role);
+        } finally {
+            page.unroute(suggestions);
+            pending.forEach(com.microsoft.playwright.Route::resume);
+        }
         assertThat(posts.get()).as("No create request with empty required fields").isZero();
         assertThat(f.getData().snapshot(null)).isEqualTo(before);
         form.fillBatchNumber(com.erp.data.factories.production.ProductionDataFactory.uniqueBatchNumber()).waitUntilSubmitEnabled();

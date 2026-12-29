@@ -17,7 +17,7 @@ public class FaitaResourceListPage extends BasePage {
 
     private static final String FLY_POINTS_PATH = "/fly-points";
     public static final String PATH = FLY_POINTS_PATH + "?view=faita-resources";
-    public static final String SEARCH_PLACEHOLDER = "Пошук за назвою або ресурсами...";
+    public static final String SEARCH_ID = "faita-resources-filter-search";
 
     public FaitaResourceListPage(Page page) {
         super(page);
@@ -54,7 +54,7 @@ public class FaitaResourceListPage extends BasePage {
     public FaitaResourceListPage waitForLoaded() {
         page.waitForURL(ConfigProvider.getBaseUrl() + PATH);
         PlaywrightAssertions.assertThat(resourceTab()).hasAttribute("aria-selected", "true");
-        page.getByPlaceholder(SEARCH_PLACEHOLDER).first().waitFor(new Locator.WaitForOptions()
+        page.getByTestId(SEARCH_ID).first().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         waitForConditionTolerant(
@@ -65,7 +65,7 @@ public class FaitaResourceListPage extends BasePage {
     }
 
     public FaitaResourceListPage searchByName(String name) {
-        Locator input = page.getByPlaceholder(SEARCH_PLACEHOLDER).first();
+        Locator input = page.getByTestId(SEARCH_ID).first();
         input.fill("");
         input.fill(name);
         return this;

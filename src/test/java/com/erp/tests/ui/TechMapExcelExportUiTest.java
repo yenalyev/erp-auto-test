@@ -112,10 +112,7 @@ public class TechMapExcelExportUiTest extends BaseUITest {
         var form = list.editTechMap(original.getId());
         form.fillOutputAmount(0, "4");
         form.attachScreenshot("TC-TM-XLSX-UI-004 — вихід 4 перед збереженням нової версії");
-        var saved = page.waitForResponse(r -> "PUT".equals(r.request().method())
-                        && java.net.URI.create(r.url()).getPath().endsWith("/api/v1/technological-maps/" + original.getId()),
-                () -> page.getByRole(AriaRole.BUTTON,
-                        new Page.GetByRoleOptions().setName("Зберегти").setExact(true)).click());
+        var saved = form.saveNewVersion(original.getId(), "Зміна кількості виходу для експорту");
         assertThat(saved.status()).as(saved.text()).isEqualTo(200);
         var revised = io.restassured.path.json.JsonPath.from(saved.text()).getObject("", TechnologicalMapResponse.class);
         data.trackRevision(original, revised);

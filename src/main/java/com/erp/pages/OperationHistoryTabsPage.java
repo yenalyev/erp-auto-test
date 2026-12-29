@@ -110,7 +110,6 @@ public class OperationHistoryTabsPage extends BasePage {
     }
 
     public Locator emptyMessage() {
-        return activePanel().getByText("Немає даних за вибраний період",
-                new Locator.GetByTextOptions().setExact(true));
+        return activePanel().locator("[data-testid='operation-history-empty'], [data-testid='operation-history-equipment-empty']");
     }
 }

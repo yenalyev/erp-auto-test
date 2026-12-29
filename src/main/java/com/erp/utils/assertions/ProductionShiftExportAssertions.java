@@ -113,8 +113,10 @@ public final class ProductionShiftExportAssertions {
         String item = record.getItemForDisassemble().getName();
         String amount = number(record.getAmount());
         if (kind == SheetKind.DISASSEMBLY) {
+            String batches = record.getOutputs().stream().map(output -> output.getBatchNumber())
+                    .distinct().collect(java.util.stream.Collectors.joining(", "));
             return Stream.of(withShift(List.of(location, date, item, data.category(), amount,
-                    data.disassemblyMap(), record.getBatchNumber(), Objects.requireNonNullElse(record.getNotes(), "")),
+                    data.disassemblyMap(), batches, Objects.requireNonNullElse(record.getNotes(), "")),
                     record.getShift()));
         }
         return record.getOutputs().stream().map(output -> withShift(List.of(location, date, record.getId().toString(),

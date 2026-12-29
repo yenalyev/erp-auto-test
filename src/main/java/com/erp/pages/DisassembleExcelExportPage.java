@@ -15,12 +15,11 @@ public class DisassembleExcelExportPage extends BasePage {
     @Step("Відкрити Виробництво та вибрати тип робіт Розбір")
     public DisassembleExcelExportPage open() {
         openProduction();
-        var type = page.locator("label").filter(new Locator.FilterOptions().setHasText("Тип робіт"))
-                .locator("xpath=following-sibling::button[1]").first();
+        var type = page.getByTestId("production-filter-type");
         assertThat(type).isVisible();
         type.click();
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("Розбір").setExact(true)).click();
-        assertThat(type).hasText("Розбір");
+        assertThat(type.locator("[data-slot='select-value']")).hasText("Розбір");
         return this;
     }
 
@@ -45,7 +44,7 @@ public class DisassembleExcelExportPage extends BasePage {
                             .map(p -> java.net.URLDecoder.decode(p, java.nio.charset.StandardCharsets.UTF_8))
                             .anyMatch(p -> p.equals("product=" + resource));
                 },
-                () -> page.getByPlaceholder("Пошук...").fill(resource));
+                () -> page.getByTestId("production-filter-product").fill(resource));
         org.assertj.core.api.Assertions.assertThat(response.status()).as("Journal search response").isEqualTo(200);
         assertThat(page.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(expectedBatch)))
                 .hasCount(1);

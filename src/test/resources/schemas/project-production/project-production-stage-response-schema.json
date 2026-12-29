@@ -13,9 +13,10 @@
     "executionPercentage": { "type": ["integer", "null"] },
     "projectProduction": {
       "type": ["object", "null"],
+      "required": ["id"],
       "properties": {
         "id": { "type": "integer" },
-        "name": { "type": "string" }
+        "name": { "type": ["string", "null"] }
       }
     },
     "projectProductionStageResourceUsages": {

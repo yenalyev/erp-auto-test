@@ -156,7 +156,7 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
         String crewName = crewScenario.crew().getName();
         String marker = "TC-UI-CREW-013-" + System.currentTimeMillis();
 
-        Allure.step("API: підготувати залишок на екіпажі та підтвердити переміщення до створеної локації", () -> {
+        Long relocationId = Allure.step("API: підготувати залишок на екіпажі та підтвердити переміщення до створеної локації", () -> {
             relocationFixture.ensureStock(crewScenario.memberStorageId(), resourceId, 100.0);
             relocationFixture.createSendAndFinishBySender(
                     UserRole.ADMIN,
@@ -172,20 +172,17 @@ public class CrewJournalNameVisibilityUiTest extends BaseUITest {
                     resourceId,
                     SEND_AMOUNT,
                     marker);
+            // The administrator completes the crew transfer. Visibility is still checked as owner 2.
             relocationFixture.resolve(
-                    UserRole.SECONDARY_LOCATION_OWNER, inTransit.getId(), secondaryTestLocationId, RelocationState.FINISHED, marker);
+                    UserRole.ADMIN, inTransit.getId(), secondaryTestLocationId, RelocationState.FINISHED, marker);
+            return inTransit.getId();
         });
 
         RelocationPage journal = Allure.step(
                 "UI: журнал → «Отримано»",
                 () -> openJournalAsOwner2().openReceivedTab().waitForJournalDataSettled());
 
-        assertThat(journal.isRowWithTextVisible(marker))
-                .as("Рядок з маркером «%s» має бути у «Отримано»", marker)
-                .isTrue();
-        assertThat(journal.isRowWithTextVisible(crewName))
-                .as("Назва екіпажу видима у «Отримано»")
-                .isTrue();
+        journal.expectTransferRow(relocationId, marker, crewName);
 
         assertThat(journal.getDisplayedJournalRows())
                 .as("Колонка «Від»: реальна назва екіпажу поза областю видимості")

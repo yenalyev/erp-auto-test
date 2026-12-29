@@ -62,7 +62,7 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
     public void singleCategoryFiltersOutput(UserRole role) {
         var list = open(role);
         assertThat(list.categoryFilter()).isVisible();
-        assertThat(list.categoryFilter().locator("input")).hasAttribute("placeholder", "Категорії");
+        assertThat(list.categoryFilter().locator("input")).hasAttribute("placeholder", "Категорії продукту");
         assertThat(categoryIdsInUrl()).isEmpty();
         rows(f.a, f.b, f.parentMap, f.multi);
         list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName());
@@ -85,7 +85,7 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
         list.clearProductCategories();
         rows(f.a, f.b, f.parentMap, f.multi);
         assertThat(categoryIdsInUrl()).isEmpty();
-        assertThat(list.categoryFilter().locator("input")).hasAttribute("placeholder", "Категорії");
+        assertThat(list.categoryFilter().locator("input")).hasAttribute("placeholder", "Категорії продукту");
     }
 
     @Test @TestCaseId("TC-TM-CAT-UI-003")
@@ -102,19 +102,18 @@ public class TechMapCategoryFilterUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-TM-CAT-UI-004")
-    @Description("Категорія поєднується з пошуком продукту й сировини через AND; несумісний продукт дає Немає даних, очищення категорії зберігає текстові фільтри.")
+    @Description("Категорія поєднується з пошуком продукту й сировини через AND; несумісний продукт дає «Нічого не знайдено», очищення категорії зберігає текстові фільтри.")
     public void searchIntersectionAndEmptyState() {
         var list = open(UserRole.ADMIN);
         list.filterByIngredient(f.raw.getName()).filterByProduct(f.productB.getName());
         rows(f.b, f.multi);
         list.toggleProductCategory(f.categoryA.getId(), f.categoryA.getName());
-        assertThat(page.getByText("Немає даних", new com.microsoft.playwright.Page.GetByTextOptions().setExact(true)))
-                .isVisible();
+        assertThat(page.getByTestId("technological-maps-empty")).containsText("Нічого не знайдено");
         list.attachScreenshot("TC-TM-CAT-UI-004 — incompatible product and category");
         list.clearProductCategories();
         rows(f.b, f.multi);
-        assertThat(page.getByPlaceholder("Введіть назву продукту...")).hasValue(f.productB.getName());
-        assertThat(page.getByPlaceholder("Введіть назву сировини...")).hasValue(f.raw.getName());
+        assertThat(page.getByTestId("technological-maps-filter-product")).hasValue(f.productB.getName());
+        assertThat(page.getByTestId("technological-maps-filter-ingredient")).hasValue(f.raw.getName());
     }
 
     @Test @TestCaseId("TC-TM-CAT-UI-005")

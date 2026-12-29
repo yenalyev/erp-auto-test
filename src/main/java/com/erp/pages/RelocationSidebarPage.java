@@ -44,16 +44,17 @@ public class RelocationSidebarPage extends BasePage implements AutoCloseable {
     }
 
     public String filterName(String side) {
-        return filters.field(side).getByRole(AriaRole.COMBOBOX).innerText().trim();
+        return filters.field(side).locator("span").last().innerText().trim();
     }
 
     public void selectFilter(String side, String name) {
-        Locator trigger = filters.field(side).getByRole(AriaRole.COMBOBOX);
+        Locator trigger = filters.field(side);
         if (!"true".equals(trigger.getAttribute("aria-expanded"))) trigger.click();
         Locator tree = page.locator("[data-radix-popper-content-wrapper]");
         tree.locator("input").fill(name);
-        Locator option = tree
-                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(name).setExact(true));
+        Locator option = tree.locator("button[type='button']").filter(new Locator.FilterOptions()
+                .setHas(page.locator("span.truncate").and(page.getByText(name,
+                        new Page.GetByTextOptions().setExact(true)))));
         // Search auto-expands the current tree asynchronously. Wait before using the older-build
         // disclosure fallback, otherwise a click can collapse a branch that has just auto-expanded.
         for (int depth = 0; depth < 12; depth++) {
@@ -72,7 +73,7 @@ public class RelocationSidebarPage extends BasePage implements AutoCloseable {
     }
 
     public void clearFilter(String side) {
-        filters.field(side).getByRole(AriaRole.COMBOBOX).click();
+        filters.field(side).click();
         page.locator("[data-radix-popper-content-wrapper]").getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Скинути").setExact(true)).click();
         filters.closeLocationOptions();
@@ -81,10 +82,10 @@ public class RelocationSidebarPage extends BasePage implements AutoCloseable {
     public void assertScope(String caseId, String side, String name, Long id,
                             String marker, List<String> expectedMarkers) {
         attachScreenshot(caseId + " — " + side + " = " + (name == null ? "Усі" : name));
-        Locator trigger = filters.field(side).getByRole(AriaRole.COMBOBOX);
-        assertThat(trigger).hasText(name == null ? "Усі" : name);
+        Locator trigger = filters.field(side);
+        assertThat(trigger.locator("span").last()).hasText(name == null ? side : name);
         String otherSide = side.equals("Від кого") ? "Кому" : "Від кого";
-        assertThat(filters.field(otherSide).getByRole(AriaRole.COMBOBOX)).hasText("Усі");
+        assertThat(filters.field(otherSide).locator("span").last()).hasText(otherSide);
         String parameter = side.equals("Від кого") ? "fromIds" : "toIds";
         String otherParameter = side.equals("Від кого") ? "toIds" : "fromIds";
         page.waitForCondition(() -> responses.stream().anyMatch(response -> matchesScope(response, parameter, id)));

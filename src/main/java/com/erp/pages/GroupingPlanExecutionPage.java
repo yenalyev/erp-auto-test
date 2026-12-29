@@ -24,8 +24,9 @@ public class GroupingPlanExecutionPage extends BasePage {
         // Non-empty search expands matching ancestors; exact names cannot select a similarly named fixture.
         popover.getByPlaceholder("Пошук...", new Locator.GetByPlaceholderOptions().setExact(true))
                 .fill(location.getName());
-        popover.getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName(location.getName()).setExact(true)).click();
+        // The parent button also announces its expand/collapse control.
+        popover.locator("button[type='button']").filter(new Locator.FilterOptions().setHas(
+                page.getByText(location.getName(), new Page.GetByTextOptions().setExact(true)))).click();
         sidebar.waitForSelectedLocation(location.getName());
         sidebar.openGroup(AppSidebarPage.GROUP_PLANS);
         page.waitForURL(ConfigProvider.getBaseUrl() + "/global-plans");

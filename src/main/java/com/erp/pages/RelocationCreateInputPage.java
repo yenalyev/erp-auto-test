@@ -46,7 +46,7 @@ public class RelocationCreateInputPage extends BasePage {
     }
 
     public RelocationCreateInputPage fillDate(String isoDate) {
-        page.locator("form input[type='date']").fill(isoDate);
+        selectCalendarDate(page.getByTestId("relocation-input-date"), java.time.LocalDate.parse(isoDate));
         return this;
     }
 

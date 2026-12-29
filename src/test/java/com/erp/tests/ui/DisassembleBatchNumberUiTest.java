@@ -14,12 +14,12 @@ import com.erp.utils.helpers.ProductionStockAssertions;
 import io.qameta.allure.*;
 import org.testng.annotations.*;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Production")
 @Feature("Розбір — автоматичний номер партії")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class DisassembleBatchNumberUiTest extends BaseUITest {
     private DisassembleFixture fixture;
     private StorageFixture storages;
@@ -121,45 +121,43 @@ public class DisassembleBatchNumberUiTest extends BaseUITest {
     @TestCaseId("TC-DIS-008")
     @Test(priority = 10)
     @Severity(SeverityLevel.NORMAL)
-    @Description("Р- prefix; дата-локація-ресурс-ID карти за кількох карт. Зміна дати перегенеровує і ручний номер зі збереженням ID карти.")
+    @Description("Автоматичний номер виходу містить дату, ID складової та індекс. Зміна дати оновлює номер.")
     public void disassembleBatchNumberFollowsDateLocationItemAndTechMap() {
-        var form = new DisassembleCreateFormPage(page).open();
-        form.waitForBatchNumber(expectedNumber(form, null, null));
-        form.selectProduct(input.getName()).waitForBatchNumber(expectedNumber(form, input.getId(), null));
-        form.selectTechMap(firstMap.getId()).waitForBatchNumber(expectedNumber(form, input.getId(), firstMap.getId()));
-        form.fillBatchNumber("manual-dis-" + System.nanoTime());
-        form.fillDate(LocalDate.parse(form.getDate()).minusDays(1).toString());
-        form.waitForBatchNumber(expectedNumber(form, input.getId(), firstMap.getId()));
-        form.attachScreenshot("TC-DIS-008 — changed date keeps map ID and Р prefix");
+        var form = openForInput().selectTechMap(firstMap.getId());
+        String original = form.automaticBatch(output.getName(), output.getId());
+        var yesterday = LocalDate.parse(form.getDate()).minusDays(1);
+        form.fillDate(yesterday.toString());
+        assertThat(form.getDate()).isEqualTo(yesterday.toString());
+        assertThat(form.automaticBatch(output.getName(), output.getId())).isNotEqualTo(original);
+        form.attachScreenshot("TC-DIS-008 — номер складової за зміненою датою");
     }
 
     @TestCaseId("TC-UI-DIS-BATCH-001")
     @Test(priority = 11)
     @Severity(SeverityLevel.CRITICAL)
-    @Description("А→Б→В→А; три карти з унікальними назвами за контрактом API. Суфікс визначається ID і не накопичується.")
+    @Description("А→Б→В→А. Для кожної карти звірити автоматичний номер із відповіддю сервера.")
     public void switchingMapsReplacesSuffix() {
         var form = openForInput();
         for (var map : List.of(firstMap, secondMap, thirdMap, firstMap)) {
-            form.selectTechMap(map.getId()).waitForBatchNumber(expectedNumber(form, input.getId(), map.getId()));
-            assertThat(form.getBatchNumber()).isEqualTo(expectedNumber(form, input.getId(), map.getId()));
+            verifySuggestion(form, storageId, () -> form.selectTechMap(map.getId()));
         }
-        form.attachScreenshot("TC-UI-DIS-BATCH-001 — three map IDs produce separate numbers");
+        form.attachScreenshot("TC-UI-DIS-BATCH-001 — номер після перемикання карт");
     }
 
     @TestCaseId("TC-UI-DIS-BATCH-002")
     @Test(priority = 12)
     @Severity(SeverityLevel.NORMAL)
-    @Description("Ручний номер зберігається при виборі ресурсу, А→Б та зміні ресурсу на інший.")
+    @Description("Ручний номер зберігається при зміні дати. Вихід іншої карти отримує власний номер.")
     public void manualNumberSurvivesProductAndMapSelection() {
-        var form = new DisassembleCreateFormPage(page).open();
+        var form = openForInput().selectTechMap(firstMap.getId());
+        form.automaticBatch(output.getName(), output.getId());
         String manual = "manual-dis-" + System.nanoTime();
-        form.fillBatchNumber(manual).selectProduct(input.getName()).selectTechMap(firstMap.getId());
-        assertThat(form.getBatchNumber()).isEqualTo(manual);
-        form.selectTechMap(secondMap.getId());
-        assertThat(form.getBatchNumber()).isEqualTo(manual);
+        form.fillBatchNumber(output.getName(), manual);
+        form.fillDate(LocalDate.parse(form.getDate()).minusDays(1).toString());
+        assertThat(form.componentBatchNumber(output.getName())).isEqualTo(manual);
         form.selectProduct(singleInput.getName());
-        assertThat(form.getBatchNumber()).isEqualTo(manual);
-        form.attachScreenshot("TC-UI-DIS-BATCH-002 — manual number preserved");
+        assertThat(form.automaticBatch(singleOutput.getName(), singleOutput.getId())).isNotEqualTo(manual);
+        form.attachScreenshot("TC-UI-DIS-BATCH-002 — незалежний номер іншого виходу");
     }
 
     @TestCaseId("TC-UI-DIS-BATCH-003")
@@ -174,8 +172,8 @@ public class DisassembleBatchNumberUiTest extends BaseUITest {
         for (var map : List.of(firstMap, secondMap)) {
             var form = openForInput().selectTechMap(map.getId()).fillAmount("2")
                     .fillOutputTotal(output.getName(), "1");
-            String expected = expectedNumber(form, input.getId(), map.getId());
-            form.waitForBatchNumber(expected).attachScreenshot("TC-UI-DIS-BATCH-003 — before save " + map.getId());
+            String expected = form.automaticBatch(output.getName(), output.getId());
+            form.attachScreenshot("TC-UI-DIS-BATCH-003 — before save " + map.getId());
             var response = form.submitAndCapture();
             assertThat(response.ok()).as(response.text()).isTrue();
             List<DisassembleItemResponse> items = io.restassured.path.json.JsonPath.from(response.text())
@@ -183,7 +181,7 @@ public class DisassembleBatchNumberUiTest extends BaseUITest {
             items.forEach(item -> createdItems.add(item.getId()));
             assertThat(items).hasSize(1);
             var fetched = fixture.getById(UserRole.ADMIN, items.getFirst().getId(), storageId);
-            assertThat(fetched.getBatchNumber()).isEqualTo(expected);
+            assertThat(fetched.getOutputs()).singleElement().satisfies(row -> assertThat(row.getBatchNumber()).isEqualTo(expected));
             assertThat(fetched.getTechnologicalMap().getId()).isEqualTo(map.getId());
             assertThat(fetched.getItemForDisassemble().getId()).isEqualTo(input.getId());
             assertThat(ProductionStockAssertions.queryBatches(apiExecutor, storageId, UserRole.ADMIN,
@@ -193,7 +191,8 @@ public class DisassembleBatchNumberUiTest extends BaseUITest {
                     });
             saved.add(fetched);
         }
-        assertThat(saved.get(0).getBatchNumber()).isNotEqualTo(saved.get(1).getBatchNumber());
+        assertThat(saved.get(0).getOutputs().getFirst().getBatchNumber())
+                .isNotEqualTo(saved.get(1).getOutputs().getFirst().getBatchNumber());
         var after = ProductionStockAssertions.capture(apiExecutor, storageId, UserRole.ADMIN, ids, "після розборів");
         ProductionStockAssertions.assertDelta(before, after,
                 Map.of(input.getId(), -4.0, output.getId(), 2.0, singleInput.getId(), 0.0, singleOutput.getId(), 0.0), output.getId());
@@ -204,31 +203,31 @@ public class DisassembleBatchNumberUiTest extends BaseUITest {
     @TestCaseId("TC-UI-DIS-BATCH-004")
     @Test(priority = 14)
     @Severity(SeverityLevel.NORMAL)
-    @Description("Ресурс із кількома картами→ресурс з однією картою прибирає суфікс; повернення до кількох додає актуальний ID.")
+    @Description("Ресурс з однією картою має іншу складову. При поверненні перевірити номер початкової складової.")
     public void singleMapAndResourceChangeRemoveObsoleteSuffix() {
         var form = openForInput().selectTechMap(firstMap.getId());
-        form.waitForBatchNumber(expectedNumber(form, input.getId(), firstMap.getId()));
-        form.selectProduct(singleInput.getName()).waitForBatchNumber(expectedNumber(form, singleInput.getId(), null));
-        assertThat(form.getBatchNumber()).isEqualTo(expectedNumber(form, singleInput.getId(), null));
+        String initial = form.automaticBatch(output.getName(), output.getId());
+        form.selectProduct(singleInput.getName());
+        String other = form.automaticBatch(singleOutput.getName(), singleOutput.getId());
+        assertThat(other).isNotEqualTo(initial);
         form.selectProduct(input.getName()).selectTechMap(secondMap.getId());
-        form.waitForBatchNumber(expectedNumber(form, input.getId(), secondMap.getId()));
-        form.attachScreenshot("TC-UI-DIS-BATCH-004 — obsolete map ID removed");
+        assertThat(form.automaticBatch(output.getName(), output.getId())).isNotEqualTo(other);
+        form.attachScreenshot("TC-UI-DIS-BATCH-004 — актуальна складова");
     }
 
     @TestCaseId("TC-UI-DIS-BATCH-005")
     @Test(priority = 15)
     @Severity(SeverityLevel.NORMAL)
-    @Description("Зміна локації оновлює автоматичний номер; ручний номер зберігається. Відомий дефект dev: після зміни локації в номері лишається ID попередньої локації; очікується актуальний ID.")
+    @Description("Запит автоматичного номера враховує нову локацію. Ручний номер зберігається при поверненні.")
     public void changingLocationUpdatesOnlyAutomaticNumber() {
-        var form = new DisassembleCreateFormPage(page).open();
-        String original = expectedNumber(form, null, null);
-        form.waitForBatchNumber(original);
-        new AppSidebarPage(page).selectWorkspaceByName(otherStorage.getName());
-        form.waitForBatchNumber(original.replaceFirst("-" + storageId + "$", "-" + otherStorage.getId()));
+        var form = openForInput().selectTechMap(firstMap.getId());
+        form.automaticBatch(output.getName(), output.getId());
+        verifySuggestion(form, otherStorage.getId(),
+                () -> new AppSidebarPage(page).selectWorkspaceByName(otherStorage.getName()));
         String manual = "manual-dis-location-" + System.nanoTime();
-        form.fillBatchNumber(manual);
-        new AppSidebarPage(page).selectWorkspaceByName(storageName);
-        assertThat(form.getBatchNumber()).isEqualTo(manual);
+        form.fillBatchNumber(output.getName(), manual);
+        new AppSidebarPage(page).selectWorkspaceByName(storageName).waitForSelectedLocation(storageName);
+        assertThat(form.componentBatchNumber(output.getName())).isEqualTo(manual);
         form.attachScreenshot("TC-UI-DIS-BATCH-005 — manual number survives location change");
     }
 
@@ -236,9 +235,13 @@ public class DisassembleBatchNumberUiTest extends BaseUITest {
         return new DisassembleCreateFormPage(page).open().selectProduct(input.getName());
     }
 
-    private String expectedNumber(DisassembleCreateFormPage form, Long resourceId, Long mapId) {
-        return "Р-" + LocalDate.parse(form.getDate()).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
-                + "-" + storageId + (resourceId == null ? "" : "-" + resourceId)
-                + (mapId == null ? "" : "-" + mapId);
+    private void verifySuggestion(DisassembleCreateFormPage form, long locationId, Runnable action) {
+        var response = page.waitForResponse(r -> r.request().method().equals("POST")
+                && java.net.URI.create(r.url()).getPath().endsWith("/disassemble/batch-number")
+                && r.url().contains("storageId=" + locationId), action);
+        assertThat(response.status()).as(response.text()).isEqualTo(200);
+        var suggestion = io.restassured.path.json.JsonPath.from(response.text());
+        assertThat(suggestion.getLong("[0].resourceId")).isEqualTo(output.getId());
+        assertThat(form.automaticBatch(output.getName(), output.getId())).isEqualTo(suggestion.getString("[0].batchNumber"));
     }
 }

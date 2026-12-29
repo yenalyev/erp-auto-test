@@ -187,7 +187,9 @@ public class TechnologicalMapValidationUITest extends BaseUITest {
                 .openUpdate(source.getId(), storageId);
         form.waitUntilOutputResourceEnabled(0);
         form.selectOutputResource(0, inputResourceName)
-                .submit();
+                .requestStructuralUpdateConfirmation(source.getId());
+        var rejected = form.submitNewVersion(source.getId(), "Перевірка збігу входу та виходу");
+        assertThat(rejected.status()).isEqualTo(400);
 
         form.waitForErrorVisible();
         assertThat(form.isErrorVisible()).as("Повідомлення про помилку").isTrue();

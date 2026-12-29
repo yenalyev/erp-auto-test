@@ -3,6 +3,7 @@ package com.erp.tests.ui;
 import com.erp.annotations.TestCaseId;
 import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.StorageAccessMode;
+import com.erp.enums.MilUnitType;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.CrewRegionFixture;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
@@ -16,8 +17,7 @@ import com.erp.models.response.ResourceResponse;
 import com.erp.models.response.StorageRegionResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.pages.AppSidebarPage;
-import com.erp.pages.CrewAnalyticsPage;
-import com.erp.pages.FlyPointDashboardPage;
+import com.erp.pages.FlyPointsPage;
 import com.erp.pages.InventoryEditPage;
 import com.erp.pages.UnitManagementPage;
 import com.erp.tests.functional.storage.StorageRegionsAllureDescriptions;
@@ -35,12 +35,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
 /**
- * UI: інвентаризація CREW / FLY_POINT через /crew-analytics та /fly-point-dashboard.
+ * UI: інвентаризація CREW / FLY_POINT через картки сторінки /fly-points.
  */
 @Slf4j
 @Epic("Inventory")
 @Feature("Crew / Fly Point Inventory UI")
-@Story("Deep-link inventory from analytics")
+@Story("Inventory on crew and fly point cards")
 public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
     private static final String RESOURCE_PREFIX = "ui-cfp-inv-";
@@ -62,7 +62,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         super.baseTestClassSetup();
         storageFixture = new StorageFixture(testContext, apiExecutor);
         regionFixture = new StorageRegionFixture(testContext, apiExecutor);
-        crewFixture = new CrewRegionFixture(testContext, apiExecutor, storageFixture, regionFixture);
+        crewFixture = new CrewRegionFixture(testContext, apiExecutor, storageFixture, regionFixture, MilUnitType.BATALION);
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         inventoryFixture = new InventoryFixture(testContext, apiExecutor);
@@ -96,7 +96,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
             "TC-UI-CREW-015",
             "TC-UI-CREW-004"
     })
-    @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_015)
+    @Description("Проведення інвентаризації з картки неприв’язаного екіпажу")
     @Severity(SeverityLevel.CRITICAL)
     public void crewAnalyticsOpensUnattachedCrewInventoryAndConduct() {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("ui-cfp-u-");
@@ -105,7 +105,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         String resourceName = normalizeName(resource.getName());
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
@@ -116,22 +116,11 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         inventoryFixture.openSession(crewId);
         sessionStorageId = crewId;
 
-        // Запит /crews/stocks використовує ID підрозділу, створеного для сценарію.
         injectRoleSession(UserRole.ADMIN, scenario.unit().getId());
 
-        CrewAnalyticsPage analytics = Allure.step("UI: /crew-analytics",
-                () -> new CrewAnalyticsPage(page).open()
-                        .selectCrewLocationByName(scenario.unit().getName())
-                        .openStocksTab());
-        analytics.setIncludeFlyPointStocks(false);
-        analytics.filterByResourceName(resourceName);
-        analytics.clickCrewInventoryLink(crewId);
-
-        assertThat(page.url())
-                .as("Deep-link на inventory CREW")
-                .contains("/inventory?storageId=" + crewId);
-
-        UnitManagementPage stock = new UnitManagementPage(page).waitForLoaded()
+        UnitManagementPage stock = new FlyPointsPage(page).open()
+                .openUnassignedCrews()
+                .openCrewStocks(crewId)
                 .waitForConductButtonEnabled();
         assertThat(stock.isConductInventoryButtonEnabled()).isTrue();
         stock.clickConductInventory();
@@ -146,7 +135,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
     @Test(priority = 20)
     @TestCaseId("TC-UI-CREW-016")
-    @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_016)
+    @Description("Залишки прив’язаного екіпажу відкриваються з картки точки")
     @Severity(SeverityLevel.CRITICAL)
     public void attachedCrewRowLinksToFlyPointDashboardNotCrewInventory() {
         CrewRegionScenario scenario = crewFixture.prepareAttachedCrewScenario("ui-cfp-a-");
@@ -156,7 +145,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         String resourceName = normalizeName(resource.getName());
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
@@ -165,27 +154,16 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         injectRoleSession(UserRole.ADMIN, scenario.unit().getId());
 
-        CrewAnalyticsPage analytics = new CrewAnalyticsPage(page).open()
-                .selectCrewLocationByName(scenario.unit().getName())
-                .openStocksTab();
-        analytics.setIncludeFlyPointStocks(true);
-        analytics.filterByResourceName(resourceName);
-
-        assertThat(analytics.hasFlyPointDashboardLink(flyPointId))
-                .as("Attached: лінк на fly-point-dashboard")
-                .isTrue();
-        assertThat(analytics.hasCrewInventoryLink(crewId))
-                .as("Attached: немає лінка екіпажу на /inventory?storageId=crew")
-                .isFalse();
-
-        analytics.clickFlyPointDashboardLink(flyPointId);
-        assertThat(page.url()).contains("/fly-point-dashboard");
-        assertThat(page.url()).contains("flyPointId=" + flyPointId);
+        FlyPointsPage points = new FlyPointsPage(page).open();
+        assertThat(points.pointCardText(flyPointId)).contains("Екіпажів: 1");
+        points.openPoint(flyPointId);
+        new UnitManagementPage(page).waitForResourceInTable(resourceName);
+        points.open().openUnassignedCrews().expectCrewCard(crewId, false);
     }
 
     @Test(priority = 30)
     @TestCaseId("TC-UI-CREW-017")
-    @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_017)
+    @Description("Проведення інвентаризації з картки точки вильоту")
     @Severity(SeverityLevel.CRITICAL)
     public void flyPointDashboardOpensInventoryAndConduct() {
         CrewRegionScenario scenario = crewFixture.prepareFlyPointScenario("ui-cfp-fp-");
@@ -194,7 +172,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         String resourceName = normalizeName(resource.getName());
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 flyPointId,
@@ -207,17 +185,8 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         injectRoleSession(UserRole.ADMIN, scenario.unit().getId());
 
-        FlyPointDashboardPage dashboard = new FlyPointDashboardPage(page)
-                .openViaSidebar()
-                .selectCrewLocation(scenario.unit().getName(), scenario.unit().getId(), true)
-                .openStocksTab();
-        dashboard.clickFlyPointInventoryLink(flyPointId);
-
-        assertThat(page.url()).containsAnyOf(
-                "/inventory?storageId=" + flyPointId,
-                "/inventory/" + flyPointId);
-
-        UnitManagementPage stock = new UnitManagementPage(page).waitForLoaded()
+        new FlyPointsPage(page).openViaSidebar().openPoint(flyPointId);
+        UnitManagementPage stock = new UnitManagementPage(page).waitForInventoryTableSettled()
                 .waitForSessionOpenState(true)
                 .waitForConductButtonEnabled();
         stock.clickConductInventory();
@@ -232,7 +201,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
     @Test(priority = 40)
     @TestCaseId("TC-UI-CREW-018")
-    @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_018)
+    @Description("Розмежування залишків точки і неприв’язаних екіпажів за parentStorageId")
     @Severity(SeverityLevel.NORMAL)
     public void includeFlyPointStocksCheckboxTogglesAttachedRows() {
         CrewRegionScenario scenario = crewFixture.prepareAttachedCrewScenario("ui-cfp-cb-");
@@ -242,7 +211,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         String resourceName = normalizeName(resource.getName());
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
@@ -251,48 +220,37 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         injectRoleSession(UserRole.ADMIN, scenario.unit().getId());
 
-        CrewAnalyticsPage analytics = new CrewAnalyticsPage(page).open()
-                .selectCrewLocationByName(scenario.unit().getName())
-                .openStocksTab();
-        analytics.filterByResourceName(resourceName);
-
-        analytics.setIncludeFlyPointStocks(true);
-        assertThat(analytics.isIncludeFlyPointStocksChecked()).isTrue();
-        assertThat(analytics.hasFlyPointDashboardLink(flyPointId))
-                .as("З увімкненим чекбоксом з’являється лінк точки")
-                .isTrue();
-
-        // Чекбокс керує includeFlyPointStocks у запиті; таблиця «Залишки» зараз
-        // завжди малює attached як crew→FP (бекенд /crews/stocks ігнорує прапорець —
-        // він впливає на /crews/stocks-aggregated). Перевіряємо UI-стан + мережевий прапорець.
-        String stocksUrl = analytics.setIncludeFlyPointStocksAndCaptureStocksUrl(false);
-        assertThat(analytics.isIncludeFlyPointStocksChecked()).isFalse();
-        assertThat(stocksUrl)
-                .as("GET /crews/stocks має передати includeFlyPointStocks=false")
-                .containsIgnoringCase("includeFlyPointStocks=false");
+        StorageResponse unassigned = storageFixture.createCrewStorage(scenario.unit().getId(), "ui-cfp-free-");
+        FlyPointsPage points = new FlyPointsPage(page).open().openUnassignedCrews();
+        points.expectCrewCard(unassigned.getId(), true);
+        points.expectCrewCard(crewId, false);
+        points.open();
+        var response = page.waitForResponse(r -> "GET".equals(r.request().method())
+                        && r.url().contains("/api/v1/storages/inventory?")
+                        && r.url().matches(".*[?&]parentStorageId=" + flyPointId + "(&.*)?"),
+                () -> points.openPoint(flyPointId));
+        assertThat(response.status()).isEqualTo(200);
+        new UnitManagementPage(page).waitForResourceInTable(resourceName);
     }
 
     @Test(priority = 45)
     @TestCaseId("TC-UI-CREW-025")
-    @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_025)
+    @Description("Фільтр активних, неактивних і всіх екіпажів на сторінці точок вильоту")
     @Severity(SeverityLevel.CRITICAL)
     public void archivedCrewHiddenFromDefaultStocksTab() {
         CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenario("ui-cfp-arch-");
         StorageResponse archivedCrew = storageFixture.createCrewStorage(
                 scenario.unit().getId(), "ui-cfp-arch-crew-");
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "arch-");
-        String resourceName = normalizeName(resource.getName());
-        String activeCrewName = normalizeName(scenario.crew().getName());
-        String archivedCrewName = normalizeName(archivedCrew.getName());
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resource.getId(),
                 ISSUE_AMOUNT);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 archivedCrew.getId(),
@@ -306,33 +264,15 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
 
         injectRoleSession(UserRole.ADMIN, scenario.unit().getId());
 
-        CrewAnalyticsPage analytics = new CrewAnalyticsPage(page).open()
-                .selectCrewLocationByName(scenario.unit().getName())
-                .openStocksTab();
-        analytics.setIncludeFlyPointStocks(false);
-        analytics.filterByResourceName(resourceName);
-
-        assertThat(analytics.isCrewNameVisibleInStocksTable(activeCrewName))
-                .as("За замовчуванням («Активні») — активний екіпаж у таблиці")
-                .isTrue();
-        assertThat(analytics.isCrewNameVisibleInStocksTable(archivedCrewName))
-                .as("За замовчуванням — архівний екіпаж прихований")
-                .isFalse();
-        analytics.attachScreenshot("TC-UI-CREW-025 — default active crews");
-
-        analytics.selectCrewActivityFilter(CrewAnalyticsPage.INACTIVE_CREWS_LABEL);
-        assertThat(analytics.isCrewNameVisibleInStocksTable(archivedCrewName))
-                .as("Фільтр «Неактивні» — архівний екіпаж видимий")
-                .isTrue();
-        assertThat(analytics.isCrewNameVisibleInStocksTable(activeCrewName))
-                .as("Фільтр «Неактивні» — активний екіпаж прихований")
-                .isFalse();
-        analytics.attachScreenshot("TC-UI-CREW-025 — inactive crews filter");
-
-        analytics.selectCrewActivityFilter(CrewAnalyticsPage.ALL_CREWS_LABEL);
-        assertThat(analytics.isCrewNameVisibleInStocksTable(activeCrewName)).isTrue();
-        assertThat(analytics.isCrewNameVisibleInStocksTable(archivedCrewName)).isTrue();
-        analytics.attachScreenshot("TC-UI-CREW-025 — all crews filter");
+        FlyPointsPage crews = new FlyPointsPage(page).open().openUnassignedCrews();
+        crews.expectCrewCard(scenario.crew().getId(), true);
+        crews.expectCrewCard(archivedCrew.getId(), false);
+        crews.selectStatus("Неактивні");
+        crews.expectCrewCard(archivedCrew.getId(), true);
+        crews.expectCrewCard(scenario.crew().getId(), false);
+        crews.selectStatus("Усі");
+        crews.expectCrewCard(scenario.crew().getId(), true);
+        crews.expectCrewCard(archivedCrew.getId(), true);
     }
 
     @Test(priority = 50)
@@ -390,6 +330,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         inventoryFixture.closeSession(flyPointId);
         sessionStorageId = null;
         stock.refreshInventoryTable();
+        stock.waitForSessionOpenState(false);
         assertThat(stock.isConductInventoryButtonEnabled()).isFalse();
         assertThat(stock.isInventoryRequestButtonVisible()).isTrue();
     }
@@ -421,7 +362,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         long flyPointId = scenario.flyPoint().getId();
 
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 100.0);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 crewId,
@@ -480,10 +421,7 @@ public class CrewFlyPointInventoryUiTest extends BaseUITest {
         page.navigate(ConfigProvider.getBaseUrl() + "/inventory?mode=crews");
         new UnitManagementPage(page).waitForLoaded();
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
-                page.locator("[data-slot='card-title']").filter(
-                        new com.microsoft.playwright.Locator.FilterOptions()
-                                .setHasText(java.util.regex.Pattern.compile("^\\s*Ресурси та залишки(?:\\s*[—–-]\\s*.+)?\\s*$"))))
-                .isVisible();
+                page.locator("h1")).hasText("Залишки");
     }
 
     @Test(priority = 65)

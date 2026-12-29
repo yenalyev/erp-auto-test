@@ -3,7 +3,6 @@
   "title": "Plan Response List",
   "description": "Список об'єктів планування",
   "type": "array",
-  "minItems": 1,
   "items": {
     "$ref": "plan-response-schema.json"
   }

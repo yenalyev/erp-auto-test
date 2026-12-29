@@ -292,7 +292,7 @@ public class UsersAdminUiTest extends BaseUITest {
         assertThat(usersPage.isUsernameVisibleInTable(crewReader.getUsername())).isTrue();
         assertThat(usersPage.isUsernameVisibleInTable(withoutRole.getUsername())).isTrue();
         assertThat(usersPage.isRoleFilterVisible())
-                .as("На сторінці «Доступ: Користувачі» має бути фільтр «Роль»")
+                .as("На сторінці «Користувачі» має бути фільтр «Роль»")
                 .isTrue();
 
         usersPage.selectRoleFilter(UserFixture.BUSINESS_UNIT_VIEWER_ROLE_NAME);
@@ -405,7 +405,7 @@ public class UsersAdminUiTest extends BaseUITest {
     @Test
     @TestCaseId("TC-UI-USR-007")
     @Severity(SeverityLevel.NORMAL)
-    @Description("ADMIN: сторінка «Доступ: Ролі» показує canonical permissions системної ролі")
+    @Description("ADMIN: сторінка «Ролі» показує canonical permissions системної ролі")
     public void rolesTabShowsAdministratorPermissions() {
         prepareAdminSession();
 
@@ -467,7 +467,8 @@ public class UsersAdminUiTest extends BaseUITest {
     }
 
     private static String tableMarker() {
-        return "ui-ut-" + UUID.randomUUID().toString().substring(0, 8) + "-";
+        String prefix = ConfigProvider.isIsolatedLocalWorker() ? "autotest-ui-ut-" : "ui-ut-";
+        return prefix + UUID.randomUUID().toString().substring(0, 8) + "-";
     }
 
     private UserModelResponse createTableUser(UserRequest request) {

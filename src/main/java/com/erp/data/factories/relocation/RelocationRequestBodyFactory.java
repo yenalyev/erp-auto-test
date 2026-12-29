@@ -40,6 +40,10 @@ public class RelocationRequestBodyFactory {
                         .build());
         register(ApiEndpointDefinition.RELOCATION_PUT_UPDATE_SEND, context ->
                 buildSendEdit(context, 2.0));
+        register(ApiEndpointDefinition.RELOCATION_POST_RECEIVE, context ->
+                RelocationDataFactory.buildReceiveRequest(context.get(ContextKey.RELOCATION_SUPPLIER_ID),
+                        context.get(ContextKey.PRIMARY_TEST_LOCATION_ID), context.get(ContextKey.RELOCATION_RESOURCE_ID),
+                        5.0, RelocationDataFactory.uniqueBatchNumber()));
         register(ApiEndpointDefinition.RELOCATION_PUT_UPDATE_RECEIVE, context ->
                 buildReceiveEdit(context, 4.0));
         register(ApiEndpointDefinition.EQUIPMENT_RELOCATION_POST_SEND, context -> {

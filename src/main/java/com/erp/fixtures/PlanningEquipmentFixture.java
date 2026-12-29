@@ -1,6 +1,7 @@
 package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
+import com.erp.enums.EquipmentProvider;
 import com.erp.enums.UserRole;
 import com.erp.models.request.EquipmentCreateRequest;
 import com.erp.models.request.EquipmentRequest;
@@ -39,6 +40,7 @@ public class PlanningEquipmentFixture {
         var request = EquipmentCreateRequest.builder().storageId(storageId).senderStorageId(supplierId)
                 .invoiceNumber(marker).isPaidByCash(false).items(List.of(EquipmentRequest.builder()
                 .name(marker + "-equipment").inventoryNumber(marker).serialNumber(marker)
+                .provider(EquipmentProvider.VOLUNTEER)
                 .categoryId(context.get(ContextKey.EQUIPMENT_CATEGORY_ID)).build())).build();
         var response = api.executeEquipmentCreate(request, UserRole.ADMIN);
         assertThat(response.statusCode()).as(response.asString()).isBetween(200, 299);

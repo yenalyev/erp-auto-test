@@ -30,12 +30,14 @@ public class TransportRequestRoleFixture extends TransportRequestFixture {
     @Step("Prepare equal location owners, assign exactly the named transport role to one")
     public void prepare(PlaywrightSessionProvider browser) {
         super.prepare();
-        role = access.roleByName(ROLE_NAME);
+        role = actors.transportRequestRole();
         Allure.addAttachment("Transport role catalog", TransportRequestVisibilityFixture.json(role));
         assertThat(role.getName()).isEqualTo(ROLE_NAME);
         assertThat(role.getPermissionKeys()).contains("logistics-request.create");
         for (var slot : List.of(allowed, denied)) {
-            var user = actors.createRestrictedOwner(browser, from);
+            // The picker lists accessible locations. Keep the same two endpoints for both
+            // actors so the named transport role is the only difference between them.
+            var user = actors.createMultiLocationOwner(browser, List.of(from, to));
             actorIds.put(slot, user.userId()); manifest();
             if (slot == allowed) access.ensureGrants(user.userId(), List.of(ROLE_NAME), List.of(), GrantScopeKind.ALL, null);
             apiExecutor.setSessionForRole(slot, user.username(), user.password()); bound.add(slot);

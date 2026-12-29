@@ -51,9 +51,9 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
     @Story("Tech map column and missing value")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            У попапі «Партії ресурсу» колонки йдуть у порядку «Номер партії», «Бухгалтерська назва», «Техкарта».
+            У попапі «Партії ресурсу» колонки йдуть у порядку «Номер партії», «Назва в накладній», «Техкарта».
             Назва техкарти відображається в рядку партії та може переноситися; для партії без
-            техкарти відображається «-». Оскільки є дві групи, над таблицею є відповідні чіпи
+            техкарти відображається «—». Оскільки є дві групи, над таблицею є відповідні чіпи
             із залишком та одиницею вимірювання ресурсу.
             """)
     public void batchDialogShowsTechMapColumnLongNameAndDash() {
@@ -63,14 +63,14 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
 
         UnitManagementPage stock = openBatchDialog("WMS11-LONG");
 
-        assertThat(stock.getBatchTableHeaders()).containsSequence("Номер партії", "Бухгалтерська назва", "Техкарта");
+        assertThat(stock.getBatchTableHeaders()).containsSequence("Номер партії", "Назва в накладній", "Техкарта");
         assertThat(stock.getBatchTechMapText("WMS11-LONG")).isEqualTo(LONG_MAP_NAME);
         assertThat(stock.isBatchTechMapNameWrappable("WMS11-LONG"))
                 .as("Довга назва техкарти має white-space: normal")
                 .isTrue();
-        assertThat(stock.getBatchTechMapText("WMS11-NONE")).isEqualTo("-");
+        assertThat(stock.getBatchTechMapText("WMS11-NONE")).isEqualTo("—");
         assertThat(stock.getTechMapChipTexts())
-                .containsExactlyInAnyOrder(LONG_MAP_NAME + " (2 шт)", "- (4 шт)");
+                .containsExactlyInAnyOrder(LONG_MAP_NAME + " (2 шт)", "— (4 шт)");
 
         stock.attachScreenshot("TC-WMS-011-002 — tech map column, long name and dash");
         assertThat(payload.get()).contains("WMS11-LONG");
@@ -84,7 +84,7 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
             Техкарти з різними id, але однаковою назвою, формують один чіп із сумарним
             залишком. Чіп показує назву, суму та одиницю вимірювання ресурсу.
             Один клік фільтрує, два активні чіпи працюють як OR, повторний клік знімає вибір.
-            «-» фільтрує партії без техкарти. Після закриття і повторного відкриття фільтр порожній.
+            «—» фільтрує партії без техкарти. Після закриття і повторного відкриття фільтр порожній.
             """)
     public void techMapChipsFilterWithOrToggleAndResetAfterClose() {
         mockBatches(List.of(
@@ -95,7 +95,7 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
 
         UnitManagementPage stock = openBatchDialog("WMS11-A1");
         assertThat(stock.getTechMapChipTexts())
-                .containsExactlyInAnyOrder("ТК Альфа (5 шт)", "ТК Бета (4 шт)", "- (5 шт)");
+                .containsExactlyInAnyOrder("ТК Альфа (5 шт)", "ТК Бета (4 шт)", "— (5 шт)");
 
         stock.clickTechMapChip("ТК Альфа (5 шт)");
         assertThat(stock.isTechMapChipSelected("ТК Альфа (5 шт)")).isTrue();
@@ -112,11 +112,11 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
         assertThat(stock.isTechMapChipSelected("ТК Альфа (5 шт)")).isFalse();
         assertThat(stock.getVisibleBatchNumbers()).containsExactly("WMS11-B1");
 
-        stock.clickTechMapChip("- (5 шт)");
+        stock.clickTechMapChip("— (5 шт)");
         assertThat(stock.getVisibleBatchNumbers()).containsExactly("WMS11-B1", "WMS11-N1");
         stock.clickTechMapChip("ТК Бета (4 шт)");
         assertThat(stock.getVisibleBatchNumbers()).containsExactly("WMS11-N1");
-        stock.clickTechMapChip("- (5 шт)");
+        stock.clickTechMapChip("— (5 шт)");
         assertThat(stock.getVisibleBatchNumbers())
                 .containsExactly("WMS11-A1", "WMS11-A2", "WMS11-B1", "WMS11-N1");
 
@@ -137,7 +137,7 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
     @Description("""
             Якщо всі партії мають техкарти з однаковою назвою (навіть із різними id),
             чіпів немає. Якщо всі партії без техкарти, чіпів також немає; у колонці
-            кожного рядка лишається «-».
+            кожного рядка лишається «—».
             """)
     public void chipsHiddenForSingleTechMapOrAllWithoutTechMap() {
         AtomicReference<String> payload = mockBatches(List.of(
@@ -154,8 +154,8 @@ public class InventoryBatchTechMapUiTest extends BaseUITest {
                 batch(304, 5, "WMS11-EMPTY2", null, null))));
         stock.clickResourceAmountLink(RESOURCE_NAME).waitForBatchNumber("WMS11-EMPTY1");
         assertThat(stock.getTechMapChipTexts()).isEmpty();
-        assertThat(stock.getBatchTechMapText("WMS11-EMPTY1")).isEqualTo("-");
-        assertThat(stock.getBatchTechMapText("WMS11-EMPTY2")).isEqualTo("-");
+        assertThat(stock.getBatchTechMapText("WMS11-EMPTY1")).isEqualTo("—");
+        assertThat(stock.getBatchTechMapText("WMS11-EMPTY2")).isEqualTo("—");
         stock.attachScreenshot("TC-WMS-011-004 — chips hidden for one grouping");
     }
 

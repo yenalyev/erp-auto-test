@@ -2,6 +2,9 @@ package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
+import com.erp.fixtures.RelocationResponsiveFixture;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import com.erp.pages.AccessForbiddenPage;
 import com.erp.pages.AppSidebarPage;
 import com.erp.pages.LogisticsPage;
@@ -18,6 +21,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Relocation")
 @Feature("Logistics journal — UI role access")
 public class LogisticsAccessUiTest extends BaseUITest {
+
+    private RelocationResponsiveFixture transfers;
+
+    @BeforeClass(alwaysRun = true)
+    @Override
+    public void baseTestClassSetup() {
+        super.baseTestClassSetup();
+        // Empty journals render an empty state instead of the table and its headers.
+        transfers = new RelocationResponsiveFixture(testContext, apiExecutor);
+        transfers.prepare();
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void cleanupLogisticsTransfers() {
+        if (transfers != null) transfers.cleanup();
+    }
 
     @Test
     @TestCaseId("TC-LOG-UI-001")
@@ -61,7 +80,7 @@ public class LogisticsAccessUiTest extends BaseUITest {
     private void login(UserRole role) {
         browserContext.clearCookies();
         injectSessionCookies(cachedSessionCookies(role), sessionCookieDomain());
-        page.addInitScript("localStorage.setItem('selectedStorageId', '" + role.getStoreId() + "');");
+        injectWorkspaceView(role, role.getStoreId());
     }
 
     private void assertReadOnlyJournal(LogisticsPage journal) {
@@ -77,6 +96,13 @@ public class LogisticsAccessUiTest extends BaseUITest {
                 .isZero();
         journal.openHistory();
         assertThat(journal.hasHeader("Статус")).isTrue();
-        assertThat(journal.hasHeader("Оплата")).isTrue();
+        // Payment shares the invoice cell until the invoice column is hidden.
+        assertThat(journal.hasHeader("№ накладної")).isTrue();
+        journal.setColumnVisible("№ накладної", false);
+        try {
+            assertThat(journal.hasHeader("Оплата")).isTrue();
+        } finally {
+            journal.setColumnVisible("№ накладної", true);
+        }
     }
 }

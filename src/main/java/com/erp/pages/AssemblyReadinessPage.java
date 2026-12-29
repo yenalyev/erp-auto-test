@@ -24,8 +24,6 @@ public class AssemblyReadinessPage extends BasePage {
     public static final String SIDEBAR_LINK_TEXT = "Готово до комплектації";
 
     private static final String HEADING_TEXT = SIDEBAR_LINK_TEXT;
-    private static final String ALL_LOCATIONS_GUARD_TEXT =
-            "Оберіть конкретну локацію для перегляду продукції готової до укомплектування";
     private static final String EMPTY_STATE_TEXT = "Немає позицій, готових до комплектації";
     private static final String COMPONENTS_HEADER_TEXT = "Компоненти техкарти";
     private static final String COMPONENT_TECH_MAPS_LABEL = "Виробляється:";
@@ -64,7 +62,7 @@ public class AssemblyReadinessPage extends BasePage {
         Locator ready = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(HEADING_TEXT))
                 .or(page.getByRole(AriaRole.COMBOBOX)
                         .filter(new Locator.FilterOptions().setHasText(Pattern.compile("За (кількістю|назвою)"))))
-                .or(page.getByText(ALL_LOCATIONS_GUARD_TEXT))
+                .or(page.getByTestId("location-required").getByText("Оберіть локацію", new Locator.GetByTextOptions().setExact(true)))
                 .or(page.getByText(EMPTY_STATE_TEXT))
                 .or(page.locator("table").first())
                 .first();
@@ -102,7 +100,7 @@ public class AssemblyReadinessPage extends BasePage {
     }
 
     public boolean isAllLocationsGuardVisible() {
-        Locator guard = page.getByText(ALL_LOCATIONS_GUARD_TEXT);
+        Locator guard = page.getByTestId("location-required").getByText("Оберіть локацію", new Locator.GetByTextOptions().setExact(true));
         return guard.count() > 0 && guard.first().isVisible();
     }
 

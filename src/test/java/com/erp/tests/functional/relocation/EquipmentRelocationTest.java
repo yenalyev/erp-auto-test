@@ -1,6 +1,8 @@
 package com.erp.tests.functional.relocation;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.fixtures.DefectAttachmentFixture;
+import com.erp.fixtures.ReceiptDocumentsFixture;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.EquipmentStatus;
 import com.erp.enums.RelocationState;
@@ -307,8 +309,8 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
 
     @Test
     @TestCaseId("TC-EDIT_REL-002")
-    @Story("Edit receive removeInvoiceFile")
-    @Description("TC-EDIT_REL-002 / CPMA-432: Admin може зняти фото накладної з отримання обладнання (removeInvoiceFile).")
+    @Story("Remove a stored invoice document from an equipment receipt")
+    @Description("TC-EDIT_REL-002 / CPMA-432: Admin може видалити документ накладної з отримання обладнання (removedFileIds).")
     @Severity(SeverityLevel.NORMAL)
     public void editEquipmentReceiveRemovesInvoicePhoto() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
@@ -321,11 +323,18 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .equipmentIds(List.of(equipment.getId()))
                 .date(LocalDate.now())
                 .description("TC-EDIT_REL-002 remove invoice")
-                .removeInvoiceFile(true)
                 .build();
-        RelocationResponse updated = equipmentFixture.editEquipmentReceive(
-                UserRole.ADMIN, relocationId, primaryTestLocation, request);
-        assertThat(updated.getHasExternalInvoicePhoto()).isFalse();
+        verifyReceiptFileRemoval(relocationId, request);
+    }
+
+    private void verifyReceiptFileRemoval(Long id, EquipmentRelocationReceiveEditRequest request) {
+        var file = DefectAttachmentFixture.pdf("invoice.pdf", 4096);
+        ReceiptDocumentsFixture.ok(apiExecutor.attachEquipmentReceiptFile(id, primaryTestLocation, request, UserRole.ADMIN, file));
+        var ids = ReceiptDocumentsFixture.attachmentIds(apiExecutor, primaryTestLocation, id);
+        assertThat(ids).hasSize(1);
+        equipmentFixture.editEquipmentReceive(UserRole.ADMIN, id, primaryTestLocation,
+                request.toBuilder().removedFileIds(ids).build());
+        assertThat(ReceiptDocumentsFixture.attachmentIds(apiExecutor, primaryTestLocation, id)).isEmpty();
     }
 
     @Test
@@ -422,7 +431,7 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
 
     @Test
     @TestCaseId("TC-REL-EQ-016")
-    @Story("Edit receive removeInvoiceFile")
+    @Story("Remove a stored invoice document from an equipment receipt")
     public void editReceiveWithRemoveInvoiceFileClearsFlag() {
         EquipmentResponse equipment = equipmentFixture.createEquipmentFromSupplier(
                 UserRole.ADMIN, primaryTestLocation, supplierId, categoryId);
@@ -434,11 +443,8 @@ public class EquipmentRelocationTest extends BaseFunctionalTest {
                 .equipmentIds(List.of(equipment.getId()))
                 .date(LocalDate.now())
                 .description("remove invoice")
-                .removeInvoiceFile(true)
                 .build();
-        RelocationResponse updated = equipmentFixture.editEquipmentReceive(
-                UserRole.ADMIN, relocationId, primaryTestLocation, request);
-        assertThat(updated.getHasExternalInvoicePhoto()).isFalse();
+        verifyReceiptFileRemoval(relocationId, request);
     }
 
     @Test

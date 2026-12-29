@@ -29,6 +29,7 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
@@ -91,13 +92,16 @@ public class ResourceViewerAlternativeGroupsApiTest extends BaseFunctionalTest {
         productionStorageId = locationProfileFixture
                 .create(LocationProfile.TSUK_PRODUCTION, 1)
                 .locations().getFirst().getId();
-        receiverUnitId = locationProfileFixture
-                .create(LocationProfile.BATTALION_UNIT, 1)
-                .locations().getFirst().getId();
         techMapFixture.setMode(productionStorageId, StorageTechnologicalMapMode.EDIT_ALLOWED);
         SchemaRegistry.logSchemaCoverage();
-        log.info("RVW alt-group storages: production={}, receiverUnit={}",
-                productionStorageId, receiverUnitId);
+    }
+
+    @BeforeMethod(alwaysRun = true)
+    public void prepareReceiver() {
+        // The viewer caches a movement snapshot by receiver, independently of tracked resources.
+        // Separate methods create new movements and must not inherit a previous snapshot.
+        receiverUnitId = locationProfileFixture.createViewerReceiver().getId();
+        log.info("Viewer route: production={} receiver={}", productionStorageId, receiverUnitId);
     }
 
     @AfterClass(alwaysRun = true)

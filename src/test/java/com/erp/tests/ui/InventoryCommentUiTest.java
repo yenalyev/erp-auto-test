@@ -34,6 +34,7 @@ import static org.assertj.core.api.Assertions.within;
 @Slf4j
 @Epic("Inventory")
 @Feature("REQ-WMS-003 Comment UI")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class InventoryCommentUiTest extends BaseUITest {
 
     private static final String PREFIX = "ui-inv-cmt-";
@@ -156,7 +157,7 @@ public class InventoryCommentUiTest extends BaseUITest {
                 .isEqualTo(comment);
 
         Allure.step("Перевірити comment у «Історія операцій»", () -> {
-            OperationHistoryPage history = new OperationHistoryPage(page).open();
+            OperationHistoryPage history = new OperationHistoryPage(page).open(com.erp.utils.helpers.BusinessCalendar.today());
             history.attachScreenshot("TC-WMS-003-017 — history " + seed.label());
             assertThat(history.tableContainsCommentForResource(seed.resourceName(), comment))
                     .as("Колонка «Коментар» має містити текст для %s", seed.resourceName())

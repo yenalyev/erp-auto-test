@@ -234,7 +234,7 @@ public class CrewFlyPointIncidentTest extends CrewApiTestBase {
         assertThat(restored.getState()).isEqualTo(RelocationState.CREATED);
 
         RelocationResponse finished = relocationFixture.resolve(
-                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
+                UserRole.ADMIN, sent.getId(), scenario.crew().getId(), RelocationState.FINISHED);
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
 
         ProductionStockAssertions.StockSnapshot afterCrew = RelocationStockAssertions.capture(

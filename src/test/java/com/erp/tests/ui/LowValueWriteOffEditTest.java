@@ -21,6 +21,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 @Epic("Inventory")
 @Feature("REQ-MSHP — Редагування списання МШП")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class LowValueWriteOffEditTest extends BaseUITest {
     private LowValueWriteOffFixture fixture;
 

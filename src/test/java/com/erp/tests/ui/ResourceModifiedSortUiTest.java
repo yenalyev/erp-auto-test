@@ -17,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Master Data")
 @Feature("Resources — сортування за Змінено")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class ResourceModifiedSortUiTest extends BaseUITest {
     private ResourceModifiedSortFixture fixture;
 

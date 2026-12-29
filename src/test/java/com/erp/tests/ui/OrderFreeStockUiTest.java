@@ -46,7 +46,7 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
     @TestCaseId("TC-ORD-101")
     @Story("Inventory free quantity")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Після активної броні рядок ресурсу показує «Вільна к-сть», бейдж 5 і підказку зі складською кількістю 10, бронею 5 та вільною кількістю 5.")
+    @Description("Після активної броні колонка «Всього» показує вільну кількість, бейдж 5 і підказку зі складською кількістю 10, бронею 5 та вільною кількістю 5.")
     public void inventoryShowsFreeQuantityHeaderAfterHold() {
         OrderResponse order = prepareManagedInProgressUi();
         new InventoryFixture(testContext, apiExecutor).resetResourceStock(
@@ -67,9 +67,10 @@ public class OrderFreeStockUiTest extends OrderUiTestBase {
                     .hasText(value.getValue() + " шт");
         }
         stock.attachScreenshot("TC-ORD-101 — inventory free qty");
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByText(
-                "Вільна к-сть", new Page.GetByTextOptions().setExact(true)).first())
-                .isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.locator("thead")
+                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Всього").setExact(true))).isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(badge.locator(".."))
+                .containsText("5 шт");
     }
 
     @Test(priority = 2)

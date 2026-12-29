@@ -51,7 +51,7 @@ public class CrewOperationHistoryTest extends CrewApiTestBase {
     public void testCrewSendIncreasesRemovedSummaryOnSender() {
         double beforeRemoved = extractRemovedAmount(scenario.memberStorageId(), resourceId);
 
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),

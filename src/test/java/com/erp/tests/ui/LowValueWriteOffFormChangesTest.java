@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Inventory")
 @Feature("REQ-MSHP — Зміни форми списання")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class LowValueWriteOffFormChangesTest extends BaseUITest {
     private LowValueWriteOffFixture data;
 

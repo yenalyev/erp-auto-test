@@ -5,6 +5,13 @@ import com.erp.enums.BusinessRole;
 import com.erp.enums.LocationProfile;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.AccessFixture;
+import com.erp.fixtures.EquipmentFixture;
+import com.erp.fixtures.InventoryFixture;
+import com.erp.fixtures.RelocationFixture;
+import com.erp.fixtures.ResourceFixture;
+import com.erp.data.factories.relocation.RelocationDataFactory;
+import com.erp.data.factories.relocation.RelocationStockSeeder;
+import com.erp.test_context.ContextKey;
 import com.erp.fixtures.LocationProfileFixture;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.access.GrantScopeKind;
@@ -131,6 +138,43 @@ public class OperationHistoryCardsVisibilityUiTest extends BaseUITest {
         Allure.parameter("expectRelocationAccess", expectRelocationAccess);
         Allure.parameter("expectInventoryAccess", expectInventoryAccess);
 
+        // Both tabs hide all summary cards until they have an operation in the selected period.
+        ResourceFixture resources = new ResourceFixture(testContext, apiExecutor);
+        resources.fetchSharedUnit(3);
+        resources.fetchSharedResourceCategory();
+        testContext.set(ContextKey.RELOCATION_SUPPLIER_ID, RelocationStockSeeder.resolveSupplierStorageId());
+        RelocationFixture moves = new RelocationFixture(testContext, apiExecutor);
+        EquipmentFixture equipment = new EquipmentFixture(testContext, apiExecutor);
+        equipment.prepareCategoryContext();
+        var resource = resources.createUniqueResource("ui-hist-cards-");
+        long resourceId = resource.getId();
+        try {
+            var receipt = moves.createExternalReceive(UserRole.ADMIN, storageId, resourceId, 1.0,
+                    RelocationDataFactory.uniqueBatchNumber());
+            try {
+                var unit = equipment.createEquipmentOnStorage(UserRole.ADMIN, storageId,
+                        testContext.get(ContextKey.EQUIPMENT_CATEGORY_ID));
+                Long receiptId = equipment.findEquipmentReceiveRelocationId(UserRole.ADMIN, storageId, unit.getId());
+                assertThat(receiptId).as("Отримання майна для історії").isNotNull();
+                try {
+                    verifyCards(username, password, storageId, resource.getName(), expectDefectAccess, expectProductionNav,
+                            expectProductionCards, expectRelocationAccess, expectInventoryAccess);
+                } finally {
+                    equipment.deleteRelocation(UserRole.ADMIN, receiptId, storageId);
+                }
+            } finally {
+                moves.deleteRelocation(UserRole.ADMIN, receipt.getId(), storageId);
+                new InventoryFixture(testContext, apiExecutor).removeResourceFromStorage(storageId, resourceId, UserRole.ADMIN);
+            }
+        } finally {
+            assertThat(resources.deactivate(UserRole.ADMIN, resourceId).statusCode()).isBetween(200, 299);
+        }
+    }
+
+    private void verifyCards(String username, String password, long storageId, String resourceName,
+                             boolean expectDefectAccess,
+                             boolean expectProductionNav, boolean expectProductionCards,
+                             boolean expectRelocationAccess, boolean expectInventoryAccess) {
         injectUserSession(username, password, storageId);
         page.close();
         page = browserContext.newPage();
@@ -146,9 +190,16 @@ public class OperationHistoryCardsVisibilityUiTest extends BaseUITest {
             assertDefectNav(sidebar, expectDefectAccess, username);
         });
 
-        OperationHistoryTabsPage historyAfterNav = Allure.step(
-                "Повернутись на «Історія операцій» після перевірки навігації",
-                () -> new OperationHistoryTabsPage(page).open().select(OperationHistoryTabsPage.RESOURCES));
+        OperationHistoryTabsPage historyAfterNav = new OperationHistoryTabsPage(page);
+        var history = page.waitForResponse(
+                response -> "GET".equals(response.request().method())
+                        && response.url().contains("/statistics/resource-operation-history"),
+                () -> historyAfterNav.open().select(OperationHistoryTabsPage.RESOURCES));
+        assertThat(history.status()).as("Історія ресурсів для локації %s", storageId).isEqualTo(200);
+        assertThat(history.text().contains(resourceName.trim()))
+                .as("Створене надходження відсутнє у відповіді історії локації %s, запит %s", storageId,
+                        java.net.URI.create(history.url()).getQuery())
+                .isTrue();
 
         Allure.step("Перевірити видимість summary-карток", () -> {
             assertCard(historyAfterNav, CARD_RECEIVED, expectRelocationAccess);

@@ -236,7 +236,8 @@ public class TechnologicalMapAlternativeGroupsUITest extends BaseUITest {
         injectRoleSession(UserRole.ADMIN, storageId);
         TechnologicalMapFormPage form = new TechnologicalMapFormPage(page)
                 .openUpdate(source.getId(), storageId);
-        form.setAlternativeGroupDefault(0, 1).submit();
+        form.setAlternativeGroupDefault(0, 1)
+                .saveNewVersion(source.getId(), "Зміна основного ресурсу в групі альтернатив");
         page.waitForURL(
                 url -> !url.contains("/technological-maps/update/"),
                 new com.microsoft.playwright.Page.WaitForURLOptions()

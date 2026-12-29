@@ -7,7 +7,6 @@ import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.stream.Collectors;
 
 @Slf4j
 public class RelocationCreateOutputCrewPage extends BasePage {
@@ -129,20 +128,12 @@ public class RelocationCreateOutputCrewPage extends BasePage {
         return page.getByPlaceholder(RESOURCE_PLACEHOLDER).count();
     }
 
-    /**
-     * Visible product-list heading, including the selected crew's fly-point note.
-     * The UI renders the base label and note as sibling elements, so join them in
-     * visual order to assert the user-facing text as one normalized label.
-     */
+    /** The selected crew note is now an inline span in the product card title. */
     public String getProductListLabel() {
-        Locator baseLabel = page.getByText(
-                PRODUCT_LIST_LABEL,
-                new Page.GetByTextOptions().setExact(true));
-        baseLabel.waitFor();
-        return baseLabel.locator("xpath=..").locator(":scope > div").allInnerTexts().stream()
-                .map(String::trim)
-                .filter(text -> !text.isEmpty())
-                .collect(Collectors.joining(" "));
+        Locator title = page.locator("form [data-slot='card-title']")
+                .filter(new Locator.FilterOptions().setHasText(PRODUCT_LIST_LABEL));
+        title.locator("span").waitFor();
+        return title.innerText().trim();
     }
 
     public RelocationCreateOutputCrewPage fillIssuer(String name, String rank) {

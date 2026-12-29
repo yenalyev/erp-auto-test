@@ -44,7 +44,7 @@ public class TechnologicalMapRequestBodyFactory {
 
             String newName = "Updated Name " + UUID.randomUUID();
             context.set(ContextKey.DYNAMIC_TECH_MAP_NEW_NAME, newName);
-            return TechnologicalMapDataFactory.fromExisting(existingMap).name(newName).build();
+            return TechnologicalMapDataFactory.withRenamed(existingMap, newName);
         });
     }
 }

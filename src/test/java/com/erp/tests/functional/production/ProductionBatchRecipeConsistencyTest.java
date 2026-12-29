@@ -292,7 +292,8 @@ public class ProductionBatchRecipeConsistencyTest extends BaseFunctionalTest {
         Response update = techMapFixture.updateTechMap(
                 UserRole.ADMIN,
                 source.getId(),
-                TechnologicalMapDataFactory.withFirstInputAmount(source, changedInputAmount));
+                TechnologicalMapDataFactory.withFirstInputAmount(source, changedInputAmount).toBuilder()
+                        .saveMode("MAJOR").comment("Нова версія рецепта для перевірки сумісності партії").build());
         assertThat(update.statusCode()).isEqualTo(200);
         TechnologicalMapResponse nextVersion = registerMap(update.as(TechnologicalMapResponse.class));
         productionFixture.ensureStockForTechMapInputs(storageId, nextVersion, MIN_STOCK);

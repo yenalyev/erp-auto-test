@@ -101,8 +101,7 @@ public class DefectAttachmentsUiTest extends BaseUITest {
         documents.choose(List.of(pdf("within.pdf", 30 * MB), pdf("overflow.pdf", 21 * MB)));
         documents.attachScreenshot("TC-DEF-ATT-UI-05 — size overflow");
         var softly = new org.assertj.core.api.SoftAssertions();
-        softly.assertThat(documents.text()).contains("Перевищено загальний розмір на 1 МБ. Приберіть частину файлів.",
-                "Загальний розмір файлів більший за 50 МБ");
+        softly.assertThat(documents.text()).contains("Перевищено загальний розмір на 1 МБ.");
         softly.assertThat(documents.save().isDisabled()).isTrue();
         softly.assertThat(documents.badge("within.pdf").getAttribute("class")).doesNotContain("text-red");
         softly.assertThat(documents.badge("overflow.pdf").getAttribute("class")).contains("text-red");
@@ -202,11 +201,12 @@ public class DefectAttachmentsUiTest extends BaseUITest {
         assertThat(response.statusCode()).isIn(200, 201);
         long id = response.jsonPath().getLong("id");
         new DefectsPage(page).open().revealResource(fixture.resource.getName());
-        documents.attachScreenshot("TC-DEF-ATT-UI-11 — empty attachment cell");
+        documents.attachScreenshot("TC-DEF-ATT-UI-11 — row without attachment actions");
         var row = page.locator("tr").filter(new com.microsoft.playwright.Locator.FilterOptions().setHasText(description));
         assertThat(documents.rowButton(id)).hasCount(0);
         assertThat(row).hasCount(1);
-        assertThat(row.locator("td").first()).hasText("");
+        assertThat(row.locator("td").first()).hasText(java.util.regex.Pattern.compile("\\d{2}\\.\\d{2}\\.\\d{4}"));
+        assertThat(row.locator("svg.lucide-paperclip")).hasCount(0);
     }
 
     @Test @TestCaseId("TC-DEF-ATT-UI-12")

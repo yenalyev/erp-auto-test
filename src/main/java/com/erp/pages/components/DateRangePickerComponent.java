@@ -258,22 +258,8 @@ public class DateRangePickerComponent {
     }
 
     public String readTriggerTextFromDom() {
-        Object value = page.evaluate("""
-                () => {
-                  const labels = [...document.querySelectorAll('[data-slot="label"]')];
-                  const period = labels.find(l => (l.textContent || '').replace(/\\s+/g, ' ').trim() === 'Період');
-                  if (!period) {
-                    return '';
-                  }
-                  const root = period.parentElement;
-                  const btn = root ? root.querySelector('button') : null;
-                  if (!btn) {
-                    return '';
-                  }
-                  return (btn.innerText || btn.textContent || '').replace(/\\s+/g, ' ').trim();
-                }
-                """);
-        return value == null ? "" : value.toString();
+        Locator button = trigger();
+        return button.isVisible() ? normalize(button.innerText()) : "";
     }
 
     public boolean isResetButtonVisible() {
@@ -491,6 +477,11 @@ public class DateRangePickerComponent {
      * (icon-only a11y tree) even though the button still shows «Оберіть період».
      */
     private Locator trigger() {
+        Locator datedFilter = root.locator("button[data-testid$='-filter-period']:visible, "
+                + "button[data-testid$='-filter-date']:visible");
+        if (datedFilter.count() == 1) {
+            return datedFilter;
+        }
         Locator byPlaceholder = firstVisible(root.getByRole(AriaRole.BUTTON)
                 .filter(new Locator.FilterOptions().setHasText(PLACEHOLDER)));
         if (byPlaceholder != null) {
@@ -500,7 +491,7 @@ public class DateRangePickerComponent {
         // first button after «Період» is the prev-period chevron, not the picker.
         Locator named = root.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions()
                 .setName(Pattern.compile(
-                        Pattern.quote(PLACEHOLDER)
+                        PLACEHOLDER
                                 + "|\\d{2}\\.\\d{2}\\.\\d{4}|від\\s+\\d{2}\\.\\d{2}\\.\\d{4}")));
         Locator visibleNamed = firstVisible(named);
         if (visibleNamed != null) {

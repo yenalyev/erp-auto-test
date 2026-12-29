@@ -133,22 +133,26 @@ public class InventoryRequestHelpUiTest extends BaseUITest {
     }
 
     @Test(priority = 40) @TestCaseId("TC-INV-HELP-UI-004")
-    public void typedReasonControlsExampleWithoutChangingDraft() {
+    @Description("Приклад залежить від обраної причини. Зміна вільного коментаря не скидає вибір.")
+    public void selectedReasonControlsExampleWithoutChangingDraft() {
         var form = open();
         String typed = "  пЛаНоВиЙ пЕрЕрАхУнОк.  Зберегти цей текст.";
         form.comment().fill(typed);
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-reason-row-0"))
-                .hasAttribute("data-state", "selected");
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-reason-example"))
-                .containsText("Плановий перерахунок. Повний перерахунок складу Ромашка, залишки надав Вітя.");
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue(typed);
-        form.attachScreenshot("TC-INV-HELP-UI-004 — typed reason recognized");
-        for (String value : List.of("Невідома причина. Чернетка.", "")) {
-            form.comment().fill(value);
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("inventory-request-reason-example"))
-                    .hasText("Оберіть причину в таблиці, щоб побачити приклад.");
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.dialog().locator("tbody tr[data-state='selected']")).hasCount(0);
+        var example = page.getByTestId("inventory-request-reason-example");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(example).hasCount(0);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.submit()).isDisabled();
+        form.chooseReason("PLANNED_RECOUNT");
+        form.attachScreenshot("TC-INV-HELP-UI-004 — explicit reason selection");
+        for (String value : List.of(typed, "Невідома причина. Чернетка.", "")) {
+            if (!value.equals(typed)) form.comment().fill(value);
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.reason())
+                    .containsText("Плановий перерахунок");
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(example)
+                    .containsText("Плановий перерахунок. Повний перерахунок складу Ромашка, залишки надав Вітя.");
             com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.comment()).hasValue(value);
+            var submit = com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(form.submit());
+            if (value.isBlank()) submit.isDisabled();
+            else submit.isEnabled();
         }
         form.cancel();
     }

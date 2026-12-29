@@ -181,7 +181,13 @@ public class PlanAnalyticsFaitaSourceApiTest extends BaseFunctionalTest {
 
     private static void assertCoverage(Snapshot s) {
         assertThat(s.readOnly()).isEqualTo("on");assertThat(s.rawEvents()).isPositive();
-        assertThat(s.compositeEvents()).as("Real composite ammunition events").isPositive();
+        // Both periods are mandatory. The last month is included in the three-month sample.
+        // A month with no composites still needs the full raw/API/export comparison.
+        if (!YearMonth.from(LocalDate.parse(s.from())).equals(YearMonth.from(LocalDate.parse(s.to())))) {
+            assertThat(s.compositeEvents()).as("Composite events in the three-month sample").isPositive();
+        } else if (s.compositeEvents() == 0) {
+            Allure.step("No composite events in this month. Coverage checked in the three-month sample.");
+        }
         assertThat(s.nonUnitMultiplierEvents()).as("Real non-unit multipliers").isPositive();
         assertThat(s.kyivShiftedEvents()).as("Real events crossing the UTC/Kyiv date boundary").isPositive();
         var groups=new HashMap<String,BigDecimal>();s.primaryDaily().forEach((k,v)->groups.merge(k.group(),v,BigDecimal::add));

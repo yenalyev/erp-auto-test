@@ -3,13 +3,13 @@ package com.erp.fixtures;
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.clients.RequestDiagnostics;
 import com.erp.api.endpoints.ApiEndpointDefinition;
-import com.erp.data.FakerProvider;
 import com.erp.data.RequestBodyFactory;
 import com.erp.data.factories.measurement_unit.MeasurementUnitRequestDataFactory;
 import com.erp.data.factories.production.ProductionDataFactory;
 import com.erp.data.factories.tech_map.TechnologicalMapDataFactory;
 import com.erp.enums.UserRole;
 import com.erp.models.request.MeasurementUnitRequest;
+import com.erp.models.request.PlanRequest;
 import com.erp.models.request.TechnologicalMapRequest;
 import com.erp.models.response.*;
 import com.erp.utils.helpers.ApiResponseHelper;
@@ -24,7 +24,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.checkerframework.checker.index.qual.NonNegative;
 
+import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 
@@ -209,8 +211,8 @@ public abstract class BaseFixture {
             TechnologicalMapResponse techMapGuaranteed = testContext.get(ContextKey.DYNAMIC_TECH_MAP);
 
             for (int i = 0; i < needed; i++) {
-                Object body = ProductionDataFactory.buildCreateRequest(
-                        techMapGuaranteed, FakerProvider.price(1D, 100D));
+                // RBAC needs three records. Each unit consumes 10 and 5 of the 100 seeded inputs.
+                Object body = ProductionDataFactory.buildCreateRequest(techMapGuaranteed, 1D);
 
                 ApiEndpointDefinition createEndpoint = ApiEndpointDefinition.PRODUCTION_POST_CREATE;
 
@@ -312,12 +314,21 @@ public abstract class BaseFixture {
             int needed = length - allPlans.size();
             log.info("Creating {} more plans to reach {}", needed, length);
 
+            var occupied = new HashSet<YearMonth>();
+            for (PlanResponse plan : allPlans) {
+                occupied.add(YearMonth.of(plan.getYear(), plan.getMonth()));
+            }
+            // Reserve next month for the RBAC POST scenario.
+            YearMonth period = YearMonth.now().plusMonths(2);
             for (int i = 0; i < needed; i++) {
                 ApiEndpointDefinition createEndpoint = ApiEndpointDefinition.PLAN_POST_CREATE;
 
-                // ВАЖЛИВО: Переконайтеся, що RequestBodyFactory знає, як створити PlanRequest
-                // Якщо для створення потрібен storageId в URL, передайте його третім параметром
-                Object body = RequestBodyFactory.generate(createEndpoint, testContext);
+                while (!occupied.add(period)) {
+                    period = period.plusMonths(1);
+                }
+                PlanRequest body = (PlanRequest) RequestBodyFactory.generate(createEndpoint, testContext);
+                body.setMonth(period.getMonthValue());
+                body.setYear(period.getYear());
 
                 Response createResponse = apiExecutor.execute(createEndpoint, UserRole.ADMIN, body);
                 validateSuccess(createResponse, "Create Plan during setup");

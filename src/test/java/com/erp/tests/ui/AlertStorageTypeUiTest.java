@@ -128,7 +128,7 @@ public class AlertStorageTypeUiTest extends BaseUITest {
                 getPlaywrightSessionProvider(),
                 detachedLocation ? BusinessRole.UNIT_KOMIRNIK : BusinessRole.BUSINESS_UNIT_OWNER,
                 detachedLocation ? List.of(workspace, seed.storage()) : List.of(seed.storage()));
-        injectOwnerSession(owner, seed.storage().getId());
+        injectOwnerSession(owner, workspace.getId());
 
         UnitManagementPage stock = openInventory(seed.storage().getId())
                 .setShowZeroStock(true)
@@ -136,24 +136,27 @@ public class AlertStorageTypeUiTest extends BaseUITest {
         if (!stock.isResourceVisibleInTable(seed.plain().getName())) {
             stock.refreshInventoryTable().searchAndWaitForResource(seed.searchToken(), seed.plain().getName());
         }
-        page.waitForCondition(
-                () -> stock.indexOfResource(seed.alerted().getName()) >= 0
-                        && stock.indexOfResource(seed.plain().getName()) >= 0,
-                new Page.WaitForConditionOptions().setTimeout(30_000));
-        int alertedIdx = stock.indexOfResource(seed.alerted().getName());
-        int plainIdx = stock.indexOfResource(seed.plain().getName());
+        // Use one DOM snapshot: sorting and loading can replace rows between two reads.
+        var indices = new int[2];
+        page.waitForCondition(() -> {
+            var rows = stock.getVisibleResourceNames();
+            indices[0] = UnitManagementPage.indexOfResource(rows, seed.alerted().getName());
+            indices[1] = UnitManagementPage.indexOfResource(rows, seed.plain().getName());
+            return indices[0] >= 0 && indices[1] >= 0;
+        }, new Page.WaitForConditionOptions().setTimeout(30_000));
+        int alertedIdx = indices[0];
+        int plainIdx = indices[1];
         assertThat(alertedIdx).as("рядок з алертом знайдено type=%s", type).isGreaterThanOrEqualTo(0);
         assertThat(plainIdx).as("рядок без алерту знайдено type=%s", type).isGreaterThanOrEqualTo(0);
         assertThat(alertedIdx)
                 .as("спочатку залишки з алертом, потім решта (type=%s)", type)
                 .isLessThan(plainIdx);
         stock.waitForInventoryTableSettled();
-        page.waitForCondition(
-                () -> stock.hasStatusBadge(seed.alerted().getName(), UnitManagementPage.BADGE_ABSENT),
-                new Page.WaitForConditionOptions().setTimeout(30_000));
-        assertThat(stock.hasStatusBadge(seed.alerted().getName(), UnitManagementPage.BADGE_ABSENT))
-                .as("бейдж «відсутній» на /inventory type=%s", type)
-                .isTrue();
+        // A second search response can replace the row between a successful poll and isVisible().
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                stock.statusBadge(seed.alerted().getName(), UnitManagementPage.BADGE_ABSENT).first())
+                .isVisible(new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                        .setTimeout(30_000));
         assertThat(stock.hasStatusBadge(seed.plain().getName(), UnitManagementPage.BADGE_ABSENT)).isFalse();
         assertThat(stock.hasStatusBadge(seed.plain().getName(), UnitManagementPage.BADGE_BELOW_NORM)).isFalse();
         assertThat(stock.hasStatusBadge(seed.plain().getName(), UnitManagementPage.BADGE_ENOUGH)).isFalse();
@@ -180,9 +183,10 @@ public class AlertStorageTypeUiTest extends BaseUITest {
                 .as("поріг %s на type=%s", (int) AlertFixture.DEFAULT_LIMIT, type)
                 .isTrue();
 
-        assertThat(alerts.headingText())
-                .as("заголовок /alerts/{id} відповідає локації у URL, type=%s", type)
-                .isEqualTo("Сповіщення по залишках — " + seed.storage().getName());
+        assertThat(alerts.headingText()).isEqualTo("Сповіщення по залишках");
+        assertThat(alerts.locationName())
+                .as("опис /alerts/{id} відповідає локації у URL, type=%s", type)
+                .isEqualTo(seed.storage().getName());
 
         alerts.attachScreenshot("TC-UI-ALERT-003 alerts — " + type.name());
         if (detachedLocation) {
@@ -207,11 +211,11 @@ public class AlertStorageTypeUiTest extends BaseUITest {
                     .isEqualTo(parentAlert);
             alerts.open(seed.storage().getId());
             assertThat(alerts.showsThreshold(seed.alerted().getName(), 12.5)).isTrue();
-            assertThat(alerts.headingText()).contains(seed.storage().getName());
+            assertThat(alerts.locationName()).isEqualTo(seed.storage().getName());
             alerts.attachScreenshot("TC-UI-ALERT-003 child saved — " + type.name());
             StorageAlertsPage parentPage = alerts.open(workspace.getId());
             assertThat(parentPage.showsResource(seed.plain().getName())).isTrue();
-            assertThat(parentPage.headingText()).contains(workspace.getName());
+            assertThat(parentPage.locationName()).isEqualTo(workspace.getName());
             assertThat(parentPage.showsThreshold(seed.plain().getName(), 37.5)).isTrue();
             assertThat(page.getByText(seed.alerted().getName()).count()).isZero();
             parentPage.attachScreenshot("TC-UI-ALERT-003 parent isolated — " + type.name());

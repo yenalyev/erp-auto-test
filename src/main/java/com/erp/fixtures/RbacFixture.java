@@ -43,7 +43,12 @@ public class RbacFixture extends BaseFixture {
         prepareCrewRbacContext();
         prepareDefectRbacContext();
         prepareGlobalPlanRbacContext();
-        new NonSeriesProductionFixture(testContext, apiExecutor).prepareContext();
+        NonSeriesProductionFixture nonSeries = new NonSeriesProductionFixture(testContext, apiExecutor);
+        nonSeries.prepareContext();
+        var record = nonSeries.createAs(UserRole.PRIMARY_LOCATION_OWNER,
+                com.erp.enums.NonSeriesProductionStatus.IN_PROGRESS, "rbac-" + java.util.UUID.randomUUID(),
+                1.0, testContext.get(ContextKey.NON_SERIES_RESOURCE_ID), 1.0);
+        testContext.set(ContextKey.NON_SERIES_PRODUCTION_ID, record.getId());
         new ProjectProductionFixture(testContext, apiExecutor).prepareContext();
         prepareUserRbacContext();
         prepareFaitaRbacContext();
@@ -151,7 +156,8 @@ public class RbacFixture extends BaseFixture {
             com.erp.models.response.RelocationResponse receive = relocationFixture.createExternalReceive(
                     UserRole.PRIMARY_LOCATION_OWNER, owner1, resourceId, 5.0,
                     com.erp.data.factories.relocation.RelocationDataFactory.uniqueBatchNumber());
-            testContext.set(ContextKey.RELOCATION_ID, receive.getId());
+            // createSend and incident setup overwrite the general RELOCATION_ID.
+            testContext.set(ContextKey.RBAC_RECEIVE_ID, receive.getId());
 
             com.erp.models.response.RelocationResponse created = relocationFixture.createSend(
                     UserRole.PRIMARY_LOCATION_OWNER, owner1, owner2, resourceId, 2.0);

@@ -194,7 +194,7 @@ public class RelocationEditActionsUiTest extends BaseUITest {
 
         assertThat(sidebar.getSelectedLocationName())
                 .as("Локація не обрана — плейсхолдер селектора")
-                .containsIgnoringCase("Оберіть склад");
+                .isEqualTo("Всі локації");
         assertThat(journal.isRowWithTextVisible(marker))
                 .as("Рядок видачі видимий без обраної локації (%s)", marker)
                 .isTrue();

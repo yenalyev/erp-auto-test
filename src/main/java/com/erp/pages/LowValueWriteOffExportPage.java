@@ -69,7 +69,7 @@ public class LowValueWriteOffExportPage extends BasePage {
 
     public LowValueWriteOffExportPage expectRows(List<Map<String, Object>> expected) {
         if (expected.isEmpty()) {
-            assertThat(page.getByText("Немає записів", new Page.GetByTextOptions().setExact(true))).isVisible();
+            assertThat(page.getByTestId("low-value-write-offs-empty")).isVisible();
         } else {
             assertThat(page.locator("table tbody tr")).hasCount(expected.size());
             for (var row : expected) assertThat(page.getByTestId("low-value-write-off-row-" + row.get("id"))).isVisible();
@@ -89,7 +89,7 @@ public class LowValueWriteOffExportPage extends BasePage {
         assertThat(size).hasText("25");
         assertThat(page.getByText("Сторінка 1 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
         assertPage(reload(() -> page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName("Наступна").setExact(true)).click()), 1);
+                new Page.GetByRoleOptions().setName("Наступна сторінка").setExact(true)).click()), 1);
         assertThat(page.getByText("Сторінка 2 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
         assertThat(page.locator("table tbody tr")).hasCount(1);
         return this;

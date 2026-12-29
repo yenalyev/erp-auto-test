@@ -4,23 +4,19 @@ import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.AriaRole;
 import io.qameta.allure.Step;
 import java.util.List;
-import java.util.regex.Pattern;
 
 public class BattalionLocationFilterPage extends BasePage {
     public BattalionLocationFilterPage(Page page) { super(page); }
 
     private Locator input() {
-        return page.locator("div").filter(new Locator.FilterOptions()
-                .setHas(page.locator("label").getByText("Локації", new Locator.GetByTextOptions().setExact(true))))
-                .filter(new Locator.FilterOptions().setHas(page.getByRole(AriaRole.COMBOBOX)))
-                .last().getByRole(AriaRole.COMBOBOX);
+        return page.getByTestId("inventory-filter-location").getByRole(AriaRole.COMBOBOX);
     }
 
     @Step("Open the real Locations combobox")
     public BattalionLocationFilterPage openOptions() {
-        // Filters are collapsed on smaller screens.
-        if (!page.getByText("Локації", new Page.GetByTextOptions().setExact(true)).isVisible()) {
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(Pattern.compile("^Фільтри"))).click();
+        Locator toggle = page.getByTestId("inventory-filters-toggle");
+        if (toggle.isVisible() && "false".equals(toggle.getAttribute("aria-expanded"))) {
+            toggle.click();
         }
         if (!"true".equals(input().getAttribute("aria-expanded"))) input().click();
         return this;
@@ -46,15 +42,15 @@ public class BattalionLocationFilterPage extends BasePage {
         io.qameta.allure.Allure.addAttachment("UI selected locations response", "application/json",
                 response.url() + "\n" + response.text(), ".json");
         attachScreenshot("Location selected — " + name);
-        page.locator("label").getByText("Локації", new Locator.GetByTextOptions().setExact(true)).click();
+        page.keyboard().press("Escape");
         return this;
     }
 
     @Step("Clear real inventory filters")
     public void clear() {
-        page.locator("label").getByText("Локації", new Locator.GetByTextOptions().setExact(true)).click();
+        page.keyboard().press("Escape");
         page.waitForResponse(r -> r.request().method().equals("GET")
                         && r.url().contains("/storages/inventory?") && !r.url().contains("/totals") && r.status() == 200,
-                () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(Pattern.compile("Скинути|Очистити"))).click());
+                () -> page.getByTestId("inventory-filter-reset").click());
     }
 }

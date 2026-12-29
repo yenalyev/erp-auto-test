@@ -35,6 +35,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Technological Maps") @Feature("REQ-MFG-MULTI-OUTPUT") @Issue("CPMA-568")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class TechMapMultiOutputUiTest extends BaseUITest {
     private TechMapMultiOutputFixture data;
     private Long actualOutputShiftId;
@@ -424,8 +425,10 @@ public class TechMapMultiOutputUiTest extends BaseUITest {
         data.useDailyReportStockCategory();
         seedProduction(3);
         page.navigate(ConfigProvider.getBaseUrl() + "/production-daily-report");
-        assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(
-                "Денний звіт — " + data.location.getName()).setExact(true))).isVisible();
+        var heading = page.getByRole(AriaRole.HEADING,
+                new Page.GetByRoleOptions().setName("Денний звіт").setExact(true));
+        assertThat(heading).isVisible();
+        assertThat(heading.locator("+ div")).containsText(data.location.getName() + " · станом на");
         Locator produced = reportSection("Вироблено");
         assertReportItem(produced, data.first.getName(), 6);
         assertReportItem(produced, data.second.getName(), 9);

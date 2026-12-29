@@ -278,6 +278,14 @@ public class RelocationFixture extends BaseFixture {
         return resolve(role, sent.getId(), senderId, RelocationState.FINISHED);
     }
 
+    /** Seed crew stock without assuming the sender also has relocation.create on the crew. */
+    @Step("API: підготувати залишки екіпажу, підтвердити отримання адміністратором")
+    public RelocationResponse seedCrewStock(UserRole sender, Long senderId, Long recipientId,
+                                            Long resourceId, double amount) {
+        RelocationResponse sent = createSend(sender, senderId, recipientId, resourceId, amount);
+        return resolve(UserRole.ADMIN, sent.getId(), recipientId, RelocationState.FINISHED);
+    }
+
     @Step("API: видача з асинхронною генерацією накладної")
     public RelocationResponse createSendWithInvoice(UserRole role,
                                                   Long senderId,

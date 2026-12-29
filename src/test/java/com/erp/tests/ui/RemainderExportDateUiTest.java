@@ -3,6 +3,9 @@ package com.erp.tests.ui;
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.UserRole;
 import com.erp.pages.ExportAnalyticsPage;
+import com.erp.pages.UnitManagementPage;
+import com.erp.tests.functional.analytics.StockBackfill;
+import io.qameta.allure.Allure;
 import com.erp.utils.assertions.RemainderExportAssertions;
 import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
@@ -39,14 +42,13 @@ public class RemainderExportDateUiTest extends BaseUITest {
 
     @Test
     @TestCaseId("TC-REM-DATE-UI-002")
-    @Description("Чиста сесія без збереженого пресета: початкова дата Залишків — 01.09.2026. "
-            + "Дата має бути фактично вибрана; placeholder не задовольняє вимогу, підтверджену 20.10.2026.")
-    public void initialRemainderDateIsSeptemberFirst2026() {
+    @Description("Без вибраної дати відкриваються поточні залишки, зокрема після перезавантаження.")
+    public void currentRemaindersAreDefaultAfterReload() {
         var export = new ExportAnalyticsPage(page).open().selectRemaindersExport();
-        assertThat(export.remainderDateControl()).hasText("01.09.2026");
+        assertThat(export.remainderDateControl()).hasText("Поточні залишки");
         page.reload();
         export.waitForLoaded().selectRemaindersExport();
-        assertThat(export.remainderDateControl()).hasText("01.09.2026");
+        assertThat(export.remainderDateControl()).hasText("Поточні залишки");
     }
 
     @Test
@@ -82,10 +84,59 @@ public class RemainderExportDateUiTest extends BaseUITest {
 
     @Test
     @TestCaseId("TC-REM-DATE-UI-005")
-    @Description("Експорт одразу після вибору Залишків передає дату за замовчуванням atDate=2026-09-01.")
-    public void initialExportSendsSeptemberFirst2026() throws Exception {
+    @Description("Експорт поточних залишків без вибраної дати не передає atDate.")
+    public void initialExportOmitsDate() throws Exception {
         var export = new ExportAnalyticsPage(page).open().selectRemaindersExport();
-        RemainderExportAssertions.rows(export.downloadRemaindersWorkbook(java.time.LocalDate.of(2026, 9, 1)));
+        RemainderExportAssertions.rows(export.downloadRemaindersWorkbook());
+    }
+
+    @Test
+    @TestCaseId("TC-REM-DATE-UI-007")
+    @Description("Залишки → натиснути кількість Саморіз 2х7мм → Історія залишку. "
+            + "На 01.11.2026 після ремонту очікується 11886 замість −35148.")
+    public void correctedHistoryIsVisible() throws Exception {
+        var item = StockBackfill.reference(getDbHelper());
+        injectWorkspaceView(UserRole.ADMIN, item.storageId());
+        Allure.step("Знайти контрольний ресурс і відкрити історію", () -> {
+            new UnitManagementPage(page).open().searchAndWaitForResource(item.key().resource(), item.key().resource());
+            page.getByTestId("inventory-stock-" + item.storageId() + "-" + item.resourceId() + "-history").click();
+        });
+        var rows = page.getByTestId("inventory-stock-history").locator("tbody tr");
+        assertThat(rows.first()).isVisible();
+        var format = java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        int matches = 0;
+        for (var row : rows.all()) {
+            var cells = row.locator("td").allTextContents();
+            var from = java.time.LocalDate.parse(cells.get(0).trim(), format);
+            var to = cells.get(1).isBlank() ? java.time.LocalDate.MAX
+                    : java.time.LocalDate.parse(cells.get(1).trim(), format);
+            if (!StockBackfill.DAY.isBefore(from) && !StockBackfill.DAY.isAfter(to)) {
+                matches++;
+                row.scrollIntoViewIfNeeded();
+                attachScreenshot("TC-REM-DATE-UI-007 — історія 01.11.2026");
+                org.assertj.core.api.Assertions.assertThat(cells.get(2).trim().split("\\s+")[0]).isEqualTo("11886");
+            }
+        }
+        org.assertj.core.api.Assertions.assertThat(matches).as("Один період на дату").isOne();
+    }
+
+    @Test
+    @TestCaseId("TC-REM-DATE-UI-008")
+    @Description("Вибрати 01.11.2026 у календарі, завантажити XLSX та звірити всі склади з EXTERNAL.")
+    public void historicalWorkbookExcludesExternalLocations() throws Exception {
+        var external = StockBackfill.externalNames(getDbHelper());
+        var export = new ExportAnalyticsPage(page).open().selectRemaindersExport();
+        export.selectRemainderDate(StockBackfill.DAY);
+        attachScreenshot("TC-REM-DATE-UI-008 — вибрано 01.11.2026");
+        var book = StockBackfill.workbook(export.downloadRemaindersWorkbook(StockBackfill.DAY));
+        long count = book.entrySet().stream().filter(e -> external.contains(e.getKey().storage()))
+                .mapToLong(e -> e.getValue().size()).sum();
+        Allure.addAttachment("EXTERNAL", "names=" + external.size() + " rows="
+                + book.values().stream().mapToInt(java.util.List::size).sum() + " externalRows=" + count);
+        org.assertj.core.api.Assertions.assertThat(count).as("Рядки контрагентів").isZero();
+        var amounts = book.get(StockBackfill.reference(getDbHelper()).key());
+        org.assertj.core.api.Assertions.assertThat(amounts).hasSize(1);
+        org.assertj.core.api.Assertions.assertThat(amounts.getFirst()).isEqualByComparingTo(StockBackfill.REFERENCE_AMOUNT);
     }
 
     @Test

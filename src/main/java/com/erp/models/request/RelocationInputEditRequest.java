@@ -29,6 +29,7 @@ public class RelocationInputEditRequest {
     private Boolean isPaidByCash;
     private BigDecimal paidAmount;
     private Boolean removeInvoiceFile;
+    private List<Long> removedFileIds;
     private Long senderId;
     private Long recipientId;
 }

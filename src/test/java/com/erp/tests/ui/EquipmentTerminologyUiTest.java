@@ -200,8 +200,7 @@ public class EquipmentTerminologyUiTest extends BaseUITest {
         });
         Allure.step("Відкрити повернення закріпленої одиниці й скасувати його", () -> {
             list.openUnitDialog(assigned.getName(), assigned.getInventoryNumber());
-            page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON,
-                    new Locator.GetByRoleOptions().setName("Повернути").setExact(true)).click();
+            page.getByTestId("equipment-detail-return").click();
             assertThat(heading("Повернути майно")).isVisible();
             attachScreenshot("TC-EQU-NAME-UI-006 — Повернути майно");
             cancelModal("Повернути майно");

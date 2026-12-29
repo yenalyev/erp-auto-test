@@ -49,11 +49,23 @@ public class EquipmentAssignmentMigrationTest {
     private void runMigration(String script) throws Exception {
         String revision = System.getProperty("equipment.migration.revision", "forgejo/develop");
         Path backend = Path.of(System.getProperty("equipment.backend.repo", "../tk")).toAbsolutePath().normalize();
+        String workerResults = System.getProperty("equipment.migration.results");
+        if (workerResults != null) {
+            // Only the runner host can launch the disposable PostgreSQL container.
+            Path reports = Path.of(workerResults);
+            String output = Files.readString(reports.resolve(script + ".log"), StandardCharsets.UTF_8);
+            Allure.addAttachment(script + " output", "text/plain", output, ".txt");
+            String source = Files.readString(reports.resolve("revision")).strip();
+            assertThat(source).isEqualTo(revision);
+            int exit = Integer.parseInt(Files.readString(reports.resolve(script + ".exit")).strip());
+            assertThat(exit).as("%s at %s%n%s", script, revision, output).isZero();
+            return;
+        }
         Path output = Files.createTempFile("equipment-assignment-migration-", ".log");
         Process process = null;
         try {
             Allure.addAttachment("Migration source", "backend=" + backend + "; revision=" + revision);
-            process = new ProcessBuilder(System.getProperty("equipment.migration.shell", "pwsh.exe"), "-NoProfile", "-File",
+            process = new ProcessBuilder(System.getProperty("equipment.migration.shell", "pwsh"), "-NoProfile", "-File",
                     Path.of("scripts", script).toAbsolutePath().toString(),
                     "-BackendRepo", backend.toString(), "-Revision", revision)
                     .redirectErrorStream(true).redirectOutput(output.toFile()).start();

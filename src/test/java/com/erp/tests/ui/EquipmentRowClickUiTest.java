@@ -118,7 +118,7 @@ public class EquipmentRowClickUiTest extends BaseUITest {
         });
 
         Allure.step("Відкрити картку другої одиниці кліком по її статусу", () -> {
-            availableStatusCell(secondRow).click();
+            issuedStatusCell(secondRow).click();
             assertDetailsInventoryNumber(second.getInventoryNumber());
             list.attachScreenshot("TC-EQU-ROW-UI-002 — картка другої одиниці");
             closeDetails();
@@ -159,7 +159,8 @@ public class EquipmentRowClickUiTest extends BaseUITest {
         Allure.step("Підготувати комплект без шаблону з однією власною складовою", () -> {
             var created = apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_KIT_CREATE, UserRole.ADMIN,
                     Map.of("storageId", fixture.source, "name", name, "inventoryNumber", inventoryNumber,
-                            "parts", List.of(Map.of("equipmentId", part.getId())), "resources", List.of()));
+                            "parts", List.of(Map.of("equipmentId", part.getId())), "resources", List.of(),
+                            "provider", "GOVERNMENT"));
             assertThat(created.statusCode()).isEqualTo(201);
             kitId = created.jsonPath().getLong("id");
             assertThat(kitId).isNotNull();
@@ -173,7 +174,7 @@ public class EquipmentRowClickUiTest extends BaseUITest {
             assertThat(kitRow).isVisible();
             assertThat(detailsDialog()).isHidden();
             list.attachScreenshot("TC-EQU-ROW-UI-004 — розгорнута група комплекту");
-            availableStatusCell(kitRow).click();
+            issuedStatusCell(kitRow).click();
             assertDetailsInventoryNumber(inventoryNumber);
             var section = detailsDialog().getByTestId("equipment-kit-section");
             assertThat(section).containsText("Склад комплекту");
@@ -191,8 +192,8 @@ public class EquipmentRowClickUiTest extends BaseUITest {
         return page.getByRole(AriaRole.DIALOG);
     }
 
-    private Locator availableStatusCell(Locator row) {
-        return row.getByRole(AriaRole.CELL, new Locator.GetByRoleOptions().setName("Доступне").setExact(true));
+    private Locator issuedStatusCell(Locator row) {
+        return row.getByRole(AriaRole.CELL, new Locator.GetByRoleOptions().setName("Видано").setExact(true));
     }
 
     private void assertDetailsInventoryNumber(String inventoryNumber) {

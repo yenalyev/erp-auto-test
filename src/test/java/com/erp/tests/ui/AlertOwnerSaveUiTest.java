@@ -90,7 +90,8 @@ public class AlertOwnerSaveUiTest extends BaseUITest {
         String resourceName = resource.getName().trim();
         assertThat(alertsPage.isOnAlertsPath(storage.getId())).isTrue();
         assertThat(alertsPage.showsResource(resourceName)).isTrue();
-        assertThat(alertsPage.headingText()).isEqualTo("Сповіщення по залишках — " + storage.getName());
+        assertThat(alertsPage.headingText()).isEqualTo("Сповіщення по залишках");
+        assertThat(alertsPage.locationName()).isEqualTo(storage.getName());
 
         Response save = alertsPage.setThreshold(resourceName, 2.0).saveRaw();
         assertThat(save.status())

@@ -28,6 +28,7 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
     private final List<Long> extraCategories = new ArrayList<>();
     private final List<long[]> transfers = new ArrayList<>();
     private final Set<Long> categoryServices = new LinkedHashSet<>();
+    private final Set<Long> ownedEquipment = new LinkedHashSet<>();
     public StorageResponse serviceA, serviceB;
     public EquipmentServiceRequestFixture(TestContext context, ApiExecutor api) {
         super(context, api); equipment = new EquipmentBulkEditFixture(context, api);
@@ -46,7 +47,9 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
         serviceLocations.add(s); return s;
     }
     public List<Long> createEquipment(String suffix, int count, boolean control) {
-        return equipment.create(suffix, count, EquipmentProvider.GOVERNMENT, control);
+        var ids = equipment.create(suffix, count, EquipmentProvider.GOVERNMENT, control);
+        ownedEquipment.addAll(ids);
+        return ids;
     }
     public long extraCategory() {
         var r=apiExecutor.execute(ApiEndpointDefinition.EQUIPMENT_CATEGORY_POST_CREATE,UserRole.ADMIN,
@@ -56,13 +59,17 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
     public List<Long> createEquipment(String suffix,int count,boolean control,Long category,String serial) {
         var item=equipment.data.item(suffix).count(count).categoryId(category).serialNumber(serial).build();
         Long location=control?equipment.data.controlId:equipment.data.targetId;
-        return equipment.data.assertCreated(equipment.data.create(equipment.data.request(location,item)),item,location,count)
+        var ids = equipment.data.assertCreated(equipment.data.create(equipment.data.request(location,item)),item,location,count)
                 .stream().map(com.erp.models.response.EquipmentResponse::getId).toList();
+        ownedEquipment.addAll(ids);
+        return ids;
     }
     public long createOwnServiceEquipment(String suffix,Long service) {
         extraReceiptStorages.add(service);var item=equipment.data.item(suffix).count(1).build();
         var r=equipment.data.create(equipment.data.request(service,item));
-        return equipment.data.assertCreated(r,item,service,1).getFirst().getId();
+        long id = equipment.data.assertCreated(r,item,service,1).getFirst().getId();
+        ownedEquipment.add(id);
+        return id;
     }
     public void trackOwnServiceCategories(long serviceId){
         assertThat(serviceLocations).extracting(StorageResponse::getId).contains(serviceId);categoryServices.add(serviceId);
@@ -167,6 +174,12 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
         assertThat(access.hasEffectivePermission(actor.userId(),permission,location)).isTrue();
         boundRoles.add(slot);apiExecutor.setSessionForRole(slot,actor.username(),actor.password()); apiExecutor.sessionCookies(slot); return slot;
     }
+    @Step("Allow reading the global equipment category directory without granting location edits")
+    public void allowCategoryDirectoryRead() {
+        String permission = "equipment-category.read";
+        access.ensureGrants(actors.getLast(), List.of(), List.of(permission), GrantScopeKind.ALL, null);
+        assertThat(access.hasEffectivePermission(actors.getLast(), permission, null)).isTrue();
+    }
     public void grantLastActor(Long location, String... permissions) {
         access.ensureGrants(actors.getLast(),List.of(),List.of(permissions),GrantScopeKind.LOCATION,location);
         verifyLastActorPermissions(location,true,permissions);
@@ -211,7 +224,7 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
     public Response editService(long id,Long service,UserRole role){
         var old=equipment.read(id);Map<String,Object> payload=new LinkedHashMap<>();
         for(var key:List.of("name","inventoryNumber","serialNumber","description","parameters","provider"))payload.put(key,old.get(key));
-        payload.put("categoryId",((Map<?,?>)old.get("category")).get("id"));
+        payload.put("categoryId", old.get("category") instanceof Map<?, ?> category ? category.get("id") : null);
         payload.put("removeImage",false);payload.put("serviceId",service);
         var r=apiExecutor.executeEquipmentUpdate(id,payload,role);evidence("Edit service",r);return r;
     }
@@ -250,9 +263,40 @@ public class EquipmentServiceRequestFixture extends BaseFixture {
         }catch(java.io.IOException e){throw new RuntimeException(e);}
     }
     private static void evidence(String name,Response r) { Allure.addAttachment(name,"application/json",r.asString(),".json"); }
+    // V286 prevents deleting an in-use category. Clear only our own service categories on
+    // units created by this fixture, before their receipts and service marks are retired.
+    private void detachOwnedCategories(long serviceId) {
+        var categories = (List<?>) serviceCategories(serviceId).get("categories");
+        Set<Long> ids = new HashSet<>();
+        for (Object row : categories) {
+            var category = (Map<?, ?>) row;
+            assertThat((String) category.get("name")).startsWith(equipment.data.marker + "-");
+            if (((Number) category.get("equipmentCount")).longValue() > 0) {
+                ids.add(((Number) category.get("id")).longValue());
+            }
+        }
+        if (ids.isEmpty()) return;
+        List<Long> assigned = new ArrayList<>();
+        for (long id : ownedEquipment) {
+            if (equipment.read(id).get("category") instanceof Map<?, ?> c
+                    && ids.contains(((Number) c.get("id")).longValue())) {
+                assigned.add(id);
+            }
+        }
+        if (!assigned.isEmpty()) {
+            ok(apiExecutor.execute(ApiEndpointDefinition.SERVICE_CATEGORY_ASSIGN, UserRole.ADMIN,
+                    Map.of("equipmentIds", assigned), serviceId));
+            for (long id : assigned) assertThat(equipment.read(id).get("category")).isNull();
+        }
+    }
+
     @Step("Cleanup: власні request/equipment/actors/services/locations; повторні GET")
     public void cleanup() {
         List<Throwable> errors=new ArrayList<>();
+        for (long serviceId : categoryServices) {
+            try { detachOwnedCategories(serviceId); }
+            catch (Throwable failure) { errors.add(failure); }
+        }
         for(var t:transfers) try {
             var snapshot=new EquipmentFixture(testContext,apiExecutor).readEquipmentSend(UserRole.ADMIN,t[1],t[0]);
             if(snapshot.getState()==RelocationState.CREATED)receiveTransfer(t[0],t[1],t[2]);

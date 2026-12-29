@@ -48,7 +48,7 @@ public class FlatCategoryFilterPage extends BasePage {
     }
 
     @Step("Порівняти відступи кореневої, дочірньої та категорії третього рівня")
-    public void assertFlat(FlatCategoryFilterFixture data, String testId) {
+    public void assertHierarchy(FlatCategoryFilterFixture data, String testId) {
         List<Map<String, Object>> geometry = new ArrayList<>();
         SoftAssertions softly = new SoftAssertions();
         trigger().fill(data.marker);
@@ -61,20 +61,23 @@ public class FlatCategoryFilterPage extends BasePage {
                     + "const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n;"
                     + "while(n=walker.nextNode()){if(n.textContent.trim()){const r=document.createRange();"
                     + "r.selectNodeContents(n); return {name:el.textContent.trim(),left:r.getBoundingClientRect().left,"
-                    + "padding:getComputedStyle(el).paddingLeft,tree:!!el.closest('[role=tree],[role=group]')};}}}");
+                    + "padding:getComputedStyle(el).paddingLeft};}}}");
             geometry.add(measure);
-            softly.assertThat(measure.get("tree")).as("No tree/group for %s", c.getName()).isEqualTo(false);
         }
         option(data.root).scrollIntoViewIfNeeded();
         attachScreenshot(testId + " — " + screen + " — category hierarchy");
         Allure.addAttachment(testId + " geometry " + screen, geometry.toString());
         double baseline = ((Number) geometry.getFirst().get("left")).doubleValue();
-        for (var measure : geometry) {
+        // CategoryMultiSelect renders two root categories and indents each descendant level by 18px.
+        List<Integer> depths = List.of(0, 1, 2, 0);
+        for (int i = 0; i < geometry.size(); i++) {
+            var measure = geometry.get(i);
+            int offset = depths.get(i) * 18;
             softly.assertThat(((Number) measure.get("left")).doubleValue())
-                    .as("Flat text x-coordinate: %s", measure.get("name")).isCloseTo(baseline,
-                            org.assertj.core.data.Offset.offset(1.0));
-            softly.assertThat(measure.get("padding")).as("Flat padding: %s", measure.get("name"))
-                    .isEqualTo(geometry.getFirst().get("padding"));
+                    .as("Category text offset for %s", measure.get("name"))
+                    .isCloseTo(baseline + offset, org.assertj.core.data.Offset.offset(1.0));
+            softly.assertThat(measure.get("padding")).as("Category padding for %s", measure.get("name"))
+                    .isEqualTo((8 + offset) + "px");
         }
         softly.assertAll();
     }
@@ -83,8 +86,8 @@ public class FlatCategoryFilterPage extends BasePage {
     public void assertSelection(FlatCategoryFilterFixture data, String testId) {
         closePopup();
         if (screen.equals("resources")) page.getByPlaceholder("Пошук по назві...").fill(data.marker);
-        if (screen.equals("technological-maps")) page.getByPlaceholder("Введіть назву техкарти...").fill(data.marker);
-        if (screen.equals("production")) page.getByPlaceholder("Пошук...", new Page.GetByPlaceholderOptions().setExact(true)).fill(data.marker);
+        if (screen.equals("technological-maps")) page.getByTestId("technological-maps-filter-name").fill(data.marker);
+        if (screen.equals("production")) page.getByTestId("production-filter-product").fill(data.marker);
         ensureOpen();
         trigger().fill(data.marker);
         select(data.root, data);

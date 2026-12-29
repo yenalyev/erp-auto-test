@@ -1,6 +1,7 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.SupplierInvoiceFlowFixture;
 import com.erp.pages.*;
@@ -12,6 +13,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 import static com.erp.fixtures.SupplierInvoiceFlowFixture.*;
 
 @Epic("Документи постачальника") @Feature("Документообіг накладних")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class SupplierInvoiceFlowUiTest extends BaseUITest {
     private SupplierInvoiceFlowFixture d;
     @BeforeClass(alwaysRun=true) @Override public void baseTestClassSetup() {
@@ -52,7 +54,7 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         page.locator("[data-testid^='documents-control-receipt-row-"+receipt+"-'][data-testid$='-enter']").click();
         assertThat(ui.field("form-dialog")).containsText("Надходження");
         ui.field("form-number").fill(d.marker()+"-layout-receipt");
-        ui.field("form-service-"+d.service).click();
+        ui.selectOnlyService(d.service);
         assertThat(ui.field("form-line-0-amount")).hasValue("5");
         var layout=new org.assertj.core.api.SoftAssertions();
         checkInvoiceDialogWidths(ui,"TC-SIF-UI-019",layout);
@@ -110,8 +112,8 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         ui.field("form-line-0-serials").fill(serial);ui.field("form-line-0-amount").fill("2");
         org.assertj.core.api.Assertions.assertThat(d.modelsNamed(name)).isEmpty();
         ui.attachScreenshot("TC-SIF-UI-015 — new model selected before persistence");
-        ui.field("form-file-input").setInputFiles(new FilePayload("invoice.png","image/png",Base64.getDecoder().decode(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aD1sAAAAASUVORK5CYII=")));
+        ui.field("form-file-input").setInputFiles(new FilePayload("invoice.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", d.catalog.workbook(false, false)));
         var response=page.waitForResponse(r->r.request().method().equals("POST")&&r.url().endsWith("/supplier-invoices"),
                 ()->ui.field("form-enter").click());
         Allure.addAttachment("Create model UI response","application/json",response.text(),".json");
@@ -378,7 +380,7 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
 
     private void startUnknownDraft(SupplierInvoiceFlowPage ui,String suffix) {
         ui.field("list-create").click();ui.chooseSupplier(d.catalog.control.getName(),d.supplier());
-        ui.field("form-number").fill(d.marker()+suffix);ui.field("form-service-"+d.service).click();
+        ui.field("form-number").fill(d.marker()+suffix);ui.selectOnlyService(d.service);
         ui.field("form-line-0-kind").click();ui.field("form-line-0-kind-unknown").click();
         ui.field("form-line-0-document-name").fill(d.marker()+" документарна назва");ui.field("form-line-0-amount").fill("1");
     }
@@ -393,7 +395,7 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         var ui=arrange().registry(); ui.field("list-create").click();
         ui.chooseSupplier(d.catalog.control.getName(),d.supplier());
         ui.field("form-number").fill(d.marker()+"-ui-draft");
-        ui.field("form-service-"+d.service).click();
+        ui.selectOnlyService(d.service);
         ui.field("form-line-0-kind").click();ui.field("form-line-0-kind-unknown").click();
         String name=d.marker()+" оригінал №1";ui.field("form-line-0-document-name").fill(name);
         ui.field("form-line-0-amount").fill("2");
@@ -413,16 +415,16 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
     public void excelPreviewAndReceiveSaveInvoiceTogether() {
         arrange();var ui=new InvoiceImportPage(page).open();ui.upload(d.catalog.workbook(false,false),"invoice.xlsx");
         assertThat(ui.dialog()).isVisible();ui.source(d.catalog.control.getName());
-        assertThat(ui.field("date")).hasValue("2026-11-05");
+        assertThat(ui.field("date")).hasText("05.11.2026");
         assertThat(ui.field("number")).hasValue(d.marker());
         assertThat(ui.field("row-5-quantity")).hasValue("1234.5");
         ui.attachScreenshot("TC-SIF-UI-002 — Excel preview");ui.field("apply").click();
         assertThat(page.getByTestId("relocation-input-invoice")).isVisible();
-        assertThat(page.getByTestId("relocation-input-invoice-date")).hasValue("2026-11-05");
+        assertThat(page.getByTestId("relocation-input-invoice-date")).hasText("05.11.2026");
         page.getByTestId("relocation-input-invoice-service").click();
         page.getByTestId("relocation-input-invoice-service-"+d.service).click();
         // Current date for both receipt and document; Excel's historical date is still asserted in preview.
-        page.getByTestId("relocation-input-invoice-date").fill(d.today);
+        ui.setInvoiceDate(java.time.LocalDate.parse(d.today));
         ui.attachScreenshot("TC-SIF-UI-002 — imported invoice in receive form");
         var r=page.waitForResponse(x->x.request().method().equals("POST")&&x.url().contains("/relocations/receive"),
                 ()->page.getByTestId("relocation-input-submit").click());
@@ -562,7 +564,88 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         assertThat(page.getByRole(com.microsoft.playwright.options.AriaRole.ROW).filter(new com.microsoft.playwright.Locator.FilterOptions().setHas(ui.field("row-"+entered+"-open")))).containsText("Потрібна ідентифікація");
         ui.attachScreenshot("TC-SIF-UI-007 — four statuses and attention reason");d.isolation();
     }
-    @Test @TestCaseId("TC-SIF-UI-008")
+    @Test(groups={"supplier-invoice-kits","supplier-invoice-kits-ui","supplier-invoice-plain-kit-ui"})
+    @TestCaseId("TC-SIF-UI-021")
+    @Description("AC-05. Імпорт Excel на один комплект у формі нового майна. Без шаблону, KEEP, "
+            +"модуль received=true, блок живлення received=false. Прийняти блок через надходження "
+            +"та перевірити автоматичне закриття цієї накладної після повторного відкриття.")
+    public void receivePlainKitAndCompleteInvoiceThroughUi() {
+        var ui=arrange();
+        String name=d.marker()+" комплект",serial=d.marker()+"-KIT",number=d.marker()+"-ui-equipment";
+        long category=d.category();
+        var form=new KitReceiptPage(page).importPlainKit(d.equipmentWorkbook(name,List.of(serial)),number,d.service,name,serial);
+        form.agreedParts(d.marker(),category);
+        form.screenshot("TC-SIF-UI-021 — без шаблону, одна з двох складових прийнята");
+        var response=page.waitForResponse(r->"POST".equals(r.request().method())
+                        && r.url().endsWith(ApiEndpointDefinition.EQUIPMENT_POST_RECEIPTS.getPath()),
+                ()->page.getByTestId("equipment-create-submit").click());
+        var receipt=new io.restassured.builder.ResponseBuilder().setStatusCode(response.status())
+                .setContentType("application/json").setBody(response.text()).build();
+        d.trackEquipmentReceipt(receipt);
+        Allure.addAttachment("UI receipt HTTP",Integer.toString(response.status()));
+        Allure.addAttachment("Equipment receipt","application/json",response.text(),".json");
+        org.assertj.core.api.Assertions.assertThat(response.status()).as(response.text()).isEqualTo(201);
+        var data=receipt.jsonPath();
+        org.assertj.core.api.Assertions.assertThat(data.getList("kits")).hasSize(1);
+        long invoice=data.getLong("supplierInvoiceId"),kit=data.getLong("kits[0].id");
+        org.assertj.core.api.Assertions.assertThat(data.getString("kits[0].serialNumber")).isEqualTo(serial);
+        long module=data.getLong("kits[0].outOfSpecificationEquipment[0].id");
+        assertPlainKit(invoice,kit,module,false);
+
+        ui.card(invoice);
+        var heading=page.getByRole(com.microsoft.playwright.options.AriaRole.HEADING)
+                .filter(new com.microsoft.playwright.Locator.FilterOptions().setHasText(number));
+        assertThat(heading).containsText("Внесено");
+        assertThat(ui.field("review-KIT_INCOMPLETE")).isVisible();
+        ui.attachScreenshot("TC-SIF-UI-021 — відкрита накладна, неповний комплект");
+        ui.field("source-receipt").click();
+        var line=page.getByTestId("receipt-documents-line-"+kit);
+        assertThat(line).containsText(d.marker()+"-MODULE");
+        assertThat(line).containsText("Блок живлення");
+        assertThat(line).containsText("Очікується");
+        ui.attachScreenshot("TC-SIF-UI-021 — погоджений склад до доукомплектування");
+        var accept=page.getByTestId("receipt-documents-line-"+kit+"-receive-part");
+        accept.click();
+        receiveLatePart(ui,kit,"TC-SIF-UI-021");
+        assertThat(page.getByTestId("kit-pending-part-dialog")).isHidden();
+        ui.card(invoice);
+        assertThat(heading).containsText("Закрито");
+        assertThat(ui.field("review-KIT_INCOMPLETE")).isHidden();
+        ui.attachScreenshot("TC-SIF-UI-021 — накладна автоматично закрита");
+        ui.field("source-receipt").click();
+        assertThat(line).containsText(d.marker()+"-MODULE");
+        assertThat(line).containsText(d.marker()+"-LATE");
+        assertThat(line.getByText("Прийнято",new com.microsoft.playwright.Locator.GetByTextOptions().setExact(true))).hasCount(2);
+        assertThat(accept).isHidden();
+        ui.attachScreenshot("TC-SIF-UI-021 — обидві складові прийнято до того самого комплекту");
+        assertPlainKit(invoice,kit,module,true);
+        d.isolation();
+    }
+
+    @Step("Звірити склад комплекту, початковий модуль і прив’язку накладної через GET")
+    private void assertPlainKit(long invoice,long kit,long module,boolean complete) {
+        var saved=ok(d.call(ApiEndpointDefinition.EQUIPMENT_KIT_GET_BY_ID,null,kit)).jsonPath();
+        org.assertj.core.api.Assertions.assertThat(saved.getLong("id")).isEqualTo(kit);
+        org.assertj.core.api.Assertions.assertThat(saved.getMap("specification")).isNull();
+        org.assertj.core.api.Assertions.assertThat(saved.getBoolean("complete")).isEqualTo(complete);
+        var units=saved.<Map<String,Object>>getList("outOfSpecificationEquipment");
+        org.assertj.core.api.Assertions.assertThat(units).hasSize(complete?2:1).anySatisfy(u->
+                org.assertj.core.api.Assertions.assertThat(u).containsEntry("kitItemName","Модуль")
+                        .containsEntry("serialNumber",d.marker()+"-MODULE").satisfies(m->
+                                org.assertj.core.api.Assertions.assertThat(number(m.get("id"))).isEqualTo(module)));
+        if(complete) {
+            org.assertj.core.api.Assertions.assertThat(units).anySatisfy(u->org.assertj.core.api.Assertions.assertThat(u)
+                    .containsEntry("kitItemName","Блок живлення").containsEntry("serialNumber",d.marker()+"-LATE"));
+        } else {
+            org.assertj.core.api.Assertions.assertThat(saved.getList("pendingParts.role",String.class))
+                    .containsExactly("Блок живлення");
+        }
+        var document=d.get(invoice).jsonPath();
+        org.assertj.core.api.Assertions.assertThat(document.getString("status")).isEqualTo(complete?"CLOSED":"ENTERED");
+        org.assertj.core.api.Assertions.assertThat(document.getList("lines[0].matches.equipmentId",Long.class)).containsExactly(kit);
+    }
+
+    @Test(groups={"supplier-invoice-kits","supplier-invoice-kits-ui"}) @TestCaseId("TC-SIF-UI-008")
     @Description("Реальний UI: склад комплекту в попапі надходження → пізня складова → cancel повертає до поточної дії → submit додає її до того самого комплекту й закриває накладну.")
     public void kitCompositionPopupReturnsAndLatePartClosesInvoice() {
         var ui=arrange();
@@ -588,15 +671,22 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
         ui.attachScreenshot("TC-SIF-UI-008 — frozen kit composition in receipt popup");
         var accept=dialog.locator("[data-testid$='-receive-part']");accept.click();
         assertThat(page.getByTestId("kit-pending-part-dialog")).isVisible();page.getByTestId("kit-pending-part-cancel").click();
-        assertThat(dialog).isVisible();accept.click();page.getByTestId("kit-pending-part-serial").fill(d.marker()+"-LATE");
-        ui.attachScreenshot("TC-SIF-UI-008 — late part confirmation");
+        assertThat(dialog).isVisible();accept.click();
+        receiveLatePart(ui,kitId,"TC-SIF-UI-008");
+        org.assertj.core.api.Assertions.assertThat(d.get(id).jsonPath().getString("status")).isEqualTo("CLOSED");
+        assertThat(dialog).isVisible();d.isolation();
+    }
+
+    @Step("Ввести серійний номер і підтвердити приймання пізньої складової")
+    private void receiveLatePart(SupplierInvoiceFlowPage ui,long kitId,String testId) {
+        page.getByTestId("kit-pending-part-serial").fill(d.marker()+"-LATE");
+        ui.attachScreenshot(testId+" — підтвердження приймання складової");
         var response=page.waitForResponse(r->r.request().method().equals("POST")&&r.url().contains("/pending-parts/")&&r.url().endsWith("/receive"),
                 ()->page.getByTestId("kit-pending-part-submit").click());
         Allure.addAttachment("UI late kit part response","application/json",response.text(),".json");
+        Allure.addAttachment("UI late part HTTP",Integer.toString(response.status()));
         org.assertj.core.api.Assertions.assertThat(response.status()).as(response.text()).isBetween(200,299);
         var saved=new com.google.gson.Gson().fromJson(response.text(),Map.class);d.trackKitParts(saved);
         org.assertj.core.api.Assertions.assertThat(((Number)saved.get("id")).longValue()).isEqualTo(kitId);
-        org.assertj.core.api.Assertions.assertThat(d.get(id).jsonPath().getString("status")).isEqualTo("CLOSED");
-        assertThat(dialog).isVisible();d.isolation();
     }
 }

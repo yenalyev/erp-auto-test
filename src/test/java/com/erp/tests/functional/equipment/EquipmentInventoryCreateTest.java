@@ -1,6 +1,7 @@
 package com.erp.tests.functional.equipment;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.enums.EquipmentProvider;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.EquipmentFixture;
 import com.erp.fixtures.InventoryFixture;
@@ -74,7 +75,7 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
     @Description("""
             Preconditions: Admin відкриває сесію інвентаризації обладнання на локації Owner 1.
             Client payload: POST /api/v1/equipment multipart без senderStorageId
-            (storageId + items[name, serialNumber, categoryId]).
+            (storageId + items[name, serialNumber, categoryId, provider=VOLUNTEER]).
             Очікування: HTTP 2xx, обладнання створене
             (REQ-EQU-001 AC-03 / TC-EQU-004).
             """)
@@ -90,6 +91,7 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
                         .name("erp-invopen-" + suffix)
                         .serialNumber("SN-INVOPEN-" + suffix)
                         .categoryId(categoryId)
+                        .provider(EquipmentProvider.VOLUNTEER)
                         .build()))
                 .build();
 
@@ -112,7 +114,7 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
     @Description("""
             Preconditions: Admin закриває сесію інвентаризації обладнання на локації Owner 1.
             Client payload: POST /api/v1/equipment multipart без senderStorageId
-            (storageId + items[name, serialNumber, categoryId]).
+            (storageId + items[name, serialNumber, categoryId, provider=VOLUNTEER]).
             Очікування: HTTP 400, поле senderStorageId обов'язкове, поки сесія закрита
             (REQ-EQU-001 AC-04 / TC-EQU-003).
             """)
@@ -128,6 +130,7 @@ public class EquipmentInventoryCreateTest extends BaseFunctionalTest {
                         .name("erp-nosup-" + suffix)
                         .serialNumber("SN-NOSUP-" + suffix)
                         .categoryId(categoryId)
+                        .provider(EquipmentProvider.VOLUNTEER)
                         .build()))
                 .build();
 

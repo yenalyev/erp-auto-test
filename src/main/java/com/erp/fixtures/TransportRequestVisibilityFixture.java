@@ -45,7 +45,7 @@ public class TransportRequestVisibilityFixture extends BaseFixture {
     private void bind(PlaywrightSessionProvider browser,StorageResponse location,UserRole slot) {
         var actor=users.createRestrictedOwner(browser,location);actorIds.add(actor.userId());
         var access=new AccessFixture(testContext,apiExecutor);
-        assertThat(access.roleByName(TransportRequestRoleFixture.ROLE_NAME).getPermissionKeys()).contains("logistics-request.create").doesNotContain("location.read","resource.read","inventory.read");
+        assertThat(users.transportRequestRole().getPermissionKeys()).contains("logistics-request.create").doesNotContain("location.read","resource.read","inventory.read");
         access.ensureGrants(actor.userId(),
                 List.of(TransportRequestRoleFixture.ROLE_NAME),List.of(),
                 com.erp.models.access.GrantScopeKind.ALL,null);

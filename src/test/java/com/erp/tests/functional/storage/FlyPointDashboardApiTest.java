@@ -62,7 +62,7 @@ public class FlyPointDashboardApiTest extends CrewApiTestBase {
     public void seedFlyPointStock() {
         resourceFixture.fetchSharedUnit(3);
         resourceFixture.fetchSharedResourceCategory();
-        scenario = crewFixture.prepareFlyPointScenario("fly-dash-");
+        scenario = crewFixture.prepareFlyPointDashboardScenario("fly-dash-");
         unitId = scenario.unit().getId();
         flyPointId = scenario.flyPoint().getId();
 
@@ -82,6 +82,10 @@ public class FlyPointDashboardApiTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_FLY_DASH_001)
     @Severity(SeverityLevel.CRITICAL)
     public void flyPointStocksContainsIssuedResource() {
+        var inventory = new com.erp.fixtures.InventoryFixture(testContext, apiExecutor);
+        var row = inventory.findItemIncludingZero(flyPointId, resourceId, UserRole.ADMIN);
+        assertThat(row).as("Control: issued resource on the fly point").isNotNull();
+        assertThat(row.getAmount()).as("Quantity on the fly point before dashboard query").isEqualTo(ISSUE_AMOUNT);
         Response response = crewFixture.getFlyPointStocksRaw(UserRole.ADMIN, unitId, resourceName);
         assertThat(response.statusCode())
                 .as("GET /fly-points/stocks")

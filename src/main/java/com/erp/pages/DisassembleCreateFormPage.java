@@ -81,26 +81,32 @@ public class DisassembleCreateFormPage extends BasePage {
                 () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Зберегти").setExact(true)).click());
     }
 
-    @io.qameta.allure.Step("UI: скасувати видалення у справжньому confirm")
-    public void cancelDeleteFromJournal(long id) {
-        var message = new java.util.concurrent.atomic.AtomicReference<String>();
-        page.onceDialog(dialog -> { message.set(dialog.message()); dialog.dismiss(); });
+    private Locator openDeleteDialog(long id) {
         page.getByTestId("disassemble-row-" + id + "-delete").click();
-        org.assertj.core.api.Assertions.assertThat(message.get()).contains("видалити запис про розбір");
+        Locator dialog = page.getByTestId("disassemble-delete-dialog");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dialog)
+                .containsText("видалити запис про розбір");
+        return dialog;
+    }
+
+    @io.qameta.allure.Step("UI: скасувати видалення розбору у вікні підтвердження")
+    public void cancelDeleteFromJournal(long id) {
+        var dialog = openDeleteDialog(id);
+        dialog.getByTestId("disassemble-delete-dialog-cancel").click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dialog).isHidden();
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("disassemble-row-" + id)).isVisible();
     }
 
-    @io.qameta.allure.Step("UI: підтвердити видалення розбору в confirm і перехопити DELETE")
+    @io.qameta.allure.Step("UI: підтвердити видалення розбору й перехопити DELETE")
     public Response confirmDeleteAndCapture(long id, long storageId) {
         var expected = java.net.URI.create(com.erp.api.endpoints.ApiEndpointDefinition.DISASSEMBLE_DELETE.getPath(id, storageId));
-        var message = new java.util.concurrent.atomic.AtomicReference<String>();
-        page.onceDialog(dialog -> { message.set(dialog.message()); dialog.accept(); });
+        var dialog = openDeleteDialog(id);
         var response = page.waitForResponse(r -> "DELETE".equals(r.request().method())
                         && java.net.URI.create(r.url()).getPath().endsWith(expected.getPath())
                         && expected.getRawQuery().equals(java.net.URI.create(r.url()).getRawQuery()),
                 new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
-                () -> page.getByTestId("disassemble-row-" + id + "-delete").click());
-        org.assertj.core.api.Assertions.assertThat(message.get()).contains("видалити запис про розбір");
+                () -> dialog.getByTestId("disassemble-delete-dialog-confirm").click());
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(dialog).isHidden();
         return response;
     }
 
@@ -120,21 +126,30 @@ public class DisassembleCreateFormPage extends BasePage {
                 .locator("xpath=following-sibling::input[1]").first();
     }
 
-    private Locator techMap() {
-        return page.locator("label").filter(new Locator.FilterOptions().setHasText("Тех. карта"))
-                .locator("xpath=following-sibling::select[1]").first();
+    private Locator techMapTrigger() {
+        return page.locator("button[data-testid^='disassemble-create-'][data-testid$='-tech-map']").first();
     }
 
-    public String getBatchNumber() { return input("Номер партії").inputValue(); }
-    public String getDate() { return input("Дата розбирання").inputValue(); }
+    private Locator techMap() {
+        return techMapTrigger().locator("..").locator("select");
+    }
+
+    private Locator dateTrigger() {
+        return page.locator("button[data-testid^='disassemble-create-'][data-testid$='-date']").first();
+    }
+
+    public String getDate() {
+        return java.time.LocalDate.parse(dateTrigger().innerText().trim(),
+                java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy")).toString();
+    }
 
     public DisassembleCreateFormPage fillDate(String value) {
-        input("Дата розбирання").fill(value);
+        selectCalendarDate(dateTrigger(), java.time.LocalDate.parse(value));
         return this;
     }
 
-    public DisassembleCreateFormPage fillBatchNumber(String value) {
-        input("Номер партії").fill(value);
+    public DisassembleCreateFormPage fillBatchNumber(String resourceName, String value) {
+        componentBatchInput(resourceName).fill(value);
         return this;
     }
 
@@ -163,19 +178,25 @@ public class DisassembleCreateFormPage extends BasePage {
     }
 
     public DisassembleCreateFormPage selectTechMap(long id) {
-        if (String.valueOf(id).equals(techMap().inputValue())) {
+        var trigger = techMapTrigger();
+        // The hidden native select can expose its first option while Radix still shows a placeholder.
+        if (trigger.getAttribute("data-placeholder") == null && String.valueOf(id).equals(techMap().inputValue())) {
             return this;
         }
+        trigger.click();
         page.waitForResponse(r -> r.request().method().equals("GET")
-                        && r.url().contains("/technological-maps/" + id),
-                () -> techMap().selectOption(String.valueOf(id)));
+                        && java.net.URI.create(r.url()).getPath().endsWith("/technological-maps/" + id),
+                () -> page.getByTestId(trigger.getAttribute("data-testid") + "-" + id).click());
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(techMap()).hasValue(String.valueOf(id));
         return this;
     }
 
-    public DisassembleCreateFormPage waitForBatchNumber(String value) {
-        page.waitForCondition(() -> value.equals(getBatchNumber()),
-                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
-        return this;
+    public String automaticBatch(String resourceName, long resourceId) {
+        String prefix = "Р-" + dateTrigger().innerText().trim() + "-" + resourceId + "-";
+        var field = componentBatchInput(resourceName);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(field).hasValue(
+                java.util.regex.Pattern.compile("^" + prefix.replace(".", "[.]") + "[1-9][0-9]*$"));
+        return field.inputValue();
     }
 
     public Response submitAndCapture() {

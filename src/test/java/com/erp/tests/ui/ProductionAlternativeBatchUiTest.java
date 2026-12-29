@@ -34,6 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Production")
 @Feature("Automatic batch for alternative recipes")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class ProductionAlternativeBatchUiTest extends BaseUITest {
     private ProductionAlternativeBatchFixture data;
 

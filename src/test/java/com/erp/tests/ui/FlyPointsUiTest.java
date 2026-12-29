@@ -58,6 +58,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Epic("Inventory")
 @Feature("Fly points cabinet")
 @Story("Battalion keeper fly points")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class FlyPointsUiTest extends BaseUITest {
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -145,7 +146,8 @@ public class FlyPointsUiTest extends BaseUITest {
         assertThat(flyPoints.isSidebarEntryVisible()).isTrue();
         assertThat(flyPoints.isSidebarEntryActive()).isTrue();
         assertThat(page.url()).contains("/fly-points");
-        assertThat(flyPoints.heading()).isEqualTo("Точки вильоту " + warehouse.getName());
+        assertThat(flyPoints.heading()).isEqualTo("Точки вильоту");
+        assertThat(flyPoints.locationName()).isEqualTo(warehouse.getName());
         assertThat(flyPoints.isTabVisible(FlyPointsPage.POINTS_TAB)).isTrue();
         assertThat(flyPoints.isTabVisible(FlyPointsPage.UNASSIGNED_CREWS_TAB)).isTrue();
         assertThat(flyPoints.isTabSelected(FlyPointsPage.POINTS_TAB)).isTrue();
@@ -243,8 +245,7 @@ public class FlyPointsUiTest extends BaseUITest {
                 .as("«Залишки» мають бути дефолтною вкладкою сторінки точки")
                 .isTrue();
         detail.openTab(FlyPointDetailPage.HISTORY_TAB);
-        PlaywrightAssertions.assertThat(page.getByText("Нічого не знайдено.",
-                new Page.GetByTextOptions().setExact(true))).isVisible();
+        PlaywrightAssertions.assertThat(page.getByTestId("fly-point-history-empty")).isVisible();
         detail.attachScreenshot("Історія точки без операцій");
     }
 
@@ -266,10 +267,9 @@ public class FlyPointsUiTest extends BaseUITest {
                         && pointAlpha.getId().toString().equals(query(response.url(), "parentStorageId")),
                 () -> detail.openStocks(pointAlpha.getId()));
         assertThat(stock.status()).as("Embedded stock query for the opened fly point").isEqualTo(200);
+        assertThat(detail.heading()).isEqualTo("Точка вильоту " + pointAlpha.getName());
         Locator stockTitle = page.locator("[data-slot='card-title']")
-                .filter(new Locator.FilterOptions().setHasText("Ресурси та залишки"))
-                .filter(new Locator.FilterOptions().setHas(page.getByText(pointAlpha.getName(),
-                        new Page.GetByTextOptions().setExact(true))));
+                .filter(new Locator.FilterOptions().setHasText(java.util.regex.Pattern.compile("^Залишки$")));
         PlaywrightAssertions.assertThat(stockTitle).isVisible();
     }
 

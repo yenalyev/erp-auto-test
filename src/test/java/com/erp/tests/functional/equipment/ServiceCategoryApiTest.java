@@ -40,7 +40,11 @@ public class ServiceCategoryApiTest extends BaseFunctionalTest {
         var before=f.data.equipment.read(id);var control=f.data.equipment.snapshots(List.of(other));
         ok(f.assign(category,List.of(id),UserRole.ADMIN));f.assertCategoryOnly(id,before,category);
         ok(f.rename(f.service(),category,f.name("Stock"),UserRole.ADMIN));
-        var saved=f.data.equipment.read(id);assertThat(((Map<?,?>)saved.get("serviceCategory")).get("name")).isEqualTo(f.name("Stock"));
+        var saved = f.data.equipment.read(id);
+        assertThat(saved.get("category")).as("Renamed category on the equipment").isInstanceOf(Map.class);
+        var renamed = (Map<?, ?>) saved.get("category");
+        assertThat(((Number) renamed.get("id")).longValue()).isEqualTo(category);
+        assertThat(renamed.get("name")).isEqualTo(f.name("Stock"));
         assertThat(((Number)f.category(category).get("equipmentCount")).longValue()).isEqualTo(1);
         assertThat(apiExecutor.execute(SERVICE_CATEGORY_DELETE,UserRole.ADMIN,null,f.service(),category).statusCode()).isEqualTo(204);
         assertThat(f.categories(f.service())).isEmpty();f.assertCategoryOnly(id,before,null);f.data.equipment.assertUnchanged(control);
@@ -57,13 +61,25 @@ public class ServiceCategoryApiTest extends BaseFunctionalTest {
         ok(f.assign(null,List.of(a,b,unmarked),UserRole.ADMIN));for(long id:List.of(a,b))f.assertCategoryOnly(id,before.get(id),null);f.data.equipment.assertUnchanged(control);
     }
 
+    private static void assertNoServiceCategory(Map<String, Object> equipment, long previousId) {
+        assertThat(equipment).containsKey("category");
+        // The unified category can fall back to a common ancestor after unmarking.
+        if (equipment.get("category") instanceof Map<?, ?> current) {
+            assertThat(((Number) current.get("id")).longValue()).isNotEqualTo(previousId);
+        } else {
+            assertThat(equipment.get("category")).isNull();
+        }
+    }
+
     @Test @TestCaseId("TC-EQU-SCAT-API-004")
     @Description("AC12: assign→remove service mark through full multipart snapshot→mark again; category must never reappear. Control service B and business fields unchanged.")
     public void unmarkAndRemarkNeverRestoreCategory(){
         long category=f.category("Reserve"),id=f.equipment("lifecycle",true),controlId=f.equipment("control",false);
         var control=f.data.equipment.snapshots(List.of(controlId));ok(f.assign(category,List.of(id),UserRole.ADMIN));
-        ok(f.data.editService(id,null,UserRole.ADMIN));assertThat(f.data.equipment.read(id).get("service")).isNull();assertThat(f.data.equipment.read(id).get("serviceCategory")).isNull();
-        ok(f.data.editService(id,f.service(),UserRole.ADMIN));assertThat(f.data.equipment.read(id).get("serviceCategory")).isNull();
+        ok(f.data.editService(id,null,UserRole.ADMIN));assertThat(f.data.equipment.read(id).get("service")).isNull();
+        assertNoServiceCategory(f.data.equipment.read(id), category);
+        ok(f.data.editService(id,f.service(),UserRole.ADMIN));
+        assertNoServiceCategory(f.data.equipment.read(id), category);
         assertThat(((Number)f.category(category).get("equipmentCount")).longValue()).isZero();f.data.equipment.assertUnchanged(control);
     }
 
@@ -142,7 +158,7 @@ public class ServiceCategoryApiTest extends BaseFunctionalTest {
         }
         ServiceCategoryFixture.evidence("Unmark assignment race intervals",List.of(unmark,assign));var after=f.data.equipment.read(id);ServiceCategoryFixture.evidence("Unmark assignment persisted state",after);f.data.equipment.assertUnchanged(before);
         assertThat(Math.max(unmark.start,assign.start)).isLessThan(Math.min(unmark.end,assign.end));assertThat(unmark.status).as(unmark.body).isEqualTo(200);assertThat(assign.status).as(assign.body).isIn(200,400,409);
-        assertThat(after.get("service")).isNull();assertThat(after.get("serviceCategory")).isNull();assertThat(((Number)f.category(cat).get("equipmentCount")).longValue()).isZero();
+        assertThat(after.get("service")).isNull();assertNoServiceCategory(after, cat);assertThat(((Number)f.category(cat).get("equipmentCount")).longValue()).isZero();
     }
 
     @Test @TestCaseId("TC-EQU-SCAT-API-010")

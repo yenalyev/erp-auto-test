@@ -1341,9 +1341,10 @@ public class ProductionAnalyticsUiTest extends BaseUITest {
             ProductionAnalyticsPage analytics = new ProductionAnalyticsPage(page).open();
             analytics.periodPicker().selectPreset(DateRangePickerComponent.PRESET_7_DAYS);
             analytics.openStatisticsTab();
-            var download = page.waitForDownload(() -> page.evaluate("""
-                    () => {
-                      const button = document.querySelector('[data-testid="production-analytics-export-excel"]');
+            var export = page.getByTestId("production-analytics-export-excel");
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(export).isEnabled();
+            var download = page.waitForDownload(() -> export.evaluate("""
+                    button => {
                       button.click();
                       setTimeout(() => button.click(), 100);
                     }

@@ -33,9 +33,9 @@ public class ProductionPage extends BasePage {
     private static final String CATEGORY_LABEL_TEXT = "Категорія";
     private static final String CATEGORY_FILTER_TEST_ID = "production-category-filter";
     private static final String WORK_TYPE_LABEL_TEXT = "Тип робіт";
-    private static final String PRODUCT_INPUT_SELECTOR = "input[placeholder='Пошук...']";
-    private static final String CLEAR_BUTTON_TEXT = "Очистити";
-    private static final String EMPTY_STATE_TEXT = "Нічого не знайдено";
+    private static final String PRODUCT_INPUT_SELECTOR = "input[data-testid='production-filter-product']";
+    private static final String CLEAR_BUTTON_TEXT = "Скинути фільтри";
+    private static final String EMPTY_STATE_ID = "production-empty";
     private static final String LOADING_TEXT = "Завантаження...";
     private static final String PRODUCTION_TABLE_WRAPPER_SELECTOR =
             "div.rounded-\\[6px\\].border.border-gray-200.bg-white, "
@@ -169,11 +169,11 @@ public class ProductionPage extends BasePage {
     }
 
     public boolean isCategoryFilterVisible() {
-        return isFilterLabelVisible(CATEGORY_LABEL_TEXT);
+        return page.getByTestId("production-category-filter").isVisible();
     }
 
     public boolean isWorkTypeFilterVisible() {
-        return isFilterLabelVisible(WORK_TYPE_LABEL_TEXT);
+        return page.getByTestId("production-filter-type").isVisible();
     }
 
     /** True when the «Період» DateRangePicker trigger is visible (replaces dual «З»/«По» inputs). */
@@ -204,7 +204,7 @@ public class ProductionPage extends BasePage {
 
     /** True when the journal shows the empty-state message instead of data rows. */
     public boolean isEmptyStateVisible() {
-        Locator emptyState = productionTableWrapper().getByText(EMPTY_STATE_TEXT);
+        Locator emptyState = productionTableWrapper().getByTestId(EMPTY_STATE_ID);
         return emptyState.count() > 0 && emptyState.isVisible();
     }
 

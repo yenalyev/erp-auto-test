@@ -1,5 +1,7 @@
 param([string]$BackendRepo=(Join-Path $PSScriptRoot '../../tk'),[string]$Revision='forgejo/develop')
 $ErrorActionPreference='Stop'
+# A Java child process on Windows can otherwise decode UTF-8 git blobs using the OEM code page.
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $migration=git -C $BackendRepo show "${Revision}:src/main/resources/db/migration/V268__equipment_responsible_person.sql"
 if($LASTEXITCODE -ne 0){throw 'Cannot read unmodified V268'}
 $fixture=@'
@@ -44,12 +46,12 @@ $savedEncoding=$OutputEncoding
 try {
  $OutputEncoding=[Text.UTF8Encoding]::new($false)
  @($fixture;'BEGIN;';$migration;'COMMIT;';$assert;'BEGIN;';$migration;'COMMIT;';$assert;$independence;$assert) |
- docker run --rm --network none --pull never -i postgres:17.0 bash -euc '
+ docker run --rm --network none --pull never -i postgres:17.0 bash -euc ('
  install -o postgres -g postgres -d /tmp/responsibility-pg
  gosu postgres initdb -D /tmp/responsibility-pg --no-locale --encoding=UTF8 --auth=trust >/dev/null
  gosu postgres pg_ctl -D /tmp/responsibility-pg -o "-k /tmp -c listen_addresses=" -l /tmp/responsibility-pg.log -w start >/dev/null
  psql -h /tmp -U postgres -X -v ON_ERROR_STOP=1
- '
+ '.Replace("`r", ""))
  $code=$LASTEXITCODE
 } finally {$OutputEncoding=$savedEncoding}
 exit $code

@@ -69,6 +69,12 @@ public class InvoiceImportFixture {
     }
 
     private StorageResponse location(StorageResponse value) { locationIds.add(value.getId()); return value; }
+    public long createInvoiceService() {
+        return location(storages.createStorage(com.erp.data.factories.storage.StorageDataFactory
+                .childStorage(control.getParent().getId(), "invoice-import-issuing-service")
+                .features(Set.of(LocationFeature.SERVICE, LocationFeature.RELOCATIONS)).build())).getId();
+    }
+
     @Step("Create another isolated supplier under the scenario parent, tracked for cleanup")
     public StorageResponse createSupplier() {
         return location(storages.createExternalChildStorage(control.getParent().getId(), "invoice-import-other-supplier"));

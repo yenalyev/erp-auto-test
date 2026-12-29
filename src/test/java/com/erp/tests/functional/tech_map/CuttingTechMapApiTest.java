@@ -44,7 +44,7 @@ public class CuttingTechMapApiTest extends BaseFunctionalTest {
         var request = cuttingRequest();
         var created = data.create(request);
         assertRecipe(read(created.getId()), 3);
-        var update = request.toBuilder().output(List.of(new ResourceUsageRequest(data.first.getId(), 2.0),
+        var update = request.toBuilder().saveMode("MINOR").output(List.of(new ResourceUsageRequest(data.first.getId(), 2.0),
                 new ResourceUsageRequest(data.second.getId(), 4.0))).build();
         var response = data.maps.updateTechMap(UserRole.ADMIN, created.getId(), update);
         data.trackMap(response);

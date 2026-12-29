@@ -19,7 +19,7 @@ public class FlyPointsPage extends BasePage {
     public static final String POINTS_TAB = "Точки вильоту";
     public static final String UNASSIGNED_CREWS_TAB = "Екіпажі без точок";
     public static final String ACTIVE_STATUS = "Активні";
-    public static final String ALL_STATUSES = "Всі";
+    public static final String ALL_STATUSES = "Усі";
     public static final String NAME_ASC = "Назва (А → Я)";
     public static final String NAME_DESC = "Назва (Я → А)";
 
@@ -62,6 +62,10 @@ public class FlyPointsPage extends BasePage {
         return page.locator("h1").first().innerText().trim();
     }
 
+    public String locationName() {
+        return page.locator("h1 + div").innerText().trim();
+    }
+
     public boolean isSidebarEntryVisible() {
         return new AppSidebarPage(page).isNavItemVisible(AppSidebarPage.TAB_FLY_POINTS);
     }
@@ -88,11 +92,11 @@ public class FlyPointsPage extends BasePage {
     }
 
     public String selectedStatus() {
-        return page.locator(STATUS_TRIGGER).innerText().trim();
+        return page.locator(STATUS_TRIGGER).locator("[data-slot='select-value']").innerText().trim();
     }
 
     public String selectedSort() {
-        return page.locator(SORT_TRIGGER).innerText().trim();
+        return page.locator(SORT_TRIGGER).locator("[data-slot='select-value']").innerText().trim();
     }
 
     public FlyPointsPage search(String value) {
@@ -160,6 +164,20 @@ public class FlyPointsPage extends BasePage {
                 .toList();
     }
 
+    public UnitManagementPage openCrewStocks(long id) {
+        crewCard(id).click();
+        page.waitForURL(url -> java.net.URI.create(url).getPath().equals(PATH + "/crews/" + id));
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(tab(FlyPointDetailPage.STOCKS_TAB))
+                .hasAttribute("aria-selected", "true");
+        return new UnitManagementPage(page).waitForInventoryTableSettled();
+    }
+
+    public void expectCrewCard(long id, boolean visible) {
+        var card = com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(crewCard(id));
+        if (visible) card.isVisible();
+        else card.hasCount(0);
+    }
+
     public FlyPointDetailPage openPoint(long id) {
         pointCard(id).click();
         page.waitForURL(url -> url.contains(PATH + "/" + id),
@@ -220,8 +238,16 @@ public class FlyPointsPage extends BasePage {
     private void ensureAppShell() {
         AppSidebarPage sidebar = new AppSidebarPage(page);
         if (!sidebar.isSidebarVisible()) {
-            navigateTo(ConfigProvider.getBaseUrl(), "Home");
-            page.waitForLoadState(LoadState.DOMCONTENTLOADED);
+            // StorageContext applies inherited CREWS access and the saved workspace when
+            // the units tree arrives. Clicking during that transition can redirect home.
+            var tree = page.waitForResponse(
+                    response -> "GET".equals(response.request().method())
+                            && response.url().contains("/storages/names/my-units?")
+                            && response.url().contains("view=tree"),
+                    () -> navigateTo(ConfigProvider.getBaseUrl(), "Home"));
+            if (!tree.ok()) throw new AssertionError("Loading workspace tree failed: HTTP " + tree.status());
+            tree.finished();
+            page.waitForURL(url -> !"/".equals(java.net.URI.create(url).getPath()));
             sidebar.waitForSidebarLoaded();
         }
     }

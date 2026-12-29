@@ -2,6 +2,7 @@ package com.erp.tests.functional.equipment;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.enums.StorageRelation;
+import com.erp.enums.EquipmentProvider;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.EquipmentFixture;
 import com.erp.fixtures.RelocationFixture;
@@ -110,6 +111,7 @@ public class EquipmentSelectorContractTest extends StorageApiTestBase {
                         .inventoryNumber("INV-BAD-" + suffix)
                         .serialNumber("SN-BAD-" + suffix)
                         .categoryId(categoryId)
+                        .provider(EquipmentProvider.VOLUNTEER)
                         .build()))
                 .build();
 

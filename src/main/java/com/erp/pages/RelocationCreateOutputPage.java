@@ -174,7 +174,7 @@ public class RelocationCreateOutputPage extends BasePage {
     }
 
     public RelocationCreateOutputPage fillDate(String isoDate) {
-        page.locator("form input[type='date']").fill(isoDate);
+        selectCalendarDate(page.getByTestId("relocation-output-date"), java.time.LocalDate.parse(isoDate));
         return this;
     }
 
@@ -441,24 +441,11 @@ public class RelocationCreateOutputPage extends BasePage {
         return page.getByPlaceholder(RECIPIENT_PLACEHOLDER);
     }
 
-    private Locator invoicePartiesSection() {
-        return page.locator("div.rounded-lg.border")
-                .filter(new Locator.FilterOptions().setHasText("Дані для накладної"));
-    }
-
     private Locator issuerNameInput() {
-        return invoicePartiesSection()
-                .locator("label[data-slot='label'][data-required='true']")
-                .filter(new Locator.FilterOptions().setHasText("Видав"))
-                .locator("..")
-                .locator("input[data-slot='input']");
+        return page.locator("input[name='sendingPersonName']");
     }
 
     private Locator issuerRankInput() {
-        return invoicePartiesSection()
-                .locator("label[data-slot='label']")
-                .filter(new Locator.FilterOptions().setHasText("Звання (хто видав)"))
-                .locator("..")
-                .locator("input[data-slot='input']");
+        return page.locator("input[name='sendingPersonRank']");
     }
 }

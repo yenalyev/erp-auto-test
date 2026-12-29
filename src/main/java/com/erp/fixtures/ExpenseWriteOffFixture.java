@@ -1,5 +1,7 @@
 package com.erp.fixtures;
 
+import com.erp.utils.config.ConfigProvider;
+
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.storage.StorageDataFactory;
@@ -40,7 +42,8 @@ public class ExpenseWriteOffFixture {
     public void prepare() { prepare(false); }
 
     public void prepare(boolean expenseControl) {
-        assertThat(System.getProperty("env","dev")).isEqualTo("dev");
+        assertThat("dev".equals(System.getProperty("env", "dev")) || ConfigProvider.isIsolatedLocalWorker())
+                .as("Fixture requires dev or an isolated local worker").isTrue();
         resources.fetchSharedUnit(1); resources.fetchSharedResourceCategory();
         a=location("a",true,false); b=location("control",expenseControl,false); external=location("supplier",false,true);
         raw=resources.createUniqueResource(marker+"-raw");catalog.add(raw);manifest();

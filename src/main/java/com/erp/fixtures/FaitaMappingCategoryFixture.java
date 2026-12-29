@@ -16,6 +16,7 @@ public class FaitaMappingCategoryFixture implements AutoCloseable {
     public final String marker = "fmap-cat-" + UUID.randomUUID().toString().substring(0, 8);
     public final Map<String, ResourceCategoryResponse> categories = new LinkedHashMap<>();
     public final Map<String, ResourceResponse> resources = new LinkedHashMap<>();
+    private final Map<Long, ResourceCategoryResponse> byId = new HashMap<>();
     private final ResourceFixture catalog;
     private final ApiExecutor executor;
 
@@ -29,6 +30,7 @@ public class FaitaMappingCategoryFixture implements AutoCloseable {
         var response = executor.execute(ApiEndpointDefinition.RESOURCE_CATEGORY_GET_ALL, UserRole.ADMIN);
         assertThat(response.statusCode()).isEqualTo(200);
         var all = DatabaseIntegrityValidator.extractList(response, ResourceCategoryResponse.class);
+        all.forEach(category -> byId.put(category.getId(), category));
         var unitsResponse = executor.execute(ApiEndpointDefinition.MEASUREMENT_UNIT_GET_ALL, UserRole.ADMIN);
         assertThat(unitsResponse.statusCode()).isEqualTo(200);
         var units = DatabaseIntegrityValidator.extractList(unitsResponse, MeasurementUnitResponse.class);
@@ -42,6 +44,34 @@ public class FaitaMappingCategoryFixture implements AutoCloseable {
             resources.put(name, resource);
         }
         Allure.addAttachment("Owned catalog IDs", resources.toString());
+    }
+
+    @Step("Звірити початковий вибір категорій із налаштуваннями {group}")
+    public List<String> configuredChips(String group) throws java.io.IOException {
+        var response = executor.execute(ApiEndpointDefinition.APP_CONFIG_GET_ALL, UserRole.ADMIN);
+        assertThat(response.statusCode()).isEqualTo(200);
+        var entries = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.asByteArray());
+        Set<Long> ids = new LinkedHashSet<>();
+        for (var entry : entries) {
+            if (!"unit_analytics_categories".equals(entry.path("name").asText())) continue;
+            for (var option : entry.path("value")) {
+                if (!group.equals(option.path("name").asText())) continue;
+                for (var value : option.path("values")) ids.add(value.asLong());
+            }
+        }
+        assertThat(ids).isNotEmpty();
+        assertThat(byId.keySet()).containsAll(ids);
+        return ids.stream().map(byId::get).filter(category -> {
+            // A selected ancestor represents its selected descendants in the collapsed picker.
+            var parent = category.getParent();
+            Set<Long> seen = new HashSet<>();
+            while (parent != null && seen.add(parent.getId())) {
+                if (ids.contains(parent.getId())) return false;
+                var ancestor = byId.get(parent.getId());
+                parent = ancestor == null ? null : ancestor.getParent();
+            }
+            return true;
+        }).map(ResourceCategoryResponse::getName).toList();
     }
 
     @Step("Повторним GET перевірити незмінність ресурсів після фільтрування")

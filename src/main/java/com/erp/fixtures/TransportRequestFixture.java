@@ -114,7 +114,14 @@ public class TransportRequestFixture extends BaseFixture {
         actorIds.add(a.userId());
         var access=new AccessFixture(testContext,apiExecutor);
         if(manager) access.ensureGrants(a.userId(),List.of(),List.of("logistics-request.manage"),GrantScopeKind.ALL,null);
-        else access.ensureGrants(a.userId(),List.of(UserFixture.BUSINESS_UNIT_OWNER_ROLE_NAME),List.of(),GrantScopeKind.LOCATION,from.getId());
+        else {
+            access.ensureGrants(a.userId(),List.of(UserFixture.BUSINESS_UNIT_OWNER_ROLE_NAME),List.of(),GrantScopeKind.LOCATION,from.getId());
+            // AC-21/22: owning the departure location does not grant request creation.
+            var transportRole = users.transportRequestRole();
+            assertThat(transportRole.getPermissionKeys()).contains("logistics-request.create");
+            access.ensureGrants(a.userId(), List.of(transportRole.getName()),
+                    List.of(), GrantScopeKind.ALL, null);
+        }
         roles.add(slot);apiExecutor.setSessionForRole(slot,a.username(),a.password());apiExecutor.sessionCookies(slot);
         return slot;
     }

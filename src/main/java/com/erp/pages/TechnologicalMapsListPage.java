@@ -25,14 +25,14 @@ public class TechnologicalMapsListPage extends BasePage {
 
     public static final String PATH = "/technological-maps";
 
-    private static final String PAGE_TITLE = "Перегляд тех. карт";
+    private static final String PAGE_TITLE = "Техкарти";
     private static final String CALCULATOR_BUTTON = "Калькулятор розхідників";
     private static final String ALL_LOCATIONS_TOOLTIP = "Оберіть конкретну локацію для виконання дії";
-    private static final String PRODUCT_PLACEHOLDER = "Введіть назву продукту...";
-    private static final String NAME_PLACEHOLDER = "Введіть назву техкарти...";
-    private static final String INGREDIENT_PLACEHOLDER = "Введіть назву сировини...";
+    private static final String PRODUCT_FILTER_ID = "technological-maps-filter-product";
+    private static final String NAME_FILTER_ID = "technological-maps-filter-name";
+    private static final String INGREDIENT_FILTER_ID = "technological-maps-filter-ingredient";
     private static final String LOADING_TEXT = "Завантаження...";
-    private static final String EMPTY_TEXT = "Немає даних";
+    private static final String EMPTY_ID = "technological-maps-empty";
     private static final String NOTES_COLUMN_HEADER = "Примітки";
     private static final String NOTES_EDIT_BUTTON_LABEL = "Редагувати примітки";
     private static final String NOTES_DIALOG_PLACEHOLDER = "Введіть примітки...";
@@ -117,7 +117,7 @@ public class TechnologicalMapsListPage extends BasePage {
                 .waitFor(new Locator.WaitForOptions()
                         .setState(WaitForSelectorState.VISIBLE)
                         .setTimeout(uiTimeoutMs()));
-        page.getByPlaceholder(PRODUCT_PLACEHOLDER)
+        page.getByTestId(PRODUCT_FILTER_ID)
                 .waitFor(new Locator.WaitForOptions()
                         .setState(WaitForSelectorState.VISIBLE)
                         .setTimeout(uiTimeoutMs()));
@@ -159,12 +159,12 @@ public class TechnologicalMapsListPage extends BasePage {
 
     public TechnologicalMapsListPage archiveTechMap(long id) {
         page.getByTestId("technological-map-row-" + id + "-menu").click();
-        page.onceDialog(com.microsoft.playwright.Dialog::accept);
+        page.getByTestId("technological-map-row-" + id + "-archive").click();
         String path = ApiEndpointDefinition.TECH_MAP_DEACTIVATE.getPath().split("\\?")[0]
                 .replace("{id}", Long.toString(id));
         var response = page.waitForResponse(r -> "DELETE".equals(r.request().method())
                         && java.net.URI.create(r.url()).getPath().endsWith(path),
-                () -> page.getByTestId("technological-map-row-" + id + "-archive").click());
+                () -> page.getByTestId("technological-maps-deactivate-dialog-confirm").click());
         org.assertj.core.api.Assertions.assertThat(response.status()).as(response.text()).isIn(200, 204);
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
                 page.getByTestId("technological-map-row-" + id)).hasCount(0);
@@ -190,7 +190,7 @@ public class TechnologicalMapsListPage extends BasePage {
     }
 
     public TechnologicalMapsListPage filterByName(String nameTerm) {
-        runSearchFilterAction(() -> page.getByPlaceholder(NAME_PLACEHOLDER).fill(nameTerm));
+        runSearchFilterAction(() -> page.getByTestId(NAME_FILTER_ID).fill(nameTerm));
         return this;
     }
 
@@ -325,7 +325,7 @@ public class TechnologicalMapsListPage extends BasePage {
     }
 
     public boolean isEmptyStateVisible() {
-        Locator empty = page.getByText(EMPTY_TEXT);
+        Locator empty = page.getByTestId(EMPTY_ID);
         return empty.count() > 0 && empty.first().isVisible();
     }
 
@@ -335,7 +335,7 @@ public class TechnologicalMapsListPage extends BasePage {
             if (loading.count() > 0 && loading.first().isVisible()) {
                 return false;
             }
-            Locator empty = page.getByText(EMPTY_TEXT);
+            Locator empty = page.getByTestId(EMPTY_ID);
             if (empty.count() > 0 && empty.first().isVisible()) {
                 return true;
             }
@@ -550,10 +550,10 @@ public class TechnologicalMapsListPage extends BasePage {
     }
 
     private Locator productSearchInput() {
-        return page.getByPlaceholder(PRODUCT_PLACEHOLDER);
+        return page.getByTestId(PRODUCT_FILTER_ID);
     }
 
     private Locator ingredientSearchInput() {
-        return page.getByPlaceholder(INGREDIENT_PLACEHOLDER);
+        return page.getByTestId(INGREDIENT_FILTER_ID);
     }
 }

@@ -45,6 +45,11 @@ public class StorageAlertsPage extends BasePage {
                 new Page.GetByRoleOptions().setLevel(1)).innerText();
     }
 
+    public String locationName() {
+        return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setLevel(1))
+                .locator("+ div").innerText().trim();
+    }
+
     public StorageAlertsPage setThreshold(String resourceName, double limit) {
         resourceBlock(resourceName).locator("input[type='number']").fill(stripTrailingZero(limit));
         return this;

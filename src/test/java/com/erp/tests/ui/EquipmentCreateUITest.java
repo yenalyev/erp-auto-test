@@ -115,8 +115,10 @@ public class EquipmentCreateUITest extends BaseUITest {
                     .openForStorage(storageId)
                     .ensureSupplier(supplierName)
                     .fillItem(0, nameA, categoryName)
+                    .selectProvider(0, "МОУ")
                     .addAnotherItem()
-                    .fillItem(1, nameB, categoryName);
+                    .fillItem(1, nameB, categoryName)
+                    .selectProvider(1, "МОУ");
 
             assertThat(createPage.positionCount())
                     .as("Лічильник позицій має показувати 2")
@@ -127,12 +129,16 @@ public class EquipmentCreateUITest extends BaseUITest {
             hint.expand();
             hint.collapse();
             com.microsoft.playwright.Response createdResponse = page.waitForResponse(
-                    r -> r.url().matches(".*/api/v1/equipment(?:\\?.*)?$")
-                            && "POST".equals(r.request().method()) && r.ok(),
+                    r -> java.net.URI.create(r.url()).getPath().endsWith("/api/v1/equipment/receipts")
+                            && "POST".equals(r.request().method()),
                     () -> createPage.submitAll(2));
             Allure.addAttachment("UI equipment create response", "application/json", createdResponse.text());
-            createdEquipment = new com.fasterxml.jackson.databind.ObjectMapper().readValue(
-                    createdResponse.body(), new com.fasterxml.jackson.core.type.TypeReference<List<EquipmentResponse>>() {});
+            assertThat(createdResponse.status()).isBetween(200, 299);
+            var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            var receipt = mapper.readTree(createdResponse.body());
+            createdEquipment = mapper.convertValue(receipt.required("equipments"),
+                    new com.fasterxml.jackson.core.type.TypeReference<List<EquipmentResponse>>() {});
+            assertThat(receipt.required("kits").size()).isZero();
             assertThat(createdEquipment).hasSize(2);
             for (var item : createdEquipment) {
                 assertThat(item.getStorage().getId()).as("UI must create on the isolated location").isEqualTo(storageId);

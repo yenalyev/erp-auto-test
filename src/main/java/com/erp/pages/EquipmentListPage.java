@@ -24,7 +24,7 @@ public class EquipmentListPage extends BasePage {
     private static final String PAGE_TITLE = "Майно";
     private static final String SEARCH_PLACEHOLDER = "Пошук за назвою, інв.№, S/N";
     private static final String ALL_EMPLOYEES_OPTION_PATTERN = "[УВ]сі співробітники";
-    private static final String TABLE_CONTAINER_SELECTOR = "[data-slot='table-container']";
+    private static final String TABLE_CONTAINER_SELECTOR = "table:has(> tbody[data-slot='table-body'])";
     private static final String LOADING_TEXT = "Завантаження...";
 
     public EquipmentListPage(Page page) {
@@ -87,7 +87,7 @@ public class EquipmentListPage extends BasePage {
             if (loading.count() > 0 && loading.isVisible()) {
                 return false;
             }
-            return tableContainer().count() > 0;
+            return tableContainer().isVisible() || page.getByTestId("equipment-empty").isVisible();
         }, new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;
     }

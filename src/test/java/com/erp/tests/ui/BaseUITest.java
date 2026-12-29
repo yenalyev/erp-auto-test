@@ -15,6 +15,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 
+import java.net.URI;
 import java.util.Map;
 
 /**
@@ -130,10 +131,12 @@ public abstract class BaseUITest extends BaseTest {
      * page navigations are already authenticated (skips the login form).
      */
     protected void injectSessionCookies(Map<String, String> cookies, String domain) {
+        // Some callers supply the frontend authority (localhost:5173). Cookies use the host only.
+        String host = domain.replaceFirst(":\\d+$", "");
         for (Map.Entry<String, String> entry : cookies.entrySet()) {
             browserContext.addCookies(java.util.List.of(
                     new com.microsoft.playwright.options.Cookie(entry.getKey(), entry.getValue())
-                            .setDomain(domain)
+                            .setDomain(host)
                             .setPath("/")
             ));
         }
@@ -149,9 +152,7 @@ public abstract class BaseUITest extends BaseTest {
 
     /** Cookie domain of the frontend under test, for {@link #injectSessionCookies}. */
     protected String sessionCookieDomain() {
-        return ConfigProvider.getBaseUrl()
-                .replaceFirst("https?://", "")
-                .split("/")[0];
+        return URI.create(ConfigProvider.getBaseUrl()).getHost();
     }
 
     /**

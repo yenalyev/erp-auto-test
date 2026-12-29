@@ -24,12 +24,10 @@ public class DefectsPage extends BasePage {
     private static final String HEADING_TEXT = "Брак";
     private static final String CREATE_BUTTON_TEXT = "Додати запис";
     private static final String LOADING_TEXT = "Завантаження...";
-    private static final String EMPTY_STATE_TEXT = "Записів не знайдено";
+    private static final String EMPTY_STATE_ID = "defects-empty";
     private static final String WRITE_OFF_DIALOG_TITLE = "Списати брак";
     private static final String WRITE_OFF_SAVE_BUTTON = "Зберегти";
     private static final String WRITE_OFF_CANCEL_BUTTON = "Скасувати";
-    private static final String WRITE_OFF_FILTER_LABEL = "Списання";
-    private static final String RESOURCE_SEARCH_PLACEHOLDER = "Назва ресурсу...";
     private static final String AMOUNT_HEADER = "Брак";
     private static final String WRITE_OFF_HEADER = "Списано";
     private static final String LOCATION_HEADER = "Локація";
@@ -41,7 +39,7 @@ public class DefectsPage extends BasePage {
     public static final String DELETE_BLOCKED_BY_WRITE_OFF = "Дія недоступна для дефекту зі списаннями";
 
     /** Filter option: no write-off filter ({@code isWriteOff} omitted). */
-    public static final String WRITE_OFF_FILTER_ALL = "Всі";
+    public static final String WRITE_OFF_FILTER_ALL = "Усі";
     /** Filter option: only fully written-off records ({@code amount = 0}). */
     public static final String WRITE_OFF_FILTER_WRITTEN = "Списано";
     /** Filter option: only not fully written-off records ({@code amount > 0}). */
@@ -120,7 +118,7 @@ public class DefectsPage extends BasePage {
     }
 
     public boolean isEmptyStateVisible() {
-        Locator empty = page.getByText(EMPTY_STATE_TEXT);
+        Locator empty = page.getByTestId(EMPTY_STATE_ID);
         return empty.count() > 0 && empty.isVisible();
     }
 
@@ -168,11 +166,11 @@ public class DefectsPage extends BasePage {
 
     /** Current value shown on the «Списання» select trigger. */
     public String getWriteOffFilterValue() {
-        return writeOffFilterTrigger().innerText().trim();
+        return writeOffFilterTrigger().locator("[data-slot='select-value']").innerText().trim();
     }
 
     /**
-     * Selects an option on the «Списання» filter (Всі / Списано / Не списано)
+     * Selects an option on the «Списання» filter (Усі / Списано / Не списано)
      * and waits for the list to reload. No-op if the option is already selected.
      */
     public DefectsPage selectWriteOffFilter(String optionLabel) {
@@ -194,7 +192,7 @@ public class DefectsPage extends BasePage {
      */
     public DefectsPage searchByResource(String resourceName) {
         waitForDefectsReload(() -> {
-            page.getByPlaceholder(RESOURCE_SEARCH_PLACEHOLDER).fill(resourceName);
+            page.getByTestId("defects-filter-resource").fill(resourceName);
             page.waitForTimeout(400);
         });
         waitForDataSettled();
@@ -333,10 +331,7 @@ public class DefectsPage extends BasePage {
     // -------------------------------------------------------------------
 
     private Locator writeOffFilterTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(WRITE_OFF_FILTER_LABEL))
-                .locator("xpath=following::button[@role='combobox'][1]")
-                .first();
+        return page.getByTestId("defects-filter-write-off");
     }
 
     private void waitForDefectsReload(Runnable action) {

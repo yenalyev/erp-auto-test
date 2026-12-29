@@ -92,7 +92,7 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
                 var all = scoped(tab);
                 all.dates(data.today.minusDays(7), data.today);
                 openEditor(tab, record.getId());
-                page.locator("input[type='date']").first().fill(data.today.toString());
+                setDate(tab, data.today);
                 submit(record.getId());
                 assertThat(data.saved(tab, record.getId()).getDate()).isEqualTo(data.today);
             }
@@ -121,6 +121,11 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
         return journal;
     }
 
+    private void setDate(String tab, java.time.LocalDate date) {
+        if (tab.equals("sent")) new RelocationCreateOutputPage(page).fillDate(date.toString());
+        else new RelocationCreateInputPage(page).fillDate(date.toString());
+    }
+
     private void editAndAssert(String tab, Long id, RelocationSupplierFiltersPage journal, boolean changeDate) {
         // Export observes the active query independently of cached table data and proves the initial fixture selection.
         final Response[] before = new Response[1];
@@ -134,7 +139,7 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
         waitForFilteredTable(filterParameters(query), id);
         openEditor(tab, id);
         page.locator("#description").fill(note);
-        if (changeDate) page.locator("input[type='date']").first().fill(data.today.minusDays(1).toString());
+        if (changeDate) setDate(tab, data.today.minusDays(1));
         lists.clear();
         submit(id);
         page.getByRole(AriaRole.TABPANEL).waitFor();
@@ -152,6 +157,8 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
         if (changeDate) wanted.remove(id);
         List<Long> renderedIds = responseIds(returned);
         var panel = page.getByRole(AriaRole.TABPANEL);
+        var result = wanted.isEmpty() ? page.getByTestId("relocation-list-empty") : panel.locator("tbody");
+        result.waitFor();
         var updatedRow = panel.locator("tbody tr").filter(new Locator.FilterOptions().setHasText(note));
         page.waitForCondition(() -> updatedRow.count() == (changeDate ? 0 : 1),
                 new Page.WaitForConditionOptions().setTimeout(5_000));
@@ -161,7 +168,7 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
                 + "control.getClientRects().length).map(control => control.dataset.testid.split('-')[2]))]"))
                 .stream().map(String::valueOf).toList();
         var actualControls = controls(journal);
-        var tableText = panel.locator("tbody").innerText();
+        var tableText = result.innerText();
         attachScreenshot("Return after edit — " + tab);
         Allure.addAttachment("Filter snapshot and returned query", "before=" + query + "\nafter=" + returnedQuery
                 + "\ncontrolsBefore=" + controls + "\ncontrolsAfter=" + actualControls + "\nreturnedTable=" + tableText);
@@ -230,7 +237,7 @@ public class RelocationEditReturnFiltersUiTest extends BaseUITest {
     }
     private Map<String, String> controls(RelocationFiltersPage journal) {
         Map<String, String> result = new LinkedHashMap<>();
-        for (String label : List.of("Тип", "Від кого", "Кому", "Категорія", "Виріб", "Постачальник", "Обладнання", "Дата відправки", "Статус"))
+        for (String label : List.of("Тип", "Від кого", "Кому", "Категорія", "Виріб", "Постачальник", "Майно", "Дата відправки", "Статус"))
             if (journal.hasField(label)) result.put(label, journal.field(label).innerText().replaceAll("\\s+", " ").trim());
         result.put("activeType", journal.field("Тип").locator("[data-state='on']").innerText().trim());
         return result;

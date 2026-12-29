@@ -120,7 +120,7 @@ public class PlanAnalyticsPage extends BasePage {
     }
 
     public PlanAnalyticsPage nextTablePage() {
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Наступна").setExact(true)).click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Наступна сторінка").setExact(true)).click();
         return this;
     }
 

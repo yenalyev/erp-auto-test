@@ -13,7 +13,7 @@ import io.qameta.allure.Story;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 @Epic("Relocation")
 @Feature("Issue date")
@@ -44,14 +44,14 @@ public class RelocationFutureDateUiTest extends BaseUITest {
                 "/relocation/create-output-fly-point"
         }) {
             page.navigate(ConfigProvider.getBaseUrl() + path);
-            Locator date = page.locator("input[type='date']").first();
-            date.waitFor();
-            assertThat(date.getAttribute("max"))
-                    .as("Поточний день Києва у формі %s", path)
-                    .isEqualTo("2026-10-12");
-            assertThat((Boolean) date.evaluate("element => { element.value = '2026-10-13'; return element.validity.rangeOverflow; }"))
-                    .as("Майбутня дата недоступна у формі %s", path)
-                    .isTrue();
+            String form = path.substring(path.lastIndexOf("create-") + "create-".length());
+            Locator date = page.getByTestId("relocation-" + form + "-date");
+            assertThat(date).hasText("12.10.2026");
+            date.click();
+            Locator calendar = page.locator("[data-slot='calendar']:visible");
+            assertThat(calendar.locator("button[data-day='12.10.2026']")).isEnabled();
+            assertThat(calendar.locator("button[data-day='13.10.2026']")).isDisabled();
+            page.keyboard().press("Escape");
         }
     }
 }

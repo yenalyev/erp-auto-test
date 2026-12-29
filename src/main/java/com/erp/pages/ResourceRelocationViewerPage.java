@@ -24,7 +24,7 @@ import java.util.Map;
 public class ResourceRelocationViewerPage extends BasePage {
 
     private static final String PATH = "/resources-viewer/relocation";
-    private static final String PAGE_TITLE = "Журнал переміщень ресурсів";
+    private static final String PAGE_TITLE = "Відстеження ресурсів";
     private static final String CATEGORY_LABEL = "Категорії";
     private static final String RECEIVER_FILTER_LABEL = "Отримувачі";
     private static final String RESOURCE_FILTER_LABEL = "Ресурси для відстеження";
@@ -128,7 +128,7 @@ public class ResourceRelocationViewerPage extends BasePage {
     }
 
     public boolean isJournalAreaVisible() {
-        return page.locator("table").count() > 0 || page.getByText("Нічого не знайдено.").count() > 0;
+        return page.locator("table").count() > 0 || page.getByTestId("resource-viewer-empty").count() > 0;
     }
 
     public ResourceRelocationViewerPage clearFilters() {
@@ -162,6 +162,7 @@ public class ResourceRelocationViewerPage extends BasePage {
 
     public List<String> receiverRootNames() {
         receiverAutocompleteTrigger().click();
+        receiverTreeNode("ПМ 414").waitFor();
         List<String> names = List.of("ПМ 414", "СБС без ПМ 414", "Інші").stream()
                 .filter(name -> receiverTreeNode(name).isVisible()).toList();
         page.keyboard().press("Escape");
@@ -191,8 +192,11 @@ public class ResourceRelocationViewerPage extends BasePage {
     }
 
     private Locator receiverTreeNode(String name) {
-        return page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName(name).setExact(true));
+        // Expandable nodes also announce the disclosure action in their accessible name.
+        Locator label = page.locator("span.truncate").and(page.getByText(name,
+                new Page.GetByTextOptions().setExact(true)));
+        return page.locator("[data-radix-popper-content-wrapper] button[type='button']")
+                .filter(new Locator.FilterOptions().setHas(label));
     }
 
     public ResourceRelocationViewerPage restoreReceiverOnlyFilter(Long receiverId, String receiverName) {
@@ -413,7 +417,7 @@ public class ResourceRelocationViewerPage extends BasePage {
                 return false;
             }
             return popoverOptions().count() > 0
-                    || page.getByText("Нічого не знайдено.").isVisible();
+                    || page.getByTestId("resource-viewer-empty").isVisible();
         }, new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
     }
 

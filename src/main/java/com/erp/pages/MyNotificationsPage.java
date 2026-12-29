@@ -74,6 +74,11 @@ public class MyNotificationsPage extends BasePage {
         return this;
     }
 
+    public void removeSelectedLocation(String description, String locationName) {
+        notificationRow(description).getByText(locationName, new Locator.GetByTextOptions().setExact(true))
+                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Remove").setExact(true)).click();
+    }
+
     public boolean isLocationSelected(String description, String locationName) {
         return notificationRow(description)
                 .getByText(locationName, new Locator.GetByTextOptions().setExact(true))

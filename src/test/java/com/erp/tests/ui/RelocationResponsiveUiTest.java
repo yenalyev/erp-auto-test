@@ -37,16 +37,16 @@ public class RelocationResponsiveUiTest extends BaseUITest {
         injectWorkspaceView(UserRole.ADMIN,data.recipient.getId());
         super.testSetup();
     }
-    @DataProvider public Object[][] full() { return widths(FULL_MIN_WIDTH,1919,2048); }
-    @DataProvider public Object[][] compact() { return widths(COMPACT_MIN_WIDTH,1535,FULL_MIN_WIDTH-1); }
-    @DataProvider public Object[][] route() { return widths(ROUTE_MIN_WIDTH,1279,COMPACT_MIN_WIDTH-1); }
-    @DataProvider public Object[][] narrow() { return widths(TABLE_MIN_WIDTH,ROUTE_MIN_WIDTH-1); }
+    @DataProvider public Object[][] full() { return widths(FULL_MIN_WIDTH,1921,2048); }
+    @DataProvider public Object[][] compact() { return widths(COMPACT_MIN_WIDTH,1904,FULL_MIN_WIDTH-1); }
+    @DataProvider public Object[][] route() { return widths(ROUTE_MIN_WIDTH,1520,COMPACT_MIN_WIDTH-1); }
+    @DataProvider public Object[][] narrow() { return widths(TABLE_MIN_WIDTH,1264,ROUTE_MIN_WIDTH-1); }
     @DataProvider public Object[][] cards() { return widths(375,768,1023); }
     @DataProvider public Object[][] actions() { return widths(1920,1536,768); }
     private Object[][] widths(int... values) { return Arrays.stream(values).mapToObj(v->new Object[]{v}).toArray(Object[][]::new); }
 
     @Test(groups={"relocation-responsive","relocation-responsive-boundaries"}) @TestCaseId("TC-REL-RESP-UI-011")
-    @Description("Погоджений контракт 2026-10-28: переходи на 1024/1264/1520/1904 CSS px з відкритим sidebar; B-1/B/B+1 у двох напрямах на трьох вкладках і висотах 720/1000.")
+    @Description("Переходи на 1024/1280/1536/1920 CSS px з відкритим sidebar; B-1/B/B+1 у двох напрямах на трьох вкладках і висотах 720/1000.")
     public void exactModeSwitchWidths() throws Exception {
         var modes=List.of("cards","routeNoNotes","route","compact","full");
         var findings=new LinkedHashMap<String,Map<String,Integer>>();
@@ -77,7 +77,7 @@ public class RelocationResponsiveUiTest extends BaseUITest {
         Allure.addAttachment("Точні межі режимів","application/json",json,".json");
         assertThat(findings.get("received")).isEqualTo(findings.get("sent"));
         assertThat(findings.get("active")).isEqualTo(findings.get("sent"));
-        assertThat(findings.get("sent")).as("Погоджені користувачем точні межі")
+        assertThat(findings.get("sent")).as("Межі режимів із відкритим бічним меню")
                 .isEqualTo(Map.of("routeNoNotes",TABLE_MIN_WIDTH,"route",ROUTE_MIN_WIDTH,
                         "compact",COMPACT_MIN_WIDTH,"full",FULL_MIN_WIDTH));
     }
@@ -85,13 +85,13 @@ public class RelocationResponsiveUiTest extends BaseUITest {
     @Test(groups={"relocation-responsive","relocation-responsive-notes"},dataProvider="full") @TestCaseId("TC-REL-RESP-UI-001")
     public void fullTable(int width) { modes("001",width); }
     @Test(groups="relocation-responsive",dataProvider="compact") @TestCaseId("TC-REL-RESP-UI-002")
-    @Description("Погоджено 2026-10-28: compact на 1520–1903 px. Колишній BUG-REL-RESP-01 прийнятий зміною контракту; історичні FAIL збережені.")
+    @Description("Компактні дії на 1536–1919 px.")
     public void compactActions(int width) { modes("002",width); }
     @Test(groups="relocation-responsive",dataProvider="route") @TestCaseId("TC-REL-RESP-UI-003")
-    @Description("Погоджено 2026-10-28: Маршрут на 1264–1519 px; дата під номером, два ресурси та два рядки примітки.")
+    @Description("Маршрут на 1280–1535 px, дата під номером, два ресурси та два рядки примітки.")
     public void combinedRoute(int width) { modes("003",width); }
     @Test(groups="relocation-responsive",dataProvider="narrow") @TestCaseId("TC-REL-RESP-UI-004")
-    @Description("Погоджено 2026-10-28: Маршрут без приміток на 1024–1263 px; примітка тільки в деталях.")
+    @Description("Маршрут без приміток на 1024–1279 px, примітка тільки в деталях.")
     public void routeWithoutNotes(int width) { modes("004",width); }
     @Test(groups={"relocation-responsive","relocation-responsive-cards"},dataProvider="cards") @TestCaseId("TC-REL-RESP-UI-005")
     @Description("Уточнення користувача 2026-10-28: перевірити видимість і розміщення кнопок внизу картки без числового порога висоти.")

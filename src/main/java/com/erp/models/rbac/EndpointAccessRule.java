@@ -278,10 +278,9 @@ public class EndpointAccessRule {
      * @return Skip reason or null if rule can execute
      */
     public String getSkipReason() {
-        if (requiresId() && pathParam == null) {
+        if (requiresId() && contextKey == null) {
             return String.format(
-                    "⏭️ Endpoint '%s %s' requires resource ID, but shared resource was not created " +
-                            "(backend may have returned error during setup)",
+                    "⏭️ Endpoint '%s %s' requires a contextKey in rbac-policy.yml",
                     getHttpMethod(), getEndpoint()
             );
         }

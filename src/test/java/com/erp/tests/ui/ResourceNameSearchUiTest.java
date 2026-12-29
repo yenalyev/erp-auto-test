@@ -69,7 +69,7 @@ public class ResourceNameSearchUiTest extends BaseUITest {
         var dictionary = new ResourcesListPage(page).open();
         dictionary.searchAndWait(data.marker + "-missing", data.storageId());
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
-                page.getByText("Ресурсів не знайдено")).isVisible();
+                page.getByTestId("resources-empty")).isVisible();
         dictionary.attachScreenshot("TC-RES-NSEARCH-UI-002 — порожній результат");
         assertThat(data.search(data.marker + "-missing")).isEmpty();
         dictionary.searchAndWait(data.marker, data.storageId());

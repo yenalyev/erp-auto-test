@@ -23,6 +23,7 @@ import com.erp.models.response.StorageItemBatchResponse;
 import com.erp.models.response.BatchInspectionResponse;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.TestContext;
+import com.erp.utils.helpers.BusinessCalendar;
 import com.erp.utils.helpers.DatabaseIntegrityValidator;
 import com.erp.utils.helpers.HashtagTestData;
 import com.erp.utils.helpers.PollUtils;
@@ -731,7 +732,8 @@ public class InventoryFixture extends BaseFixture {
 
     @Step("API: Історія операцій за сьогодні для складу {storageId}")
     public Response getOperationHistoryToday(long storageId, UserRole role) {
-        LocalDate today = LocalDate.now();
+        // The API uses the ERP business zone when X-Time-Zone is absent.
+        LocalDate today = BusinessCalendar.today();
         Map<String, Object> params = new HashMap<>();
         params.put("storageIds", storageId);
         params.put("from", today.toString());

@@ -11,7 +11,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class NonSeriesOutputPage extends BasePage {
     private static final Map<NonSeriesProductKind, String> LABELS = Map.of(
             NonSeriesProductKind.STOCK, "Створити і зберегти в залишки",
-            NonSeriesProductKind.EQUIPMENT, "Створити і зберегти в обладнання",
+            NonSeriesProductKind.EQUIPMENT, "Створити і зберегти в майно",
             NonSeriesProductKind.NONE, "Не зберігати в залишки");
     public NonSeriesOutputPage(Page page) { super(page); }
 

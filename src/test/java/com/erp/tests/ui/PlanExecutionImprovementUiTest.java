@@ -594,6 +594,7 @@ public class PlanExecutionImprovementUiTest extends BaseUITest {
         auxiliaryResourceIds.add(replacement.getId());
 
         var request = TechnologicalMapDataFactory.fromExisting(context.getTechMap())
+                .saveMode("MAJOR").comment("Заміна вихідного ресурсу перед архівацією")
                 .output(List.of(new ResourceUsageRequest(replacement.getId(), 1.0)))
                 .build();
         Response response = techMaps.updateTechMap(UserRole.ADMIN, context.getTechMap().getId(), request);

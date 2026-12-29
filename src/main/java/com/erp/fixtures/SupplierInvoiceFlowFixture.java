@@ -77,12 +77,15 @@ public class SupplierInvoiceFlowFixture {
     }
     public void trackEquipment(long id) { equipmentIds.add(id); }
     public byte[] equipmentWorkbook(String name) {
+        return equipmentWorkbook(name, List.of(marker()+"-S1",marker()+"-S2"));
+    }
+    public byte[] equipmentWorkbook(String name, List<String> serials) {
         try(var book=new org.apache.poi.xssf.usermodel.XSSFWorkbook();var out=new java.io.ByteArrayOutputStream()) {
             var sheet=book.createSheet();
             String[][] rows={{"Постачальник",catalog.control.getName()},{"№ накладної",marker()+"-ui-equipment"},
                     {"Дата",LocalDate.parse(today).format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"))},
                     {"Назва в накладній","Кількість","Серійні номери","Категорія","Без серійного номера"},
-                    {name,"2",marker()+"-S1; "+marker()+"-S2",marker()+" category",""}};
+                    {name,Integer.toString(serials.size()),String.join("; ",serials),marker()+" category",""}};
             for(int i=0;i<rows.length;i++) {var row=sheet.createRow(i);for(int j=0;j<rows[i].length;j++) row.createCell(j).setCellValue(rows[i][j]);}
             book.write(out);return out.toByteArray();
         } catch(java.io.IOException e) {throw new java.io.UncheckedIOException(e);}
@@ -95,7 +98,9 @@ public class SupplierInvoiceFlowFixture {
         var body=new LinkedHashMap<String,Object>(Map.of("storageId",recipient(),"senderStorageId",supplier(),
                 "invoiceNumber",marker()+"-equipment","items",items,"kits",kits));
         if(invoice!=null) body.put("supplierInvoice",invoice);
-        var r=api.executeEquipmentReceipt(body,UserRole.ADMIN); evidence("Equipment receipt",r);
+        var r = invoice == null ? api.executeEquipmentReceipt(body, UserRole.ADMIN)
+                : api.executeEquipmentReceipt(body, UserRole.ADMIN, catalog.workbook(false, false));
+        evidence("Equipment receipt",r);
         trackEquipmentReceipt(r);
         return ok(r);
     }
@@ -120,9 +125,7 @@ public class SupplierInvoiceFlowFixture {
     }
     @Step("Create supplier invoice and register its ID before assertions")
     public Response createRaw(Map<String,Object> request) {
-        var r=api.executeSupplierInvoiceCreate(UserRole.ADMIN,request,
-                request.containsKey("sourceRelocationId")?null:java.util.Base64.getDecoder().decode(
-                        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aD1sAAAAASUVORK5CYII="));
+        var r=api.executeSupplierInvoiceCreate(UserRole.ADMIN, request, catalog.workbook(false, false));
         if(r.statusCode()/100==2) track(r.jsonPath().getLong("id"));
         evidence("Create invoice",r); return r;
     }
@@ -133,7 +136,12 @@ public class SupplierInvoiceFlowFixture {
                 marker()+"-"+UUID.randomUUID(),false).toBuilder().invoiceLineId(lineId).invoiceLineIndex(index).build();
         var body=RelocationDataFactory.buildReceiveRequest(supplier(),recipient(),List.of(item),marker())
                 .toBuilder().date(LocalDate.parse(today).minusDays(daysAgo)).supplierInvoice(invoice).build();
-        var r=api.executeRelocationReceive(body,UserRole.ADMIN);
+        var r = invoice == null || invoice.containsKey("invoiceId")
+                ? api.executeRelocationReceive(body, UserRole.ADMIN)
+                : api.executeReceiptDocuments(null, recipient(), body, UserRole.ADMIN,
+                        List.of(new com.erp.api.clients.SessionClient.UploadFile("invoice.xlsx",
+                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                                catalog.workbook(false, false))), false);
         if(r.statusCode()/100==2) {
             catalog.trackRelocation(r.jsonPath().getLong("id"));
             Long invoiceId=r.jsonPath().getObject("supplierInvoiceId",Long.class); if(invoiceId!=null) track(invoiceId);

@@ -17,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Production")
 @Feature("CPMA-1277 — партії складових через UI")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class DisassembleComponentBatchUiTest extends BaseUITest {
     private DisassembleComponentBatchFixture data;
     private ShiftFixture shifts;
@@ -200,7 +201,7 @@ public class DisassembleComponentBatchUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-DIS-COMP-UI-003") @Severity(SeverityLevel.CRITICAL)
-    @Description("UI create 2.5 → edit 3.5 → native confirm cancel без змін → confirm DELETE. "
+    @Description("UI create 2.5 → edit 3.5 → скасування видалення без змін → confirm DELETE. "
             + "GET 404 і журнал/reload не містять запису. API/UI stock: input 100, outputs 0/0; у двох партіях немає залишку. "
             + "Відкат поточного відредагованого обсягу, незмінний контроль, усі дії mutate — через UI.")
     public void uiDeleteEditedDisassemblyRestoresStockAndCancelChangesNothing() {
@@ -212,7 +213,7 @@ public class DisassembleComponentBatchUiTest extends BaseUITest {
         var form = new DisassembleCreateFormPage(page);
         var state = data.snapshot();
         form.cancelDeleteFromJournal(saved.id());
-        assertThat(data.snapshot()).as("Cancel native delete preserves records, both batches and stocks").isEqualTo(state);
+        assertThat(data.snapshot()).as("Cancel delete preserves records, both batches and stocks").isEqualTo(state);
         form.attachScreenshot("TC-DIS-COMP-UI-003 — скасоване видалення зберігає розбір");
         var response = form.confirmDeleteAndCapture(saved.id(), data.storageId);
         Allure.addAttachment("Browser delete response", "HTTP " + response.status() + "\n" + response.text());

@@ -81,6 +81,10 @@ public class MyNotificationsUITest extends BaseUITest {
     public void orderAdminSubscribesToNewOrdersInUi() {
         loginAs(ORDER_ADMIN);
         int recipientId = waitForWebPushRecipient(ORDER_ADMIN);
+        String template = NotificationDataFactory.TEMPLATE_ORDER_CREATED;
+        if (webPushSubscriptionLocations(ORDER_ADMIN, template).isPresent()) {
+            removeWebPushSubscription(ORDER_ADMIN, template, recipientId);
+        }
         MyNotificationsPage pageObject = openMyNotifications();
 
         assertThat(pageObject.isNotificationVisible("Нове замовлення")).isTrue();

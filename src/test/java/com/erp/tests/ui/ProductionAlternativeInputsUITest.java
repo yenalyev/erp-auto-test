@@ -230,19 +230,21 @@ public class ProductionAlternativeInputsUITest extends BaseUITest {
 
     @Test(priority = 12)
     @TestCaseId("TC-UI-PROD-ALT-003")
-    @Story("Submit disabled when group unselected")
+    @Story("Required alternative cannot be cleared")
     @Severity(SeverityLevel.NORMAL)
-    @Description("Clear select альтернативи → кнопка «Зберегти всі» disabled")
+    @Description("Обов’язкова альтернатива має тільки два варіанти з рецепта. Закриття списку не скидає вибір.")
     public void testSubmitDisabledWhenAlternativeUnselected() {
         ProductionCreateFormPage form = new ProductionCreateFormPage(page).open()
                 .ensureShiftSelected()
                 .selectProduct(productName)
                 .selectTechMap(techMapName)
-                .fillAmount(String.valueOf((int) PRODUCE_AMOUNT))
-                .clearAlternativeSelection("Клей");
+                .fillAmount(String.valueOf((int) PRODUCE_AMOUNT));
 
-        assertThat(form.isSubmitEnabled()).isFalse();
-        form.attachScreenshot("TC-UI-PROD-ALT-003 — submit disabled");
+        assertThat(form.alternativeChoices("Клей")).hasSize(2).satisfiesExactlyInAnyOrder(
+                choice -> assertThat(choice).contains(defaultAltName),
+                choice -> assertThat(choice).contains(otherAltName));
+        assertThat(form.getSelectedAlternativeResourceLabel("Клей")).contains(defaultAltName);
+        form.attachScreenshot("TC-UI-PROD-ALT-003 — required alternative retained");
     }
 
     @Test(priority = 20)

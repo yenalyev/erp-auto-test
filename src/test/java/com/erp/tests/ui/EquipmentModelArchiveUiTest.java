@@ -105,7 +105,7 @@ public class EquipmentModelArchiveUiTest extends BaseUITest {
             assertThat(dictionary.archiveButton(sample.modelId())).isDisabled();
             assertThat(dictionary.row(sample.modelId()).locator("td").nth(2)).hasText("1");
             page.getByTestId("equipment-models-row-" + sample.modelId() + "-archive-hint").hover();
-            assertThat(page.getByRole(AriaRole.TOOLTIP)).containsText("Модель використовується в 1 не списаному обладнанні");
+            assertThat(page.getByRole(AriaRole.TOOLTIP)).containsText("Модель використовується в 1 не списаному майні");
             assertThat(fixture.model(sample).getStatus()).isEqualTo("ACTIVE");
         }
         attachScreenshot("TC-EQA-UI-005 — блокування архівації");
@@ -144,7 +144,7 @@ public class EquipmentModelArchiveUiTest extends BaseUITest {
         dictionary.openArchive(sample.modelId());
         fixture.retireOrChange(sample, EquipmentStatus.AVAILABLE);
         assertThat(dictionary.confirmArchive(sample.modelId()).status()).isEqualTo(400);
-        assertThat(page.getByText("Модель використовується обладнанням — архівація неможлива.",
+        assertThat(page.getByText("Модель використовується майном — архівація неможлива.",
                 new Page.GetByTextOptions().setExact(true))).isVisible();
         assertThat(fixture.model(sample).getStatus()).isEqualTo("ACTIVE");
         dictionary.open().search(sample.name()).expectNames(List.of(sample.name()));

@@ -118,7 +118,8 @@ public class GlobalPlanSelectiveFixture {
 
     @Step("Mutate: техкарта P version+1, S2 → S3; snapshot GP і локальні плани ще незмінні")
     public void changeMap() {
-        var update = TechnologicalMapDataFactory.fromExisting(productMap).build();
+        var update = TechnologicalMapDataFactory.fromExisting(productMap)
+                .saveMode("MAJOR").comment("Зміна витрат напівфабрикату для перерахунку плану").build();
         update.getInput().stream().filter(row -> row.getResourceId().equals(semi.getId())).findFirst().orElseThrow()
                 .setAmount(java.math.BigDecimal.valueOf(3));
         var response = maps.updateTechMap(UserRole.ADMIN, productMap.getId(), update);

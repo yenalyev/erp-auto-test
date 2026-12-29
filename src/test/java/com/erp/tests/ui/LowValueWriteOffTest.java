@@ -26,6 +26,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 @Epic("Inventory")
 @Feature("REQ-MSHP — Списання ресурсів МШП")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class LowValueWriteOffTest extends BaseUITest {
     private static final UserRole SLOT = UserRole.DYNAMIC_GLOBAL_ACTOR;
     private LowValueWriteOffFixture fixture;

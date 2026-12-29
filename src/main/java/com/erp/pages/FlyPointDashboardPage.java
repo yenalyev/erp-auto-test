@@ -47,7 +47,7 @@ public class FlyPointDashboardPage extends BasePage {
     }
 
     /**
-     * Sidebar «Екіпажі» → PageTab «Точки взлету». Не чекає short-stats дефолтної локації
+     * Sidebar «Логістика» → «Точки вильоту». Не чекає short-stats дефолтної локації
      * (у ADMIN це часто великий дерево і саме воно тримає спінер). Далі треба
      * {@link #selectCrewLocation(String, long, boolean)}.
      */
@@ -55,7 +55,7 @@ public class FlyPointDashboardPage extends BasePage {
         ensureAppShell();
         new AppSidebarPage(page)
                 .waitForSidebarLoaded()
-                .navigateToGroupedPage(AppSidebarPage.GROUP_CREW, AppSidebarPage.TAB_FLY_POINTS);
+                .openGroup(AppSidebarPage.TAB_FLY_POINTS);
         waitForStocksTabVisible();
         return this;
     }

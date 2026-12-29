@@ -1,7 +1,6 @@
 package com.erp.pages;
 
 import com.erp.utils.config.ConfigProvider;
-import com.microsoft.playwright.Dialog;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
@@ -64,8 +63,8 @@ public class GlobalPlansPage extends BasePage {
         page.waitForCondition(
                 () -> !isPlansSpinnerVisible()
                         && (page.locator("table").count() > 0
-                        || page.getByText("Немає глобальних планів").count() > 0
-                        || page.getByText("Немає ресурсів для відображення").count() > 0
+                        || page.getByTestId("global-plans-empty").count() > 0
+                        || page.getByTestId("global-plans-resources-empty").count() > 0
                         || page.getByText("Не вдалося завантажити глобальні плани").count() > 0),
                 new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;
@@ -190,10 +189,10 @@ public class GlobalPlansPage extends BasePage {
     @Step("Список: видалити глобальний план {planId}")
     public GlobalPlansPage deletePlanAndConfirm(long planId) {
         page.getByTestId("global-plans-row-" + planId + "-menu").click();
-        page.onceDialog(Dialog::accept);
+        page.getByTestId("global-plans-row-" + planId + "-delete").click();
         var response = page.waitForResponse(candidate -> "DELETE".equals(candidate.request().method())
                         && URI.create(candidate.url()).getPath().endsWith("/api/v1/global-plans/" + planId),
-                () -> page.getByTestId("global-plans-row-" + planId + "-delete").click());
+                () -> page.getByTestId("global-plans-delete-dialog-confirm").click());
         assertThat(response.ok()).as("Видалення глобального плану %s, HTTP %s", planId, response.status()).isTrue();
         return this;
     }

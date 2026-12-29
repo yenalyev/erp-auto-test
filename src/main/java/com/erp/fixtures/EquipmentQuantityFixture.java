@@ -115,7 +115,11 @@ public class EquipmentQuantityFixture extends BaseFixture {
             var item = read.as(EquipmentResponse.class);
             assertThat(item).isEqualTo(summary);
             assertThat(item.getName()).isEqualTo(expected.getName());
-            assertThat(item.getCategory().getId()).isEqualTo(expected.getCategoryId());
+            if (expected.getCategoryId() == null) {
+                assertThat(item.getCategory()).isNull();
+            } else {
+                assertThat(item.getCategory().getId()).isEqualTo(expected.getCategoryId());
+            }
             assertThat(item.getStorage().getId()).isEqualTo(storage);
             if (expected.getSerialNumber().isEmpty()) {
                 assertThat(item.getSerialNumber()).isNullOrEmpty();

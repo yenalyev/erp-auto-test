@@ -109,7 +109,7 @@ public class GlobalPlanTechMapEditUiTest extends BaseUITest {
             «Зберегти» UI показує confirmation popup про нову версію та повторний розподіл.
 
             **Підготовка (API):** ізольована M1 + майбутній GP + decompose/generate зі snapshot M1.
-            **Очікування:** popup має точні title/description і кнопки «Скасувати»/«Зберегти»;
+            **Очікування:** popup має точні title/description і кнопки «Назад»/«Зберегти»;
             скасування закриває popup і не створює нову версію.
             """)
     public void structuralEditConfirmationShowsExactPopup() {
@@ -125,23 +125,23 @@ public class GlobalPlanTechMapEditUiTest extends BaseUITest {
                         .openUpdate(techMap.getId(), storageId)
                         .waitForLiveGlobalPlanWarning(globalPlan.getDescription())
                         .fillInputAmount(0, String.valueOf(originalInputAmount + 1.0))
-                        .requestStructuralUpdateConfirmation());
+                        .requestStructuralUpdateConfirmation(techMap.getId()));
 
         Allure.step("Assert: точний текст і кнопки popup", () -> {
             String expectedDescription = normalizeWhitespace("""
                     Розподіл у глобальних планах %s стане недійсним для цієї картки.
 
                     Після збереження відкрийте кожен план, призначте ресурс знову й повторно
-                    згенеруйте плани на локації.
+                    згенеруйте плани на локації. Виробничі плани з цією техкартою розрахуйте знову.
                     """.formatted(globalPlanLabel(globalPlan)));
 
             form.attachScreenshot(NOTIFICATION_TEST_ID + " — structural edit confirmation popup");
             assertThat(form.isReassignConfirmationVisible()).isTrue();
             assertThat(form.getReassignConfirmationTitle())
-                    .isEqualTo("Створити нову версію техкарти?");
+                    .isEqualTo("Як зберегти зміни?");
             assertThat(normalizeWhitespace(form.getReassignConfirmationDescription()))
                     .isEqualTo(expectedDescription);
-            assertThat(form.isReassignConfirmationButtonVisible("Скасувати")).isTrue();
+            assertThat(form.isReassignConfirmationButtonVisible("Назад")).isTrue();
             assertThat(form.isReassignConfirmationButtonVisible("Зберегти")).isTrue();
         });
 
@@ -194,17 +194,17 @@ public class GlobalPlanTechMapEditUiTest extends BaseUITest {
 
         Allure.step("UI: structural change вимагає confirmation", () -> {
             form.fillInputAmount(0, String.valueOf(newInputAmount))
-                    .requestStructuralUpdateConfirmation();
+                    .requestStructuralUpdateConfirmation(oldVersion.getId());
             form.attachScreenshot(STRUCTURAL_EDIT_TEST_ID + " — structural update confirmation");
             assertThat(form.isReassignConfirmationVisible()).isTrue();
             assertThat(form.getReassignConfirmationText())
-                    .contains("Створити нову версію техкарти?")
+                    .contains("Як зберегти зміни?")
                     .contains(globalPlan.getDescription())
                     .contains("призначте ресурс знову");
         });
 
         Allure.step("UI + API assert: підтвердити, створити version+1, snapshot не переписати", () -> {
-            assertThat(form.confirmReassignAndSubmit()).isEqualTo(200);
+            assertThat(form.confirmNewVersion(oldVersion.getId(), "Зміна норми ресурсу").status()).isEqualTo(200);
 
             TechnologicalMapResponse newVersion = techMapFixture.getActiveTechMapsByName(
                             storageId, UserRole.ADMIN, techMapName).stream()

@@ -11,6 +11,7 @@ import org.testng.annotations.*;
 
 @Epic("Експорт даних")
 @Feature("Залишки — тип локації та приналежність")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class RemainderExportColumnsUiTest extends BaseUITest {
     private RemainderExportFixture data;
 

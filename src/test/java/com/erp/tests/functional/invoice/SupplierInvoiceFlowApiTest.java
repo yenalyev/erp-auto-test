@@ -595,7 +595,7 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
         long receipt=saved.jsonPath().getLong("lines[0].matches[0].relocationId");
         assertThat(d.documents(receipt).jsonPath().getString("summary.status")).isEqualTo("COVERED"); d.isolation();
     }
-    @Test @TestCaseId("TC-SIF-API-011")
+    @Test(groups="supplier-invoice-kits") @TestCaseId("TC-SIF-API-011")
     @Description("Receive kit against version 1; publish version 2 with additional part; version-1 kit remains incomplete until its original pending part arrives, then closes without needing version-2 additions.")
     public void kitUsesReceivedTemplateVersionAndClosesAfterLatePart() {
         var parts=List.of(specPart(1,"Модуль"),specPart(2,"Блок живлення"));
@@ -620,20 +620,137 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
         assertThat(d.documents(receipt).jsonPath().getLong("lines[0].kit.templateVersion")).isEqualTo(version);
         assertThat(ok(d.call(SUPPLIER_INVOICE_HISTORY,null,id)).jsonPath().getList("action")).contains("PART_RECEIVED");d.isolation();
     }
-    @Test @TestCaseId("TC-SIF-API-012")
-    @Description("AC-05: комплект без шаблону використовує погоджений склад і приймає пізнішу складову. Відомий дефект dev 2026-12-08: receive повертає 400, бо очікування складової дозволено лише із шаблоном. Очікується успішне приймання.")
+    @Test(groups="supplier-invoice-kits") @TestCaseId("TC-SIF-API-012")
+    @Description("AC-05. KEEP без specificationId з накладною, модуль received=true, блок живлення received=false. "
+            +"Відомий дефект dev 2026-12-18 — HTTP 400 на parts[1].received. Очікуємо успішне приймання "
+            +"та відкриту накладну до отримання блока в той самий комплект.")
     public void kitWithoutTemplateKeepsAgreedCompositionAndAcceptsLatePart() {
-        var card=Map.<String,Object>of("name",d.marker()+" без шаблону","templateAction","KEEP","provider","VOLUNTEER","kits",List.of(kit()));
+        var saved=receiveAgreedKit(List.of("Блок живлення"));
+        long pending=saved.pending().get("Блок живлення");
+        var request=Map.of("serialNumber",d.marker()+"-PSU");
+        Allure.step("Анонімне приймання відхилено без зміни комплекту та накладної",()-> {
+            var denied=apiExecutor.execute(KIT_RECEIVE_PENDING_PART,UserRole.ANONYMOUS,request,saved.kit(),pending);
+            trackLateParts(denied);
+            assertThat(denied.statusCode()).isIn(401,403);
+            verifyAgreedKit(saved,Map.of(),List.of("Блок живлення"));
+        });
+        Allure.step("Прийняти очікувану складову та перечитати той самий комплект",()-> {
+            var complete=d.call(KIT_RECEIVE_PENDING_PART,request,saved.kit(),pending);
+            trackLateParts(complete);
+            assertThat(ok(complete).jsonPath().getLong("id")).isEqualTo(saved.kit());
+            verifyAgreedKit(saved,Map.of("Блок живлення",request.get("serialNumber")),List.of());
+        });
+    }
+
+    private record AgreedKit(long invoice,long kit,long module,Map<String,Long> pending) {}
+
+    @Step("Прийняти без шаблону модуль і зафіксувати очікувані складові {roles}")
+    private AgreedKit receiveAgreedKit(List<String> roles) {
+        var card=Map.<String,Object>of("name",d.marker()+" без шаблону","templateAction","KEEP","provider","VOLUNTEER","kits",List.of(kitWithPending(roles)));
         var line=Map.<String,Object>of("kind","UNKNOWN","accResourceId",d.marker()+" без шаблону","amount",1,
                 "units",List.of(Map.of("serialNumber",d.marker()+"-KIT")));
         var received=d.equipmentReceipt(List.of(),List.of(card),d.receiptInvoice(d.marker()+"-no-template",List.of(line)));
         long id=received.jsonPath().getLong("supplierInvoiceId"),kit=received.jsonPath().getLong("kits[0].id");
-        long pending=received.jsonPath().getLong("kits[0].pendingParts[0].id");
-        assertThat(d.get(id).jsonPath().getString("status")).isEqualTo("ENTERED");
-        var complete=ok(d.call(KIT_RECEIVE_PENDING_PART,Map.of("serialNumber",d.marker()+"-PSU"),kit,pending));
-        d.trackKitParts(complete.jsonPath().getMap(""));
-        assertThat(complete.jsonPath().getBoolean("complete")).isTrue();
-        assertThat(d.get(id).jsonPath().getString("status")).isEqualTo("CLOSED");d.isolation();
+        var snapshot=ok(d.call(EQUIPMENT_KIT_GET_BY_ID,null,kit)).jsonPath();
+        var pending=new LinkedHashMap<String,Long>();
+        for(var part:snapshot.<Map<String,Object>>getList("pendingParts")) {
+            String role=(String)part.get("role");
+            assertThat(part.get("name")).isEqualTo(d.marker()+" "+role);
+            assertThat(part.get("receivedEquipmentId")).isNull();
+            assertThat(pending.put(role,number(part.get("id")))).isNull();
+        }
+        assertThat(pending.keySet()).containsExactlyInAnyOrderElementsOf(roles);
+        var saved=new AgreedKit(id,kit,snapshot.getLong("outOfSpecificationEquipment[0].id"),pending);
+        verifyAgreedKit(saved,Map.of(),roles);
+        return saved;
+    }
+
+    @Step("GET комплекту та накладної. Перевірити ролі, серійні номери, прив’язку і повноту")
+    private void verifyAgreedKit(AgreedKit saved,Map<String,String> late,List<String> missing) {
+        var kit=ok(d.call(EQUIPMENT_KIT_GET_BY_ID,null,saved.kit())).jsonPath();
+        assertThat(kit.getLong("id")).isEqualTo(saved.kit());
+        assertThat(kit.getMap("specification")).isNull();
+        assertThat(kit.getBoolean("complete")).isEqualTo(missing.isEmpty());
+        assertThat(kit.getList("items")).isEmpty();
+        var expected=new LinkedHashMap<>(late);
+        expected.put("Модуль",d.marker()+"-MODULE");
+        var units=kit.<Map<String,Object>>getList("outOfSpecificationEquipment");
+        assertThat(units).extracting(u->u.get("kitItemName")).containsExactlyInAnyOrderElementsOf(expected.keySet());
+        assertThat(units).extracting(u->u.get("id")).doesNotHaveDuplicates();
+        for(var unit:units) {
+            String role=(String)unit.get("kitItemName");
+            assertThat(unit.get("serialNumber")).isEqualTo(expected.get(role));
+            if("Модуль".equals(role)) assertThat(number(unit.get("id"))).isEqualTo(saved.module());
+        }
+        var invoice=d.get(saved.invoice()).jsonPath();
+        assertThat(invoice.getList("lines[0].matches.equipmentId",Long.class)).containsExactly(saved.kit());
+        assertThat(invoice.getString("status")).isEqualTo(missing.isEmpty()?"CLOSED":"ENTERED");
+        if(missing.isEmpty()) assertThat(invoice.getList("review.incompleteKits")).isEmpty();
+        else {
+            assertThat(invoice.getList("review.incompleteKits.kitId",Long.class)).containsExactly(saved.kit());
+            assertThat(invoice.getList("review.incompleteKits[0].missingParts",String.class))
+                    .containsExactlyInAnyOrderElementsOf(missing);
+        }
+        d.isolation();
+    }
+
+    private void trackLateParts(Response response) {
+        if(response.statusCode()/100==2) d.trackKitParts(response.jsonPath().getMap(""));
+    }
+
+    @Test(groups={"supplier-invoice-kits","supplier-invoice-kit-race"}) @TestCaseId("TC-SIF-API-031")
+    @Description("KEEP без шаблону, одна прийнята й три очікувані складові. Два POST за одним pendingPartId, "
+            +"потім два POST за різними pendingPartId того самого комплекту.")
+    public void concurrentLatePartsPreserveAgreedKit() throws Exception {
+        var saved=receiveAgreedKit(List.of("Блок живлення","Кабель","Антена"));
+        var clients=List.of(apiExecutor,new ApiExecutor(new com.erp.api.clients.SessionClient(),authService));
+        for(var client:clients) ok(client.execute(EQUIPMENT_KIT_GET_BY_ID,UserRole.ADMIN,null,saved.kit()));
+        long psu=saved.pending().get("Блок живлення");
+        var conflict=raceParts(clients,saved.kit(),psu,psu,"PSU-A","PSU-B");
+        assertThat(conflict).filteredOn(c->c.response().statusCode()/100==2).hasSize(1);
+        assertThat(conflict).filteredOn(c->c.response().statusCode()/100!=2).singleElement()
+                .satisfies(c->assertThat(c.response().statusCode()).isIn(400,409));
+        String winner=conflict.stream().filter(c->c.response().statusCode()/100==2).findFirst().orElseThrow().serial();
+        verifyAgreedKit(saved,Map.of("Блок живлення",winner),List.of("Кабель","Антена"));
+        var compatible=raceParts(clients,saved.kit(),saved.pending().get("Кабель"),saved.pending().get("Антена"),"CABLE","ANT");
+        compatible.forEach(c->ok(c.response()));
+        verifyAgreedKit(saved,Map.of("Блок живлення",winner,"Кабель",d.marker()+"-CABLE","Антена",d.marker()+"-ANT"),List.of());
+    }
+
+    private record PartCall(String serial,long start,long end,Response response) {}
+
+    @Step("Паралельне приймання складових {left} і {right} комплекту {kit}")
+    private List<PartCall> raceParts(List<ApiExecutor> clients,long kit,long left,long right,String a,String b) throws Exception {
+        var barrier=new CyclicBarrier(2);
+        var ids=List.of(left,right);
+        var bodies=List.of(a,b).stream().map(s->Map.of("serialNumber",d.marker()+"-"+s)).toList();
+        var calls=new ArrayList<PartCall>();
+        try(var pool=Executors.newFixedThreadPool(2)) {
+            var tasks=new ArrayList<Callable<PartCall>>();
+            for(int i=0;i<2;i++) {
+                int index=i;
+                tasks.add(()-> {
+                    barrier.await(15,TimeUnit.SECONDS);
+                    long start=System.nanoTime();
+                    var r=clients.get(index).execute(KIT_RECEIVE_PENDING_PART,UserRole.ADMIN,bodies.get(index),kit,ids.get(index));
+                    return new PartCall(bodies.get(index).get("serialNumber"),start,System.nanoTime(),r);
+                });
+            }
+            var results=pool.invokeAll(tasks,60,TimeUnit.SECONDS);
+            for(var result:results) if(result.state()==Future.State.SUCCESS) {
+                var call=result.get();
+                trackLateParts(call.response());
+                calls.add(call);
+            }
+            for(var result:results) result.get();
+        }
+        long overlap=Math.min(calls.getFirst().end(),calls.getLast().end())-Math.max(calls.getFirst().start(),calls.getLast().start());
+        var timing=new StringBuilder("overlapNs="+overlap);
+        for(var call:calls) timing.append("\n").append(call.serial()).append(" startNs=").append(call.start())
+                .append(" endNs=").append(call.end()).append(" HTTP ").append(call.response().statusCode());
+        Allure.addAttachment("Kit part requests",timing.toString());
+        assertThat(overlap).as("Перекриття запитів на клієнті, нс").isPositive();
+        return calls;
     }
     private Map<String,Object> specPart(int position,String role) {
         return Map.of("position",position,"quantity",1,"itemType","EQUIPMENT","itemScope","ASSET", "name",role,
@@ -643,6 +760,7 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
     public void concurrentDuplicateCreationHasOnePersistedInvoice() throws Exception {
         long receipt=d.receive(2);
         var request=d.request(d.marker()+"-duplicate-race",true,List.of(d.line(2)));request.put("sourceRelocationId",receipt);
+        byte[] workbook = d.catalog.workbook(false, false);
         var clients=List.of(apiExecutor,new ApiExecutor(new com.erp.api.clients.SessionClient(),authService));
         clients.forEach(c->ok(c.executeWithQueryParams(SUPPLIER_INVOICE_DUPLICATE,UserRole.ADMIN,Map.of("supplierId",d.supplier(),"number",request.get("number")))));
         var barrier=new CyclicBarrier(2);var pool=Executors.newFixedThreadPool(2);
@@ -651,7 +769,7 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
             var calls=new ArrayList<Future<Call>>();
             for(var c:clients) calls.add(pool.submit(()-> {
                 barrier.await(15,TimeUnit.SECONDS);long start=System.nanoTime();
-                var r=c.executeSupplierInvoiceCreate(UserRole.ADMIN,request,null);return new Call(start,System.nanoTime(),r);
+                var r=c.executeSupplierInvoiceCreate(UserRole.ADMIN,request,workbook);return new Call(start,System.nanoTime(),r);
             }));
             var a=calls.get(0).get(60,TimeUnit.SECONDS);var b=calls.get(1).get(60,TimeUnit.SECONDS);
             var responses=List.of(a.r,b.r);
@@ -711,11 +829,15 @@ public class SupplierInvoiceFlowApiTest extends BaseFunctionalTest {
         assertThat(d.get(id).jsonPath().getList("lines[0].matches.equipmentId",Long.class)).containsExactly(second);d.isolation();
     }
     private Map<String,Object> kit() {
-        return Map.of("serialNumber",d.marker()+"-KIT","invoiceLineIndex",0,"parts",List.of(
-                Map.of("role","Модуль","name",d.marker()+" Модуль","categoryId",d.category(),"quantity",1,
-                        "inventoryNumbers",List.of(),"serialNumbers",List.of(d.marker()+"-MODULE"),"received",true),
-                Map.of("role","Блок живлення","name",d.marker()+" Блок живлення","categoryId",d.category(),"quantity",1,
-                        "inventoryNumbers",List.of(),"serialNumbers",List.of(),"received",false)));
+        return kitWithPending(List.of("Блок живлення"));
+    }
+    private Map<String,Object> kitWithPending(List<String> roles) {
+        var parts=new ArrayList<Map<String,Object>>();
+        parts.add(Map.of("role","Модуль","name",d.marker()+" Модуль","categoryId",d.category(),"quantity",1,
+                "inventoryNumbers",List.of(),"serialNumbers",List.of(d.marker()+"-MODULE"),"received",true));
+        for(String role:roles) parts.add(Map.of("role",role,"name",d.marker()+" "+role,"categoryId",d.category(),"quantity",1,
+                "inventoryNumbers",List.of(),"serialNumbers",List.of(),"received",false));
+        return Map.of("serialNumber",d.marker()+"-KIT","invoiceLineIndex",0,"parts",parts);
     }
     private static List<Map<String,Object>> stableMatches(Response response,String path) {
         return response.jsonPath().<Map<String,Object>>getList(path).stream().map(match-> {

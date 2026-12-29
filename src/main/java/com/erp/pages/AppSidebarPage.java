@@ -10,6 +10,7 @@ import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import lombok.extern.slf4j.Slf4j;
 
+
 /**
  * Page Object for the authenticated app sidebar (navigation, workspace selector, user menu).
  * Selectors align with tk-ui {@code AppSidebar} / Radix sidebar ({@code data-sidebar="menu-button"}).
@@ -31,13 +32,12 @@ public class AppSidebarPage extends BasePage {
 
     public static final String GROUP_PRODUCTION = "Виробництво";
     public static final String GROUP_PLANS = "Виробничі плани";
-    public static final String GROUP_RESOURCES = "Довідники ресурсів";
+    public static final String GROUP_RESOURCES = "Ресурси";
     public static final String GROUP_EQUIPMENT = "Майно";
     public static final String GROUP_STORAGE = "Локації/Організми";
     public static final String GROUP_PROJECT_PRODUCTION = "Проєктне виробництво";
     public static final String GROUP_ORDERS = "Замовлення";
     public static final String GROUP_AUDIT = "Аудит";
-    public static final String GROUP_CREW = "Екіпажі";
     public static final String GROUP_ANALYTICS = "Аналітика";
     public static final String GROUP_ACCESS = "Доступ";
     public static final String NAV_PLAN_ANALYTICS = "Для плану";
@@ -55,13 +55,14 @@ public class AppSidebarPage extends BasePage {
     public static final String TAB_PRICES = "Ціни";
     public static final String TAB_RESOURCE_CATEGORIES = "Категорії ресурсів";
     public static final String TAB_MEASUREMENT_UNITS = "Одиниці вимірювання";
-    public static final String TAB_EQUIPMENT_CATEGORIES = "Категорії майно";
-    public static final String TAB_EMPLOYEES = "Співробітники";
+    public static final String TAB_EQUIPMENT_CATEGORIES = "Категорії майна";
+    public static final String TAB_EQUIPMENT_MODELS = "Моделі майна";
+    public static final String TAB_EMPLOYEES = "Персонал";
     public static final String TAB_ORDERS = "Замовлення";
     public static final String TAB_PRODUCTION_ORDERS = "Виробничі замовлення";
     public static final String TAB_ORDERS_ANALYTICS = "Аналітика";
-    public static final String TAB_PRODUCTION_TASKS = "Завдання на локації";
-    public static final String TAB_AUDIT_LOG = "Журнал аудиту";
+    public static final String TAB_PRODUCTION_TASKS = "Завдання";
+    public static final String TAB_AUDIT_LOG = "Аудит";
     public static final String TAB_AUDIT_SESSIONS = "Сесії користувачів";
     public static final String TAB_PROJECT_PRODUCTION = "Проєктне виробництво";
     public static final String TAB_PROJECT_TEMPLATES = "Шаблони проєктного виробництва";
@@ -101,6 +102,7 @@ public class AppSidebarPage extends BasePage {
      * Collapsible triggers are buttons, not links.
      */
     public AppSidebarPage openCollapsibleItem(String groupLabel, String itemLabel) {
+        revealSection(groupLabel);
         Locator child = sidebarNavLink(itemLabel).first();
         if (child.count() == 0 || !child.isVisible()) {
             Locator trigger = page.locator(SIDEBAR_SELECTOR)
@@ -140,6 +142,7 @@ public class AppSidebarPage extends BasePage {
     }
 
     private Locator collapsibleGroup(String label) {
+        revealSection(label);
         Locator trigger = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(label).setExact(true));
         return page.locator(SIDEBAR_SELECTOR).locator("[data-sidebar='menu-item']")
                 .filter(new Locator.FilterOptions().setHas(trigger));
@@ -449,9 +452,35 @@ public class AppSidebarPage extends BasePage {
         return labels;
     }
 
+    /** The UI remembers collapsed sections per user. Expand only the section under test. */
+    private void revealSection(String label) {
+        String section = switch (label) {
+            case GROUP_PRODUCTION, GROUP_PROJECT_PRODUCTION, GROUP_PLANS, "Завдання" -> "production";
+            case GROUP_ORDERS, TAB_FLY_POINTS, "Видати/Отримати", "Логістика", "Відстеження ресурсів" -> "logistics";
+            case GROUP_EQUIPMENT, "Залишки", "Персонал", "Інвентаризація", "Брак", "Списання", "Історія операцій" -> "warehouse";
+            case GROUP_ANALYTICS, "Експорт даних" -> "reports";
+            case GROUP_RESOURCES, GROUP_STORAGE, GROUP_ACCESS, "Техкарти", "Словники Файти" -> "dictionaries";
+            default -> null;
+        };
+        if (section == null) {
+            return;
+        }
+        // Sections without any permitted pages disappear during permission resolution.
+        Locator toggle = page.locator(SIDEBAR_SELECTOR)
+                .locator("[data-testid='sidebar-section-" + section + "'][aria-expanded='false']:visible");
+        if (toggle.count() > 0) {
+            toggle.click();
+            PlaywrightAssertions.assertThat(page.getByTestId("sidebar-section-" + section))
+                    .hasAttribute("aria-expanded", "true");
+        }
+    }
+
     private Locator sidebarNavLink(String label) {
-        return page.locator(SIDEBAR_SELECTOR)
-                .getByRole(AriaRole.LINK, new Locator.GetByRoleOptions().setName(label));
+        revealSection(label);
+        // A numeric badge can be part of the accessible name. Match the label span itself.
+        Locator caption = page.getByText(label, new Page.GetByTextOptions().setExact(true));
+        return page.locator(SIDEBAR_SELECTOR).getByRole(AriaRole.LINK)
+                .filter(new Locator.FilterOptions().setHas(caption));
     }
 
     private Locator pageTab(String tabLabel) {

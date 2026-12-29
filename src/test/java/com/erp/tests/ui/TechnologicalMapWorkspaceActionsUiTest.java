@@ -100,7 +100,8 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
         assertSelectedWorkspace(false);
         double newAmount = source.getInput().getFirst().getAmount() + 1;
         form.fillInputAmount(0, String.valueOf(newAmount));
-        TechnologicalMapResponse updated = save("PUT", "/api/v1/technological-maps/" + source.getId());
+        TechnologicalMapResponse updated = verifySave(
+                form.saveNewVersion(source.getId(), "Зміна норми ресурсу"));
 
         assertThat(updated.getId()).isNotEqualTo(source.getId());
         assertThat(updated.getGroupId()).isEqualTo(source.getGroupId());
@@ -130,7 +131,7 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
         assertSelectedWorkspace(false);
         String cloneName = source.getName() + "-copy-" + source.getId();
         form.fillName(cloneName);
-        TechnologicalMapResponse clone = save("POST", "/api/v1/technological-maps");
+        TechnologicalMapResponse clone = saveClone();
 
         assertThat(clone.getId()).isNotEqualTo(source.getId());
         assertThat(clone.getGroupId()).isNotBlank().isNotEqualTo(source.getGroupId());
@@ -219,11 +220,16 @@ public class TechnologicalMapWorkspaceActionsUiTest extends BaseUITest {
         page.waitForCondition(() -> new AppSidebarPage(page).getSelectedLocationName().equals(expectedName));
     }
 
-    private TechnologicalMapResponse save(String method, String path) {
+    private TechnologicalMapResponse saveClone() {
         Response response = page.waitForResponse(
-                r -> method.equals(r.request().method()) && URI.create(r.url()).getPath().endsWith(path),
+                r -> "POST".equals(r.request().method())
+                        && URI.create(r.url()).getPath().endsWith("/api/v1/technological-maps"),
                 () -> page.getByRole(AriaRole.BUTTON,
                         new Page.GetByRoleOptions().setName("Зберегти").setExact(true)).click());
+        return verifySave(response);
+    }
+
+    private TechnologicalMapResponse verifySave(Response response) {
         assertThat(response.status()).as("Save tech map through UI").isBetween(200, 299);
         // Register the actual response ID before subsequent assertions, including GET verification.
         long id = io.restassured.path.json.JsonPath.from(response.text()).getLong("id");

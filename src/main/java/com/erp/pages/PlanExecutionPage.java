@@ -33,9 +33,9 @@ public class PlanExecutionPage extends BasePage {
     private static final String PATH = "/plan-execution";
 
     private static final String EXECUTION_TAB_TEXT = "Виконання";
-    private static final String EMPTY_STATE_TEXT = "Дані про виконання плану за цей місяць відсутні";
+    private static final String EMPTY_STATE_TEXT = "Даних про виконання плану за цей місяць ще немає";
     private static final String ALL_LOCATIONS_GUARD_TEXT =
-            "Оберіть конкретну локацію, щоб переглянути виконання плану";
+            "Ця сторінка працює з однією локацією.";
     private static final String TEMPO_LABEL = "Темп";
     private static final String GOAL_PLACEHOLDER = "—";
     private static final String PRODUCED_HEADER = "Зроблено";
@@ -51,7 +51,6 @@ public class PlanExecutionPage extends BasePage {
     /** tk-ui CPMA-587: opens the manage-favourites dialog (product requirement: «Налаштувати обрані»). */
     private static final String MANAGE_FAVOURITES_BUTTON_PREFIX = "Керувати обраними";
     private static final String MANAGE_FAVOURITES_DIALOG_TITLE = "Керування обраними ресурсами";
-    private static final String FAVOURITES_EMPTY_STATE_TEXT = "Немає обраних ресурсів за цей місяць";
     private static final String MANAGE_FAVOURITES_SAVE_PREFIX = "Зберегти";
     private static final String MANAGE_FAVOURITES_CANCEL_TEXT = "Скасувати";
 
@@ -59,7 +58,7 @@ public class PlanExecutionPage extends BasePage {
 
     public static final String NEEDED_TAB_TEXT = "Потрібні ресурси";
     public static final String NEEDED_EMPTY_TEXT = "Немає потреби в додаткових ресурсах";
-    public static final String NEEDED_FILTER_EMPTY_TEXT = "Немає ресурсів за обраними фільтрами";
+    public static final String NEEDED_FILTER_EMPTY_TEXT = "Нічого не знайдено";
     public static final String NEEDED_UNAVAILABLE_TEXT = "Розрахунок недоступний";
     public static final String NEEDED_PRODUCED_BADGE = "виробляється";
     public static final String NEEDED_SOURCES_LABEL = "Звідки потреба";
@@ -184,7 +183,7 @@ public class PlanExecutionPage extends BasePage {
     }
 
     public boolean isNeededFilterEmptyVisible() {
-        Locator empty = page.getByText(NEEDED_FILTER_EMPTY_TEXT);
+        Locator empty = page.getByTestId("plan-needed-empty").getByText(NEEDED_FILTER_EMPTY_TEXT);
         return empty.count() > 0 && empty.first().isVisible();
     }
 
@@ -391,10 +390,9 @@ public class PlanExecutionPage extends BasePage {
     }
 
     private Locator periodTriggerButton() {
-        return page.locator("button")
-                .filter(new Locator.FilterOptions().setHas(page.locator("svg")))
-                .filter(new Locator.FilterOptions().setHasText(Pattern.compile("20\\d{2}")))
-                .first();
+        // Workspace names in the sidebar can also contain a year.
+        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                .setName(Pattern.compile("^[А-Яа-яІіЇїЄєҐґ]+\\s+20\\d{2}$")));
     }
 
     private Locator periodOptionButtons() {
@@ -483,15 +481,16 @@ public class PlanExecutionPage extends BasePage {
         page.waitForCondition(
                 () -> getProductRowCount() > 0
                         || isEmptyStateVisible()
-                        || isFavouritesEmptyStateVisible()
+                        || page.getByTestId("plan-execution-empty").isVisible()
                         || isAllLocationsGuardVisible(),
                 new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 
     public boolean isAllLocationsGuardVisible() {
-        Locator guard = page.getByText(ALL_LOCATIONS_GUARD_TEXT);
-        return guard.count() > 0 && guard.first().isVisible();
+        Locator guard = page.getByTestId("location-required");
+        return guard.getByText(ALL_LOCATIONS_GUARD_TEXT, new Locator.GetByTextOptions().setExact(true)).isVisible()
+                && guard.getByTestId("location-required-picker").isVisible();
     }
 
     public boolean isEmptyStateVisible() {
@@ -1084,8 +1083,8 @@ public class PlanExecutionPage extends BasePage {
     }
 
     public boolean isFavouritesEmptyStateVisible() {
-        Locator empty = page.getByText(FAVOURITES_EMPTY_STATE_TEXT);
-        return empty.count() > 0 && empty.first().isVisible();
+        return page.getByTestId("plan-execution-empty").getByText("Нічого не знайдено",
+                new Locator.GetByTextOptions().setExact(true)).isVisible() && isFavouritesOnlyPressed();
     }
 
     /**

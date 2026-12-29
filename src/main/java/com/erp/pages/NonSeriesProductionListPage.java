@@ -31,7 +31,6 @@ public class NonSeriesProductionListPage extends BasePage {
 
     private static final String TITLE_TEXT = "Несерійне виробництво";
     private static final String NEW_ITEM_BUTTON = "Новий виріб";
-    private static final String PRODUCT_FILTER_PLACEHOLDER = "Назва продукту...";
     private static final String STATUS_DONE = "Завершено";
     private static final String STATUS_IN_PROGRESS = "В роботі";
     private static final Pattern TOTAL_VOLUME_PATTERN = Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*од");
@@ -73,7 +72,7 @@ public class NonSeriesProductionListPage extends BasePage {
     }
 
     public NonSeriesProductionListPage filterByProduct(String productName) {
-        page.getByPlaceholder(PRODUCT_FILTER_PLACEHOLDER).fill(productName);
+        page.getByTestId("non-series-production-product-search").fill(productName);
         waitForTotalApiResponse();
         waitForFilterResult(productName);
         return this;
@@ -100,22 +99,20 @@ public class NonSeriesProductionListPage extends BasePage {
     public NonSeriesProductionListPage clearAllFilters(String currentResourceTerm) {
         // A different resource term ensures that a real filter change is awaited.
         if (currentResourceTerm == null || currentResourceTerm.isEmpty()) {
-            page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Очистити").setExact(true)).click();
+            page.getByTestId("non-series-production-filter-reset").click();
             return waitForLoaded();
         }
-        return awaitResourceFilter("", () -> page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName("Очистити").setExact(true)).click());
+        return awaitResourceFilter("", () -> page.getByTestId("non-series-production-filter-reset").click());
     }
 
     public Locator resourceSearchInput() {
-        return page.getByTestId("non-series-production-resource-search")
-                .or(page.getByPlaceholder("Назва матеріалу...")).first();
+        return page.getByTestId("non-series-production-resource-search");
     }
 
     public NonSeriesProductionListPage expectProducts(List<String> products) {
         if (products.isEmpty()) {
             com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
-                    page.getByText("Записів не знайдено", new Page.GetByTextOptions().setExact(true))).isVisible();
+                    page.getByTestId("non-series-production-empty")).containsText("Нічого не знайдено");
             com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.locator("tbody tr")).hasCount(0);
             return this; // Empty state intentionally has no table or column headers.
         }
@@ -214,14 +211,7 @@ public class NonSeriesProductionListPage extends BasePage {
 
     public NonSeriesProductionFormPage clickEditForProduct(String productName) {
         Locator row = rowForProduct(productName);
-        Locator namedEdit = row.getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName("Редагувати"));
-        Locator iconEdit = row.locator("button[title='Редагувати'], button:has(svg.lucide-pencil)");
-        if (namedEdit.count() > 0) {
-            namedEdit.click();
-        } else {
-            iconEdit.first().click();
-        }
+        row.locator("[data-testid^='non-series-production-row-'][data-testid$='-edit']").click();
         return new NonSeriesProductionFormPage(page).waitForEditLoaded();
     }
 

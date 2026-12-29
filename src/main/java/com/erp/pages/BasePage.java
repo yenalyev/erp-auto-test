@@ -210,4 +210,17 @@ public abstract class BasePage {
         }
         return false;
     }
+
+    /** Choose a date in the shared single-date picker, including across month boundaries. */
+    protected void selectCalendarDate(Locator trigger, java.time.LocalDate date) {
+        trigger.click();
+        Locator calendar = page.locator("[data-radix-popper-content-wrapper] [data-slot='calendar']");
+        Locator dropdowns = calendar.locator("select");
+        dropdowns.nth(1).selectOption(String.valueOf(date.getYear()));
+        dropdowns.nth(0).selectOption(String.valueOf(date.getMonthValue() - 1));
+        String formatted = date.format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        String unpadded = date.getDayOfMonth() + "." + date.getMonthValue() + "." + date.getYear();
+        calendar.locator("button[data-day='" + formatted + "'], button[data-day='" + unpadded + "']").click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasText(formatted);
+    }
 }

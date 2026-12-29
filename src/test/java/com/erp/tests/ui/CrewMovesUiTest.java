@@ -110,7 +110,7 @@ public class CrewMovesUiTest extends BaseUITest {
         assertThat(history.rows()).hasCount(1);
         history.crew("absent-" + data.root.getName());
         assertThat(history.rows()).hasCount(0);
-        assertThat(page.getByText("Записів не знайдено", new com.microsoft.playwright.Page.GetByTextOptions().setExact(true))).isVisible();
+        assertThat(page.getByTestId("crew-moves-empty")).isVisible();
         history.crew("").point("");
         assertThat(history.rows()).hasCount(4);
         history.attachScreenshot("TC-CMOV-UI-002 — combined filters and empty state");
@@ -264,7 +264,10 @@ public class CrewMovesUiTest extends BaseUITest {
         history.page(1).crew(data.crewB.getName());
         assertThat(history.rows()).hasCount(1);
         assertThat(history.rows().first()).containsText(data.crewB.getName());
-        assertThat(page.getByTestId("crew-moves-page-prev")).isDisabled();
+        // A one-page result has a page summary and no navigation arrows.
+        assertThat(page.getByText("Сторінка 1 з 1")).isVisible();
+        assertThat(page.getByTestId("crew-moves-page-prev")).hasCount(0);
+        assertThat(page.getByTestId("crew-moves-page-next")).hasCount(0);
         org.assertj.core.api.Assertions.assertThat(pendingCount()).isEqualTo(26);
         history.attachScreenshot("TC-CMOV-UI-010 — filter resets second page");
     }

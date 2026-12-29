@@ -49,6 +49,10 @@ public class RelocationFiltersPage extends BasePage {
             case "lost" -> List.of("LOST");
             default -> List.of("FINISHED", "AUTO_FINISHED", "RETURNED");
         };
+        Locator toggle = page.getByTestId("relocation-list-filters-toggle");
+        if (toggle.isVisible() && "false".equals(toggle.getAttribute("aria-expanded"))) {
+            toggle.click();
+        }
         field("Від кого").waitFor();
         return this;
     }
@@ -57,7 +61,7 @@ public class RelocationFiltersPage extends BasePage {
 
     /** Search the real location tree and unfold matching branches, including older UI builds. */
     public List<String> searchLocationOptions(String label, String query) {
-        Locator trigger = field(label).getByRole(AriaRole.COMBOBOX);
+        Locator trigger = field(label);
         if (!"true".equals(trigger.getAttribute("aria-expanded"))) trigger.click();
         Locator tree = popover();
         tree.locator("input").fill(query);
@@ -96,11 +100,12 @@ public class RelocationFiltersPage extends BasePage {
     }
 
     private void chooseLocation(String label, String name, long id, boolean verifyListRequest) {
-        Locator trigger = field(label).getByRole(AriaRole.COMBOBOX);
+        Locator trigger = field(label);
         String parameter = locationParameter(label);
         expected.put(parameter, String.valueOf(id));
         exactLocationParameters.add(parameter);
-        String selectedLabel = trigger.innerText().trim();
+        Locator value = trigger.locator("span").last();
+        String selectedLabel = value.innerText().trim();
         if (name.equals(selectedLabel)) {
             return;
         }
@@ -109,10 +114,16 @@ public class RelocationFiltersPage extends BasePage {
         tree.locator("input").waitFor();
         Locator reset = tree.getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Скинути").setExact(true));
-        if (verifyListRequest && !"Усі".equals(selectedLabel)) {
-            reset.waitFor();
-            reset.click();
-            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasText("Усі");
+        if (!label.equals(selectedLabel)) {
+            // On narrow screens the reset button can be outside the popover viewport.
+            Locator remove = tree.getByRole(AriaRole.BUTTON,
+                    new Locator.GetByRoleOptions().setName("Прибрати").setExact(true));
+            if (remove.count() == 1) {
+                remove.click();
+            } else {
+                reset.click();
+            }
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(value).hasText(label);
             com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(reset).hasCount(0);
         } else if (reset.isVisible()) {
             reset.click();
@@ -133,7 +144,7 @@ public class RelocationFiltersPage extends BasePage {
         } else {
             option.click();
         }
-        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasText(name);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(value).hasText(name);
         page.keyboard().press("Escape");
         com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(trigger).hasAttribute("aria-expanded", "false");
     }
@@ -145,14 +156,16 @@ public class RelocationFiltersPage extends BasePage {
     private Locator locationOption(String name) {
         Locator popover = popover();
         popover.locator("input").fill(name);
-        Locator option = popover.getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName(name).setExact(true));
+        Locator option = popover.getByRole(AriaRole.BUTTON)
+                .filter(new Locator.FilterOptions().setHas(
+                        page.locator("span.truncate").and(page.getByText(name, new Page.GetByTextOptions().setExact(true)))));
         // The deployed tree keeps ancestor branches folded during search. Expand their
         // disclosure controls as a user does; clicking the row itself would select a parent.
         for (int depth = 0; depth < 12 && !option.isVisible(); depth++) {
             Locator disclosure = popover.locator("span[role='button']")
                     .filter(new Locator.FilterOptions().setHas(page.locator("svg:not(.rotate-90)"))).first();
-            disclosure.waitFor();
+            disclosure.or(option).first().waitFor();
+            if (option.isVisible()) break;
             disclosure.click();
         }
         return option;
@@ -194,13 +207,13 @@ public class RelocationFiltersPage extends BasePage {
             case "Усі" -> List.of("FINISHED", "AUTO_FINISHED", "RETURNED");
             default -> throw new IllegalArgumentException(label);
         };
-        field("Статус").getByRole(AriaRole.COMBOBOX).click();
+        field("Статус").click();
         listAction(() -> page.getByRole(AriaRole.OPTION,
                 new Page.GetByRoleOptions().setName(label).setExact(true)).click());
     }
 
     private void autocomplete(String label, String name, Long id, String parameter) {
-        field(label).locator("button").first().click();
+        field(label).click();
         popover().getByRole(AriaRole.COMBOBOX).fill(name);
         Locator option = popover().getByRole(AriaRole.OPTION,
                 new Locator.GetByRoleOptions().setName(name).setExact(true));
@@ -221,7 +234,7 @@ public class RelocationFiltersPage extends BasePage {
     public void dates(LocalDate from, LocalDate to) {
         expected.put("startDate", from.toString());
         expected.put("endDate", to.toString());
-        DateRangePickerComponent picker = new DateRangePickerComponent(page, field("Дата відправки"), 30_000);
+        DateRangePickerComponent picker = new DateRangePickerComponent(page, field("Дата відправки").locator(".."), 30_000);
         listAction(() -> {
             // The current picker applies its two calendars explicitly; its preset also
             // selects and applies both bounds, including a same-day range.
@@ -282,8 +295,18 @@ public class RelocationFiltersPage extends BasePage {
     }
 
     public Locator field(String label) {
-        return page.locator("label").filter(new Locator.FilterOptions()
-                .setHasText(Pattern.compile("^" + label + "\\s*$"))).locator("..");
+        return switch (label) {
+            case "Тип" -> page.locator("[data-slot='toggle-group'][aria-label='Тип']");
+            case "Від кого" -> page.getByTestId("relocation-list-filter-from");
+            case "Кому" -> page.getByTestId("relocation-list-filter-to");
+            case "Категорія" -> page.getByTestId("relocation-list-category-filter");
+            case "Виріб" -> page.getByTestId("relocation-list-filter-product");
+            case "Майно" -> page.getByTestId("relocation-list-filter-equipment");
+            case "Постачальник" -> page.getByTestId("relocation-list-filter-supplier");
+            case "Статус" -> page.getByTestId("relocation-list-filter-status");
+            case "Дата відправки" -> page.getByTestId("relocation-list-filter-date");
+            default -> throw new IllegalArgumentException("Unknown relocation filter: " + label);
+        };
     }
 
     private Locator popover() {

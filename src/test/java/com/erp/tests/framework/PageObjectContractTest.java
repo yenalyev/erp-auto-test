@@ -18,6 +18,18 @@ import com.erp.pages.StorageRegionArchivePage;
 import com.erp.pages.UnitManagementPage;
 import com.erp.pages.UsersAdminPage;
 import com.erp.tests.ui.BaseUITest;
+import com.erp.tests.ui.DisassembleBatchNumberUiTest;
+import com.erp.tests.ui.DisassembleComponentBatchUiTest;
+import com.erp.tests.ui.DisassembleExcelExportUiTest;
+import com.erp.tests.ui.ProductionResponsiveUiTest;
+import com.erp.tests.ui.TechMapMultiOutputUiTest;
+import com.erp.tests.ui.FlyPointsUiTest;
+import com.erp.tests.ui.InventoryCommentUiTest;
+import com.erp.tests.ui.LowValueWriteOffEditTest;
+import com.erp.tests.ui.LowValueWriteOffExportUiTest;
+import com.erp.tests.ui.LowValueWriteOffFormChangesTest;
+import com.erp.tests.ui.LowValueWriteOffTest;
+import com.erp.tests.ui.ProductionAlternativeBatchUiTest;
 import com.erp.tests.ui.RelocationEditReturnFiltersUiTest;
 import com.erp.tests.ui.RelocationFiltersUiTest;
 import com.erp.tests.ui.RelocationFutureDateUiTest;
@@ -58,7 +70,7 @@ public class PageObjectContractTest {
         page.setDefaultTimeout(2_000);
         page.route("**/*", route -> route.fulfill(new Route.FulfillOptions()
                 .setContentType("text/html; charset=utf-8").setBody("<html><body></body></html>")));
-        page.navigate("https://framework.invalid/");
+        page.navigate("https://framework.invalid/", new Page.NavigateOptions().setTimeout(10_000));
     }
 
     @AfterMethod(alwaysRun = true)
@@ -75,6 +87,18 @@ public class PageObjectContractTest {
     @DataProvider
     public Object[][] browserTimezones() {
         return new Object[][] {
+                {DisassembleBatchNumberUiTest.class, "2026-11-28", "2026-07-01"},
+                {DisassembleComponentBatchUiTest.class, "2026-11-28", "2026-07-01"},
+                {DisassembleExcelExportUiTest.class, "2026-11-28", "2026-07-01"},
+                {ProductionResponsiveUiTest.class, "2026-11-28", "2026-07-01"},
+                {TechMapMultiOutputUiTest.class, "2026-11-28", "2026-07-01"},
+                {FlyPointsUiTest.class, "2026-11-28", "2026-07-01"},
+                {InventoryCommentUiTest.class, "2026-11-28", "2026-07-01"},
+                {LowValueWriteOffEditTest.class, "2026-11-28", "2026-07-01"},
+                {LowValueWriteOffExportUiTest.class, "2026-11-28", "2026-07-01"},
+                {LowValueWriteOffFormChangesTest.class, "2026-11-28", "2026-07-01"},
+                {LowValueWriteOffTest.class, "2026-11-28", "2026-07-01"},
+                {ProductionAlternativeBatchUiTest.class, "2026-11-28", "2026-07-01"},
                 {RelocationFiltersUiTest.class, "2026-11-28", "2026-07-01"},
                 {RelocationEditReturnFiltersUiTest.class, "2026-11-28", "2026-07-01"},
                 {RelocationSupplierFiltersUiTest.class, "2026-11-28", "2026-07-01"},
@@ -256,7 +280,7 @@ public class PageObjectContractTest {
                     fetch('/api/v1/storages/inventory/low-value-resources?page=0&amp;size=25');
                   ">25</button>
                 </div>
-                <button aria-label="Наступна" onclick="
+                <button aria-label="Наступна сторінка" onclick="
                   document.querySelector('#page').textContent='Сторінка 2 з 2';
                   document.querySelector('tbody').innerHTML='<tr><td>Створене списання</td></tr>';
                   fetch('/api/v1/storages/inventory/low-value-resources?page=1&amp;size=25');
@@ -301,7 +325,7 @@ public class PageObjectContractTest {
     @Test
     public void logisticsUsesNativeTableRowsAndKeepsTheEmptyStateDistinctFromErrors() {
         page.setContent("""
-                <h1>Журнал переміщень</h1>
+                <h1>Логістика</h1>
                 <button role="tab" aria-selected="true">В дорозі</button>
                 <button role="tab" aria-selected="false" onclick="
                   this.setAttribute('aria-selected','true');
@@ -320,7 +344,7 @@ public class PageObjectContractTest {
                 </section>
                 <section role="tabpanel" id="history" hidden>
                   <table><thead><tr><th>Статус</th></tr></thead>
-                    <tbody><tr><td>Немає записів</td></tr></tbody></table>
+                    <tbody><tr><td data-testid="logistics-list-empty">Переміщень немає</td></tr></tbody></table>
                 </section>
                 <script>
                   setTimeout(() => {
@@ -370,9 +394,9 @@ public class PageObjectContractTest {
                         <section role="tabpanel">
                           <div>
                             <label>Від кого</label>
-                            <button role="combobox" id="location" aria-expanded="false"
+                            <button role="combobox" id="location" data-testid="relocation-list-filter-from" aria-expanded="false"
                               onclick="document.querySelector('#tree').hidden=false; this.setAttribute('aria-expanded','true')">
-                              Попередня локація
+                              <span>Попередня локація</span>
                             </button>
                           </div>
                         </section>
@@ -382,19 +406,19 @@ public class PageObjectContractTest {
                             document.querySelector('#location').setAttribute('aria-expanded', 'false');
                           }">
                           <input placeholder="Пошук...">
-                          <button onclick="document.querySelector('#location').textContent='Усі'; this.remove()">Скинути</button>
+                          <button onclick="document.querySelector('#location span').textContent='Від кого'; this.remove()">Скинути</button>
                           <button onclick="
-                            const selection = document.querySelector('#location');
-                            const cleared = selection.textContent === 'Усі';
+                            const selection = document.querySelector('#location span');
+                            const cleared = selection.textContent === 'Від кого';
                             selection.textContent = cleared ? this.textContent : selection.textContent + ' +1';
                             fetch('/api/v1/relocations?states=CREATED,CANCELLED&amp;fromIds=' + (cleared ? '52' : '1,52'));
-                          ">Динамічний відправник</button>
+                          "><span class="truncate">Динамічний відправник</span></button>
                         </div></div>
                         """)));
 
         var filters = new RelocationFiltersPage(page).open("active");
         filters.replaceLocation("Від кого", "Динамічний відправник", 52);
-        assertThat(filters.field("Від кого").locator("[role=combobox]").innerText())
+        assertThat(filters.field("Від кого").locator("span").innerText())
                 .isEqualTo("Динамічний відправник");
     }
 
@@ -407,8 +431,8 @@ public class PageObjectContractTest {
                         <button role="tab">В дорозі</button>
                         <button role="tab" onclick="this.setAttribute('aria-selected','true')">Видано</button>
                         <section role="tabpanel">
-                          <div><label>Від кого</label></div>
-                          <div><label>Тип</label>
+                          <button data-testid="relocation-list-filter-from">Від кого</button>
+                          <div data-slot="toggle-group" aria-label="Тип">
                             <button data-slot="toggle-group-item" onclick="change('type','RESOURCE')">Ресурси</button>
                             <button data-slot="toggle-group-item" onclick="change('type','EQUIPMENT')">Майно</button>
                           </div>
@@ -417,8 +441,8 @@ public class PageObjectContractTest {
                             <button data-testid="relocation-list-category-filter-item-42"
                               onclick="change('category','42')">Категорія A</button>
                           </div>
-                          <div><label>Виріб</label><button onclick="openPicker()">Пошук виробу</button></div>
-                          <div><label>Майно</label><button onclick="openPicker()">Пошук моделі</button></div>
+                          <div><label>Виріб</label><button data-testid="relocation-list-filter-product" onclick="openPicker()">Пошук виробу</button></div>
+                          <div><label>Майно</label><button data-testid="relocation-list-filter-equipment" onclick="openPicker()">Пошук моделі</button></div>
                         </section>
                         <div data-radix-popper-content-wrapper><div id="picker" data-state="open" hidden>
                           <input role="combobox">
@@ -449,6 +473,63 @@ public class PageObjectContractTest {
         filters.equipment("Модель A", 62L);
         filters.type("RESOURCE");
         filters.type("EQUIPMENT");
+    }
+
+    @Test
+    public void journalResolvesPartiesByHeadersInWideAndCompactTables() {
+        var journal = new RelocationPage(page);
+        page.setContent("""
+                <table><thead><tr><th></th><th>Маршрут</th><th>Ресурси</th><th>Статус</th></tr></thead>
+                <tbody><tr data-testid="relocation-row-31"><td></td>
+                  <td><div>Екіпаж А</div><div><span>→</span> Склад Б</div></td>
+                  <td>Вантаж</td><td>Завершено</td></tr>
+                  <tr><td colspan="4">Подробиці</td></tr></tbody></table>
+                """);
+        var compact = journal.getDisplayedJournalRows();
+        assertThat(compact).hasSize(1);
+        assertThat(compact.getFirst().getSenderName()).isEqualTo("Екіпаж А");
+        assertThat(compact.getFirst().getRecipientName()).isEqualTo("Склад Б");
+        assertThat(compact.getFirst().getInvoiceNumber()).isNull();
+        assertThat(compact.getFirst().getDescription()).isNull();
+
+        page.setContent("""
+                <table><thead><tr><th></th><th>Дата</th><th>Від</th><th>До</th>
+                  <th>№ накладної<br>Оплата</th><th>Примітки</th></tr></thead>
+                <tbody><tr data-testid="relocation-row-32"><td></td><td>28.12.2026</td>
+                  <td>Склад Б</td><td>Екіпаж А</td><td>INV-1</td><td>Контроль</td></tr></tbody></table>
+                """);
+        var wide = journal.getDisplayedJournalRows().getFirst();
+        assertThat(wide.getSenderName()).isEqualTo("Склад Б");
+        assertThat(wide.getRecipientName()).isEqualTo("Екіпаж А");
+        assertThat(wide.getInvoiceNumber()).isEqualTo("INV-1");
+        assertThat(wide.getDescription()).isEqualTo("Контроль");
+    }
+
+    @Test
+    public void receivedTransferWaitsForItsOwnRowAndCrew() {
+        page.setContent("""
+                <section role="tabpanel">
+                  <div data-testid="relocation-row-7">інший екіпаж</div>
+                  <div data-testid="relocation-row-9" hidden>маркер-9</div>
+                </section>
+                <script>
+                  const row = document.querySelector('[data-testid="relocation-row-9"]');
+                  setTimeout(() => row.hidden = false, 120);
+                  setTimeout(() => row.append(' екіпаж 9 → склад'), 250);
+                </script>
+                """);
+        new RelocationPage(page).expectTransferRow(9L, "маркер-9", "екіпаж 9");
+    }
+
+    @Test
+    public void inventoryWaitsForRequestActionAfterSessionCloses() {
+        page.setContent("""
+                <button data-testid="inventory-request-open" hidden>Запит на інвентаризацію</button>
+                <script>setTimeout(() => document.querySelector('button').hidden = false, 180)</script>
+                """);
+        var stock = new UnitManagementPage(page).waitForSessionOpenState(false);
+        assertThat(stock.isInventoryRequestButtonVisible()).isTrue();
+        assertThat(stock.isConductInventoryButtonEnabled()).isFalse();
     }
 
     @Test
@@ -566,7 +647,7 @@ public class PageObjectContractTest {
                     <thead><tr><th>Майно</th><th>Операція</th><th>Повідомлення</th></tr></thead>
                     <tbody><tr><td>Прилад А</td><td>Відправлено</td><td>Інв. № 123-TEST</td></tr></tbody>
                   </table>
-                  <p id="empty" hidden>Немає даних за вибраний період</p>
+                  <p id="empty" data-testid="operation-history-equipment-empty" hidden>Немає даних за вибраний період</p>
                 </section>
                 """);
         var history = new OperationHistoryTabsPage(page);
@@ -646,6 +727,25 @@ public class PageObjectContractTest {
 
         assertThat(view.dialog().isVisible()).isTrue();
         assertThat(page.url()).contains("view=list");
+    }
+
+    @Test
+    public void sidebarExpandsOnlyTheRequestedSectionAndIgnoresSimilarLinks() {
+        page.setContent("""
+                <aside data-sidebar="sidebar">
+                  <button data-testid="sidebar-section-production" aria-expanded="false">Виробництво</button>
+                  <a href="/planning/resources"><span>Ресурси планування</span></a>
+                  <button data-testid="sidebar-section-dictionaries" aria-expanded="false"
+                    onclick="this.setAttribute('aria-expanded','true'); document.getElementById('dict').hidden=false">
+                    Словники
+                  </button>
+                  <div id="dict" hidden><a href="/resources"><span>Ресурси</span><span>3</span></a></div>
+                </aside>
+                """);
+        assertThat(sidebar().isNavItemVisible(AppSidebarPage.GROUP_RESOURCES)).isTrue();
+        assertThat(page.getByTestId("sidebar-section-production").getAttribute("aria-expanded")).isEqualTo("false");
+        sidebar().openGroup(AppSidebarPage.GROUP_RESOURCES);
+        assertThat(URI.create(page.url()).getPath()).isEqualTo("/resources");
     }
 
     @Test

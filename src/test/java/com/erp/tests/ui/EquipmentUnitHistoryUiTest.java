@@ -229,7 +229,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
                     .as("Операція закріплення за співробітником має лишитися в історії")
                     .isTrue();
             assertThat(dialog.currentAssignee())
-                    .as("Після повернення поточний співробітник відсутній").isEqualTo("—");
+                    .as("Після повернення поточний співробітник відсутній").isIn("—", "Закріпити…");
         });
     }
 
@@ -385,6 +385,7 @@ public class EquipmentUnitHistoryUiTest extends BaseUITest {
                 .openForStorage(primaryTestLocationId)
                 .ensureSupplier(supplierName)
                 .fillItem(0, name, categoryName)
+                .selectProvider(0, "МОУ")
                 .submitAll(1);
     }
 

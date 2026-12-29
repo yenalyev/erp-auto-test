@@ -157,7 +157,7 @@ public class TechMapExcelFixture {
     public TechnologicalMapResponse createPreviousVersion() {
         var request = request("history", "PRODUCTION", work, product).build();
         var original = create(request);
-        var revision = request.toBuilder().output(List.of(new ResourceUsageRequest(product.getId(), 4.0))).build();
+        var revision = request.toBuilder().saveMode("MINOR").output(List.of(new ResourceUsageRequest(product.getId(), 4.0))).build();
         var response = maps.updateTechMap(ADMIN, original.getId(), revision);
         assertThat(response.statusCode()).as(response.asString()).isEqualTo(200);
         var revised = response.as(TechnologicalMapResponse.class);

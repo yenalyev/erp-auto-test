@@ -151,7 +151,8 @@ public class HttpClientInfrastructureTest {
             assertThat(wire.body()).contains("filename=\"акт.pdf\"", "filename=\"фото.png\"", "брак", "%PDF-first");
             assertThat(wire.body().indexOf("filename=\"акт.pdf\""))
                     .isLessThan(wire.body().indexOf("filename=\"фото.png\""));
-            assertThat(RequestDiagnostics.lastRequest()).doesNotContain(COOKIE, PASSWORD);
+            assertThat(RequestDiagnostics.lastRequest()).contains("Multipart parts:", "/echo")
+                    .doesNotContain(COOKIE, PASSWORD, "%PDF-first", "акт.pdf");
         }
     }
 

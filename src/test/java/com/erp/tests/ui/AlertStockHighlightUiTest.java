@@ -91,8 +91,10 @@ public class AlertStockHighlightUiTest extends BaseUITest {
         assertThat(stock.statusBadgeVariant(seed.yellow().getName(), UnitManagementPage.BADGE_BELOW_NORM))
                 .isEqualTo("warning");
 
-        assertThat(stock.hasStatusBadge(seed.green().getName(), UnitManagementPage.BADGE_ENOUGH))
-                .as("бейдж «достатньо»").isTrue();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(
+                stock.statusBadge(seed.green().getName(), UnitManagementPage.BADGE_ENOUGH).first())
+                .isVisible(new com.microsoft.playwright.assertions.LocatorAssertions.IsVisibleOptions()
+                        .setTimeout(10_000));
         assertThat(stock.statusBadgeVariant(seed.green().getName(), UnitManagementPage.BADGE_ENOUGH))
                 .isEqualTo("green");
 

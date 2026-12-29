@@ -2,6 +2,9 @@ package com.erp.fixtures;
 
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
+import com.erp.data.factories.storage.StorageDataFactory;
+import com.erp.enums.LocationFeature;
+import com.erp.enums.MilUnitType;
 import com.erp.enums.StorageAccessMode;
 import com.erp.enums.UserRole;
 import com.erp.models.response.CrewResourceCategoryStockResponse;
@@ -25,21 +28,37 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 @Slf4j
 public class CrewRegionFixture extends BaseFixture {
 
     private final StorageFixture storageFixture;
     private final StorageRegionFixture regionFixture;
+    private final MilUnitType unitType;
 
     public CrewRegionFixture(
             TestContext testContext,
             ApiExecutor apiExecutor,
             StorageFixture storageFixture,
             StorageRegionFixture regionFixture) {
+        this(testContext, apiExecutor, storageFixture, regionFixture, null);
+    }
+
+    /** The fly-points list resolves a battalion from the selected workspace, independently of CREWS membership. */
+    public CrewRegionFixture(TestContext testContext, ApiExecutor apiExecutor,
+                             StorageFixture storageFixture, StorageRegionFixture regionFixture,
+                             MilUnitType unitType) {
         super(testContext, apiExecutor);
         this.storageFixture = storageFixture;
         this.regionFixture = regionFixture;
+        this.unitType = unitType;
+    }
+
+    private StorageResponse createScenarioUnit(Long parentId, String prefix) {
+        if (unitType == null) return storageFixture.createUnitStorage(parentId, prefix);
+        return storageFixture.createStorage(StorageDataFactory.unitStorage(parentId, prefix)
+                .milUnitType(unitType).build());
     }
 
     @Builder
@@ -68,7 +87,7 @@ public class CrewRegionFixture extends BaseFixture {
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
-        StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
+        StorageResponse unit = createScenarioUnit(parentId, namePrefix + "unit-");
         StorageResponse crew = storageFixture.createCrewStorage(unit.getId(), namePrefix + "crew-");
 
         StorageRegionResponse region = regionFixture.createRegion(
@@ -95,7 +114,7 @@ public class CrewRegionFixture extends BaseFixture {
             StorageResponse warehouse, boolean attachedToFlyPoint, String namePrefix) {
         Long parentId = warehouse.getParent() != null
                 ? warehouse.getParent().getId() : warehouse.getId();
-        StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
+        StorageResponse unit = createScenarioUnit(parentId, namePrefix + "unit-");
         StorageResponse flyPoint = attachedToFlyPoint
                 ? storageFixture.createFlyPointStorage(unit.getId(), namePrefix + "fp-") : null;
         StorageResponse crew = storageFixture.createCrewStorage(
@@ -121,7 +140,7 @@ public class CrewRegionFixture extends BaseFixture {
             StorageResponse warehouse, String namePrefix) {
         Long parentId = warehouse.getParent() != null
                 ? warehouse.getParent().getId() : warehouse.getId();
-        StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
+        StorageResponse unit = createScenarioUnit(parentId, namePrefix + "unit-");
         StorageResponse flyPointA = storageFixture.createFlyPointStorage(unit.getId(), namePrefix + "fpA-");
         StorageResponse flyPointB = storageFixture.createFlyPointStorage(unit.getId(), namePrefix + "fpB-");
         StorageRegionResponse region = regionFixture.createRegion(
@@ -148,7 +167,7 @@ public class CrewRegionFixture extends BaseFixture {
 
     public CrewRegionScenario prepareSingleCrewScenarioUnder(String namePrefix, long parentId,
                                                               long issuerStorageId, Long... memberStorageIds) {
-        StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
+        StorageResponse unit = createScenarioUnit(parentId, namePrefix + "unit-");
         StorageResponse crew = storageFixture.createCrewStorage(unit.getId(), namePrefix + "crew-");
 
         StorageRegionResponse region = regionFixture.createRegion(
@@ -256,7 +275,7 @@ public class CrewRegionFixture extends BaseFixture {
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
-        StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
+        StorageResponse unit = createScenarioUnit(parentId, namePrefix + "unit-");
         StorageResponse flyPoint = storageFixture.createFlyPointStorage(unit.getId(), namePrefix + "fp-");
         StorageResponse crew = storageFixture.createCrewStorage(flyPoint.getId(), namePrefix + "crew-");
 
@@ -283,11 +302,29 @@ public class CrewRegionFixture extends BaseFixture {
      */
     @Step("FIXTURE: підготувати область CREWS з точкою вильоту")
     public CrewRegionScenario prepareFlyPointScenario(String namePrefix) {
+        return prepareFlyPointScenario(namePrefix, false);
+    }
+
+    @Step("FIXTURE: підготувати UNIT без власного складу для дашборда точок вильоту")
+    public CrewRegionScenario prepareFlyPointDashboardScenario(String namePrefix) {
+        return prepareFlyPointScenario(namePrefix, true);
+    }
+
+    private CrewRegionScenario prepareFlyPointScenario(String namePrefix, boolean crewHostOnly) {
         Long memberId = ConfigProvider.getPrimaryTestLocationId();
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
-        StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
+        // RELOCATIONS makes an internal location a STORAGE, whereas the dashboard groups by UNIT.
+        StorageResponse unit;
+        if (crewHostOnly) {
+            var request = StorageDataFactory.unitStorage(parentId, namePrefix + "unit-")
+                    .features(Set.of(LocationFeature.CREWS));
+            if (unitType != null) request.milUnitType(unitType);
+            unit = storageFixture.createStorage(request.build());
+        } else {
+            unit = createScenarioUnit(parentId, namePrefix + "unit-");
+        }
         StorageResponse flyPoint = storageFixture.createFlyPointStorage(unit.getId(), namePrefix + "fp-");
 
         StorageRegionResponse region = regionFixture.createRegion(
@@ -314,7 +351,7 @@ public class CrewRegionFixture extends BaseFixture {
         StorageResponse member = storageFixture.getById(UserRole.ADMIN, memberId);
         Long parentId = member.getParent() != null ? member.getParent().getId() : memberId;
 
-        StorageResponse unit = storageFixture.createUnitStorage(parentId, namePrefix + "unit-");
+        StorageResponse unit = createScenarioUnit(parentId, namePrefix + "unit-");
         StorageResponse flyPointA = storageFixture.createFlyPointStorage(unit.getId(), namePrefix + "fpA-");
         StorageResponse flyPointB = storageFixture.createFlyPointStorage(unit.getId(), namePrefix + "fpB-");
 

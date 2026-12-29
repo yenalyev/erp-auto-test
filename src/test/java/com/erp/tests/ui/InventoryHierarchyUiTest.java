@@ -149,8 +149,7 @@ public class InventoryHierarchyUiTest extends BaseUITest {
         assertThat(stock.isHierarchyCheckboxVisible())
                 .as("Чекбокс «По всій ієрархії» прибрано з /inventory")
                 .isFalse();
-        PlaywrightAssertions.assertThat(page.locator("[data-slot='card-title']").getByText(external.getName(),
-                new Locator.GetByTextOptions().setExact(true))).isVisible();
+        PlaywrightAssertions.assertThat(page.locator("h1 + div")).hasText(external.getName());
         Locator totalColumn = page.locator("table thead th")
                 .filter(new Locator.FilterOptions().setHas(page.getByTestId("inventory-hint-total")));
         PlaywrightAssertions.assertThat(totalColumn).isVisible();

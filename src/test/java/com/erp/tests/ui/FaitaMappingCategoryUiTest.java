@@ -52,14 +52,12 @@ public class FaitaMappingCategoryUiTest extends BaseUITest {
         String defaultName = kind == Kind.AMMO ? "Боєприпас" : "Ініціатори";
         String otherName = kind == Kind.AMMO ? "Ініціатори" : "Боєприпас";
         attachScreenshot(testId + " — початкова форма співставлення");
-        if (!keyboard) {
-            dictionary.expectSelectedCategories(List.of(defaultName));
-        }
         fixture = new FaitaMappingCategoryFixture(testContext, apiExecutor);
         fixture.prepare();
-        if (keyboard) {
-            dictionary.selectCategories(fixture, List.of(defaultName), true);
-        }
+        var defaults = fixture.configuredChips(kind == Kind.AMMO ? "resource" : "initiator");
+        assertThat(defaults).contains(defaultName);
+        dictionary.expectSelectedCategories(defaults);
+        dictionary.selectCategories(fixture, List.of(defaultName), keyboard);
         dictionary.searchAndExpect(fixture, List.of(defaultName), fixture.marker, false, testId);
         dictionary.selectCategories(fixture, List.of(otherName), keyboard);
         dictionary.searchAndExpect(fixture, List.of(otherName), fixture.marker, false, testId);
@@ -78,7 +76,7 @@ public class FaitaMappingCategoryUiTest extends BaseUITest {
         if (edit) dictionary.openEdit(0);
         else dictionary.dataRows().first().getByRole(AriaRole.BUTTON,
                 new Locator.GetByRoleOptions().setName("Співставити").setExact(true)).click();
-        if (!keyboard) dictionary.expectSelectedCategories(List.of(defaultName));
+        dictionary.expectSelectedCategories(defaults);
         attachScreenshot(testId + " — повторне відкриття з початковою категорією");
         dictionary.cancelCreation();
     }
@@ -93,7 +91,7 @@ public class FaitaMappingCategoryUiTest extends BaseUITest {
     public void initiatorEditCategoryFilter() throws Exception { verify(Kind.INITIATORS, true, "TC-FMAP-UI-023", false); }
 
     @Test @TestCaseId("TC-FMAP-UI-024")
-    @Description("Незалежна клавіатурна перевірка фільтрації в обох формах. Mouse-сценарії залишаються FAIL на дефекті накладання popup.")
+    @Description("Незалежна клавіатурна перевірка фільтрації в обох формах.")
     public void ammoKeyboardCategoryFilterBothForms() throws Exception {
         verify(Kind.AMMO, false, "TC-FMAP-UI-024", true);
         cleanupOwnedCatalog();
@@ -101,7 +99,7 @@ public class FaitaMappingCategoryUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-FMAP-UI-025")
-    @Description("Незалежна клавіатурна перевірка фільтрації в обох формах. Mouse-сценарії залишаються FAIL на дефекті накладання popup.")
+    @Description("Незалежна клавіатурна перевірка фільтрації в обох формах.")
     public void initiatorKeyboardCategoryFilterBothForms() throws Exception {
         verify(Kind.INITIATORS, false, "TC-FMAP-UI-025", true);
         cleanupOwnedCatalog();

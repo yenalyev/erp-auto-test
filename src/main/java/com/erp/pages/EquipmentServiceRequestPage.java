@@ -64,15 +64,12 @@ public class EquipmentServiceRequestPage extends BasePage {
     public void openCategories(){navigateTo(ConfigProvider.getBaseUrl()+"/equipment-categories","Категорії служби");}
     @Step("UI: створити категорію служби {name} у довіднику")
     public void createServiceCategory(String name){
-        openCategories();page.getByTestId("service-category-add").click();
-        page.getByTestId("service-category-new-name").fill(name);page.getByTestId("service-category-new-save").click();
-        assertThat(page.getByTestId("service-category-new-row")).isHidden();
-        assertThat(page.getByTestId(Pattern.compile("service-category-row-\\d+$"))).containsText(new String[]{name});
-    }
-    @Step("UI: створити власну категорію служби у bulk edit")
-    public void createBulkServiceCategory(String name){
-        page.getByTestId("equipment-bulk-service-category").click();page.getByTestId("equipment-bulk-service-category-new").click();
-        page.getByTestId("equipment-bulk-service-category-new-name").fill(name);page.getByTestId("equipment-bulk-service-category-new-save").click();
-        assertThat(page.getByTestId("equipment-bulk-service-category")).containsText(name);
+        var directory = new ServiceCategoryPage(page);
+        directory.open();
+        directory.add(name);
+        assertThat(directory.nameInput()).isHidden();
+        directory.search().fill(name);
+        assertThat(page.getByTestId(Pattern.compile("equipment-category-row-\\d+$"))
+                .filter(new Locator.FilterOptions().setHasText(name))).isVisible();
     }
 }

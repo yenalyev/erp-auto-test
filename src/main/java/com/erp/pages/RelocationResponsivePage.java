@@ -12,11 +12,11 @@ import java.util.regex.Pattern;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class RelocationResponsivePage extends BasePage {
-    // Measured in the real UI and explicitly accepted by the user on 2026-10-28.
+    // useRelocationTableLayout with the open sidebar (248px) and page padding (24px).
     public static final int TABLE_MIN_WIDTH=1024;
-    public static final int ROUTE_MIN_WIDTH=1264;
-    public static final int COMPACT_MIN_WIDTH=1520;
-    public static final int FULL_MIN_WIDTH=1904;
+    public static final int ROUTE_MIN_WIDTH=1280;
+    public static final int COMPACT_MIN_WIDTH=1536;
+    public static final int FULL_MIN_WIDTH=1920;
     private final RelocationResponsiveFixture data;
     public RelocationResponsivePage(Page page,RelocationResponsiveFixture data) { super(page); this.data=data; }
 

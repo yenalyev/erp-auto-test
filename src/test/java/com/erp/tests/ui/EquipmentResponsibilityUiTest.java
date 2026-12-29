@@ -29,16 +29,18 @@ public class EquipmentResponsibilityUiTest extends BaseUITest {
     }
     private Locator serviceBulk(long id){
         assets.openAssets();attachScreenshot("Service assets — before selected bulk edit");
-        var edit=page.getByRole(AriaRole.BUTTON,new Page.GetByRoleOptions().setName("Редагувати вибране").setExact(true));
-        page.getByRole(AriaRole.CHECKBOX,new Page.GetByRoleOptions().setName("Обрати "+f.read(id).get("inventoryNumber")).setExact(true)).check();
-        attachScreenshot("Service assets — selected unit before bulk edit");
-        assertThat(edit).isVisible();
+        page.getByTestId("service-assets-row-" + id + "-check").click();
+        page.getByTestId("service-assets-group").click();
+        var edit = page.getByTestId("service-assets-group-responsible");
+        assertThat(edit).hasText("Відповідальна особа (1)");
         edit.click();
-        var dialog=page.getByRole(AriaRole.DIALOG);assertThat(dialog).isVisible();return dialog;
+        var dialog = page.getByTestId("service-assets-responsible-dialog");
+        assertThat(dialog).isVisible();
+        return dialog;
     }
 
     @Test @TestCaseId("TC-EQU-RESP-UI-001")
-    @Description("Служба: вибір у вітрині→Редагувати вибране. Поле Відповідальний, Не змінювати/Прибрати; Temporary use приховано. Запит нової особи виключено рішенням користувача 17.12.2026. Початковий readback незмінний; змішане UI попередження X/Y цим методом не покрите.")
+    @Description("Служба: вибір у вітрині→Групові дії. Відповідальна особа, Призначити/Зняти/Скасувати; Temporary use приховано. Запит нової особи виключено рішенням користувача 17.12.2026. Початковий readback незмінний; змішане UI попередження X/Y цим методом не покрите.")
     public void serviceBulkHasResponsibleAndMixedWarning(){
         long own=f.create("own",true),free=f.create("free",false);var before=f.data.equipment.snapshots(List.of(own,free));
         var role=f.serviceActor(getPlaywrightSessionProvider());f.data.grantLastActor(f.data.equipment.data.targetId,"equipment.read","location.read","equipment.update","relocation.create");
@@ -46,11 +48,13 @@ public class EquipmentResponsibilityUiTest extends BaseUITest {
         // The service view contains only marked assets. Its editor must still expose the requested field.
         // Mixed eligibility is exercised directly through the API; its UI warning remains a separate coverage gap.
         var dialog=serviceBulk(own);attachScreenshot("TC-EQU-RESP-UI-001 — service bulk form");
-        assertThat(assets.field(dialog,"Відповідальний")).isVisible();
+        assertThat(assets.field(dialog,"Відповідальна особа")).isVisible();
         assertThat(assets.field(dialog,"У тимчасовому використанні")).hasCount(0);
-        var combo=dialog.getByRole(AriaRole.COMBOBOX).filter(new Locator.FilterOptions().setHasText("Не змінювати"));
-        combo.first().click();assertThat(page.getByRole(AriaRole.OPTION,new Page.GetByRoleOptions().setName("Прибрати").setExact(true))).isVisible();
-        page.keyboard().press("Escape");page.keyboard().press("Escape");f.data.equipment.assertUnchanged(before);
+        assertThat(dialog.getByTestId("service-assets-responsible-submit")).isDisabled();
+        assertThat(dialog.getByTestId("service-assets-responsible-clear")).isEnabled();
+        dialog.getByTestId("service-assets-responsible-cancel").click();
+        assertThat(dialog).isHidden();
+        f.data.equipment.assertUnchanged(before);
     }
 
     @Test @TestCaseId("TC-EQU-RESP-UI-002")
@@ -83,17 +87,24 @@ public class EquipmentResponsibilityUiTest extends BaseUITest {
     }
 
     @Test @TestCaseId("TC-EQU-RESP-UI-003")
-    @Description("Дві колонки з точними назвами та реальні UI фільтри за особою/Не призначено незалежно по кожному полю. Кожен фільтр включає цільову одиницю і виключає контрольну.")
+    @Description("Обидві особи у спільній колонці та реальні UI фільтри за кожною особою або її відсутністю незалежно по кожному полю. Кожен фільтр включає цільову одиницю і виключає контрольну.")
     public void columnsAndIndependentUiFilters(){
         long assigned=f.create("assigned",true);f.create("empty",true);ok(f.responsible(List.of(assigned),f.remotePerson,UserRole.ADMIN));ok(f.assign(assigned,UserRole.ADMIN));
         login(UserRole.ADMIN,f.data.serviceA.getId());assets.openAssets();attachScreenshot("TC-EQU-RESP-UI-003 — assignment columns");
-        assertThat(page.getByRole(AriaRole.COLUMNHEADER,new Page.GetByRoleOptions().setName("Відповідальний").setExact(true))).isVisible();
-        assertThat(page.getByRole(AriaRole.COLUMNHEADER,new Page.GetByRoleOptions().setName("У тимчасовому використанні").setExact(true))).isVisible();
+        // Below 1440 px the responsible person moves into the name cell.
+        page.setViewportSize(1536, 960);
+        assertThat(assets.assetHeader("Відповідальна особа")).isVisible();
+        var people = page.getByTestId("service-assets-row-" + assigned).locator("td")
+                .filter(new Locator.FilterOptions().setHasText(f.remoteName));
+        assertThat(people).containsText("Використовує: " + f.localName);
+        page.setViewportSize(1280, 900);
+        assertThat(people).containsText(f.data.equipment.data.marker + "-assigned");
+        assertThat(people).containsText("Використовує: " + f.localName);
         for(String kind:List.of("responsible","assignee")){
             assets.chooseFilter(kind,kind.equals("responsible")?f.remoteName:f.localName);
             assertThat(page.getByRole(AriaRole.ROW).filter(new Locator.FilterOptions().setHasText(f.data.equipment.data.marker+"-assigned"))).isVisible();
             assertThat(page.getByRole(AriaRole.ROW).filter(new Locator.FilterOptions().setHasText(f.data.equipment.data.marker+"-empty"))).hasCount(0);
-            assets.chooseFilter(kind,"Не призначено");
+            assets.chooseFilter(kind,kind.equals("responsible")?"Без відповідальної особи":"Ніхто не користується");
             assertThat(page.getByRole(AriaRole.ROW).filter(new Locator.FilterOptions().setHasText(f.data.equipment.data.marker+"-empty"))).isVisible();
             assertThat(page.getByRole(AriaRole.ROW).filter(new Locator.FilterOptions().setHasText(f.data.equipment.data.marker+"-assigned"))).hasCount(0);
             page.getByTestId("service-assets-filter-reset").click();
@@ -110,12 +121,12 @@ public class EquipmentResponsibilityUiTest extends BaseUITest {
         try(var workbook=new XSSFWorkbook(new java.io.ByteArrayInputStream(bytes))){
             var sheet=workbook.getSheetAt(0);var formatter=new org.apache.poi.ss.usermodel.DataFormatter();Map<String,Integer> columns=new LinkedHashMap<>();
             for(var cell:sheet.getRow(sheet.getFirstRowNum()))columns.put(formatter.formatCellValue(cell),cell.getColumnIndex());
-            Allure.addAttachment("Workbook headers",columns.toString());assertThat(columns).containsKeys("Відповідальний","У тимчасовому використанні");
+            Allure.addAttachment("Workbook headers",columns.toString());assertThat(columns).containsKeys("Відповідальна особа служби","Відповідальний");
             var inventory=String.valueOf(f.read(id).get("inventoryNumber"));org.apache.poi.ss.usermodel.Row found=null;
             for(var row:sheet)for(var cell:row)if(inventory.equals(formatter.formatCellValue(cell)))found=row;
             assertThat(found).as("Exported own inventory number %s",inventory).isNotNull();
-            assertThat(formatter.formatCellValue(found.getCell(columns.get("Відповідальний")))).isEqualTo(f.remoteName);
-            assertThat(formatter.formatCellValue(found.getCell(columns.get("У тимчасовому використанні")))).isEqualTo(f.localName);
+            assertThat(formatter.formatCellValue(found.getCell(columns.get("Відповідальна особа служби")))).isEqualTo(f.remoteName);
+            assertThat(formatter.formatCellValue(found.getCell(columns.get("Відповідальний")))).isEqualTo(f.localName);
         }
     }
 

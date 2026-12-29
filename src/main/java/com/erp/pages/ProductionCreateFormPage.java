@@ -7,7 +7,6 @@ import com.microsoft.playwright.Request;
 import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
-import com.microsoft.playwright.options.SelectOption;
 import lombok.extern.slf4j.Slf4j;
 
 import java.net.URI;
@@ -26,10 +25,6 @@ public class ProductionCreateFormPage extends BasePage {
     private static final String PAGE_HEADING = "Запис про виготовлення";
     private static final String ALT_SECTION_TITLE = "Альтернативні ресурси";
     private static final String PRODUCT_LABEL = "Оберіть продукт...";
-    private static final String TECH_MAP_LABEL = "Тех. карта";
-    private static final String AMOUNT_LABEL = "Кількість";
-    private static final String BATCH_LABEL = "Номер партії";
-    private static final String EMPTY_ALT_OPTION = "Оберіть ресурс...";
     private static final String COMBOBOX_ITEM_SELECTOR = "[data-slot='combobox-item']";
 
     public ProductionCreateFormPage(Page page) {
@@ -99,45 +94,23 @@ public class ProductionCreateFormPage extends BasePage {
                 .first()
                 .click();
 
-        // After productId is set, techMapList loads. A single map is auto-selected; with multiple maps
-        // the placeholder remains selected, so the populated options are the readiness signal.
-        page.waitForCondition(
-                () -> {
-                    Locator select = techMapSelect();
-                    if (select.count() == 0) {
-                        return false;
-                    }
-                    String value = select.first().inputValue();
-                    return value != null && !value.isBlank()
-                            || select.first().locator("option").count() > 1;
-                },
+        // Radix keeps the form value in a native select and renders options in a portal.
+        page.waitForCondition(() -> techMapValue().locator("option:not([value=''])").count() > 0,
                 new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 
-    /**
-     * Selects tech map by label. When the product has exactly one map, tk-ui {@code SelectField}
-     * auto-selects it and keeps the control disabled — then this is a no-op wait for load.
-     */
     public ProductionCreateFormPage selectTechMap(String techMapName) {
         Locator select = techMapSelect();
-        page.waitForCondition(
-                () -> {
-                    if (select.count() == 0) {
-                        return false;
-                    }
-                    Locator first = select.first();
-                    if (first.isEnabled()) {
-                        return true;
-                    }
-                    String value = first.inputValue();
-                    return value != null && !value.isBlank();
-                },
-                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
-
-        if (select.first().isEnabled()) {
-            select.first().selectOption(new SelectOption().setLabel(techMapName));
+        if (select.isEnabled() && !select.innerText().trim().equals(techMapName)) {
+            select.click();
+            page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(techMapName).setExact(true)).click();
         }
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(select).hasText(techMapName);
+        return waitForRecipeInputs();
+    }
+
+    private ProductionCreateFormPage waitForRecipeInputs() {
         // Wait until tech-map GET populates groups (alt section) or fixed inputs.
         page.waitForCondition(
                 () -> isAlternativeResourcesSectionVisible()
@@ -148,21 +121,15 @@ public class ProductionCreateFormPage extends BasePage {
     }
 
     private Locator amountInput() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(AMOUNT_LABEL))
-                .locator("xpath=following-sibling::input[1]");
+        return page.locator("input[data-testid^='production-create-'][data-testid$='-amount']:not([data-testid*='-output-'])");
     }
 
     private Locator techMapSelect() {
-        Locator byLabel = page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(TECH_MAP_LABEL))
-                .locator("xpath=following-sibling::select[1]");
-        if (byLabel.count() > 0) {
-            return byLabel;
-        }
-        return page.locator("select").filter(new Locator.FilterOptions()
-                .setHas(page.locator("option").filter(new Locator.FilterOptions()
-                        .setHasText("Оберіть тех. карту"))));
+        return page.locator("button[data-testid^='production-create-'][data-testid$='-tech-map']").first();
+    }
+
+    private Locator techMapValue() {
+        return techMapSelect().locator("..").locator("select");
     }
 
     public ProductionCreateFormPage fillAmount(String amount) {
@@ -195,28 +162,45 @@ public class ProductionCreateFormPage extends BasePage {
     }
 
     public String getDate() {
-        return dateInput().inputValue();
+        return java.time.LocalDate.parse(dateInput().innerText().trim(),
+                java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy")).toString();
+    }
+
+    public void verifyDateCannotBeCleared() {
+        Locator trigger = dateInput();
+        String id = trigger.getAttribute("data-testid");
+        trigger.click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId(id + "-today")).isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId(id + "-clear")).hasCount(0);
+        page.keyboard().press("Escape");
     }
 
     public ProductionCreateFormPage fillDate(String date) {
-        dateInput().fill(date);
+        selectCalendarDate(dateInput(), java.time.LocalDate.parse(date));
         return this;
     }
 
     private Locator dateInput() {
-        return page.locator("label").filter(new Locator.FilterOptions().setHasText("Дата"))
-                .locator("xpath=following-sibling::input[1]").first();
+        return page.locator("button[data-testid^='production-create-'][data-testid$='-date']").first();
     }
 
     public ProductionCreateFormPage selectTechMapById(long id) {
-        if (String.valueOf(id).equals(techMapSelect().first().inputValue())) {
-            return this;
+        var select = techMapSelect();
+        // A native select may default to its first option while the visible Radix
+        // trigger still shows the placeholder. That is not a selected recipe.
+        if (select.getAttribute("data-placeholder") != null
+                || "Оберіть тех. карту...".equals(select.innerText().trim())
+                || !String.valueOf(id).equals(techMapValue().inputValue())) {
+            var option = page.getByTestId(select.getAttribute("data-testid") + "-" + id);
+            select.click();
+            Response recipe = page.waitForResponse(r -> r.request().method().equals("GET")
+                            && URI.create(r.url()).getPath().endsWith("/technological-maps/" + id),
+                    option::click);
+            org.assertj.core.api.Assertions.assertThat(recipe.status()).as("GET tech map %s", id).isEqualTo(200);
+            recipe.finished();
         }
-        page.waitForResponse(r -> r.request().method().equals("GET")
-                        && r.url().contains("/technological-maps/" + id),
-                () -> techMapSelect().first().selectOption(String.valueOf(id)));
-        page.waitForCondition(() -> techMapSelect().first().inputValue().equals(String.valueOf(id)),
-                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
+        waitForRecipeInputs();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(techMapValue()).hasValue(String.valueOf(id));
         return this;
     }
 
@@ -243,8 +227,12 @@ public class ProductionCreateFormPage extends BasePage {
     }
 
     public ProductionCreateFormPage selectRawInputBatch(String resourceName, java.util.UUID batchUuid) {
-        page.locator("select option[value='" + batchUuid + "']")
-                .first().locator("xpath=..").selectOption(batchUuid.toString());
+        Locator select = page.locator("select").filter(new Locator.FilterOptions()
+                .setHas(page.locator("option[value='" + batchUuid + "']"))).first();
+        Locator trigger = select.locator("..").locator("button[data-testid*='-raw-batch-']");
+        trigger.click();
+        page.getByTestId(trigger.getAttribute("data-testid") + "-" + batchUuid).click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(select).hasValue(batchUuid.toString());
         return this;
     }
 
@@ -268,13 +256,15 @@ public class ProductionCreateFormPage extends BasePage {
     }
 
     public String getSelectedTechMapLabel() {
-        return techMapSelect().first().locator("option:checked").innerText().trim();
+        return techMapSelect().innerText().trim();
     }
 
     public String getBatchRecipeHint() {
         Locator hint = page.locator("p")
                 .filter(new Locator.FilterOptions().setHasText("Техкарту визначено партією"));
-        return hint.count() > 0 && hint.first().isVisible() ? hint.first().innerText().trim() : "";
+        // The hint can unmount between a visibility probe and innerText() when the recipe unlocks.
+        return hint.and(page.locator(":visible")).allInnerTexts().stream()
+                .findFirst().orElse("").trim();
     }
 
     public boolean isAlternativeSelectionDisabled(String groupName) {
@@ -282,10 +272,8 @@ public class ProductionCreateFormPage extends BasePage {
     }
 
     private Locator batchNumberInput() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(BATCH_LABEL))
-                .locator("xpath=following-sibling::input[1]")
-                .first();
+        return page.locator("input[data-testid^='production-create-'][data-testid$='-batch-number']"
+                + ":not([data-testid*='-output-'])").first();
     }
 
     public boolean isAlternativeResourcesSectionVisible() {
@@ -298,28 +286,25 @@ public class ProductionCreateFormPage extends BasePage {
     }
 
     public String getSelectedAlternativeResourceLabel(String groupName) {
-        Locator select = alternativeSelectForGroup(groupName);
-        return select.locator("option:checked").innerText().trim();
+        return alternativeSelectForGroup(groupName).innerText().trim();
     }
 
     public ProductionCreateFormPage selectAlternativeResource(String groupName, String optionLabelSubstring) {
         Locator select = alternativeSelectForGroup(groupName);
-        Locator option = select.locator("option").filter(new Locator.FilterOptions()
-                .setHasText(optionLabelSubstring));
-        String value = option.first().getAttribute("value");
-        select.selectOption(value);
-        page.waitForTimeout(200);
+        select.click();
+        page.getByRole(AriaRole.OPTION).filter(new Locator.FilterOptions()
+                .setHasText(optionLabelSubstring)).click();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(select).containsText(optionLabelSubstring);
         return this;
     }
 
-    public ProductionCreateFormPage clearAlternativeSelection(String groupName) {
-        Locator select = alternativeSelectForGroup(groupName);
-        Locator option = select.locator("option").filter(new Locator.FilterOptions()
-                .setHasText(EMPTY_ALT_OPTION));
-        String value = option.first().getAttribute("value");
-        select.selectOption(value != null ? value : "");
-        page.waitForTimeout(200);
-        return this;
+    public java.util.List<String> alternativeChoices(String groupName) {
+        alternativeSelectForGroup(groupName).click();
+        var options = page.getByRole(AriaRole.LISTBOX).getByRole(AriaRole.OPTION);
+        options.first().waitFor();
+        var choices = options.allInnerTexts();
+        page.keyboard().press("Escape");
+        return choices;
     }
 
     public boolean isSubmitEnabled() {
@@ -396,8 +381,7 @@ public class ProductionCreateFormPage extends BasePage {
     }
 
     private Locator alternativeSelectForGroup(String groupName) {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(groupName))
-                .locator("xpath=following-sibling::select[1]");
+        return page.getByLabel(groupName, new Page.GetByLabelOptions().setExact(true))
+                .and(page.locator("[data-testid^='production-create-'][data-testid*='-group-']"));
     }
 }

@@ -534,6 +534,18 @@ public class UserFixture extends BaseFixture {
         trackedGlobalRoleIds.clear();
     }
 
+    /** Supply a missing custom role only in an isolated worker, and clean it up with its users. */
+    public AccessRoleResponse transportRequestRole() {
+        String name = TransportRequestRoleFixture.ROLE_NAME;
+        if (ConfigProvider.isIsolatedLocalWorker()
+                && accessFixture.listRoles().stream().noneMatch(role -> name.equals(role.getName()))) {
+            AccessRoleResponse role = accessFixture.createGlobalRole(name, List.of("logistics-request.create"));
+            trackedGlobalRoleIds.add(role.getId());
+            return role;
+        }
+        return accessFixture.roleByName(name);
+    }
+
     public void trackUserByUsername(String username) { trackForCleanup(findUserIdByUsername(username)); }
 
     public String findUserIdByUsername(String username) {

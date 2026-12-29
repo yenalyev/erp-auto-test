@@ -131,6 +131,7 @@ public class ResourceResponsibleUnitApiTest extends BaseFunctionalTest {
         b.put("responsibleUnit", "NONE"); b.put("notes", data.marker + "-B");
         apiExecutor.sessionCookies(UserRole.ADMIN);
         var barrier = new CyclicBarrier(2);
+        Set<String> committed = new HashSet<>();
         try (var pool = Executors.newFixedThreadPool(2)) {
             Callable<long[]> first = () -> concurrentPut(id, a, barrier);
             Callable<long[]> second = () -> concurrentPut(id, b, barrier);
@@ -138,10 +139,12 @@ public class ResourceResponsibleUnitApiTest extends BaseFunctionalTest {
             long[] ta = fa.get(60, TimeUnit.SECONDS), tb = fb.get(60, TimeUnit.SECONDS);
             Allure.addAttachment("Concurrent intervals nanoTime", Arrays.toString(ta) + " / " + Arrays.toString(tb));
             assertThat(Math.max(ta[0], tb[0])).isLessThan(Math.min(ta[1], tb[1]));
+            if (ta[2] == 200) committed.add("SZU:" + data.marker + "-A");
+            if (tb[2] == 200) committed.add("NONE:" + data.marker + "-B");
         }
+        assertThat(committed).as("At least one concurrent edit must commit").isNotEmpty();
         var after = data.raw(id);
-        assertThat(after.get("responsibleUnit") + ":" + after.get("notes"))
-                .isIn("SZU:" + data.marker + "-A", "NONE:" + data.marker + "-B");
+        assertThat(after.get("responsibleUnit") + ":" + after.get("notes")).isIn(committed);
         var finalPayload = data.payload(id);
         assertThat(without(finalPayload, "responsibleUnit", "notes")).isEqualTo(without(a, "responsibleUnit", "notes"));
         data.assertSiblingUnchanged();
@@ -152,8 +155,12 @@ public class ResourceResponsibleUnitApiTest extends BaseFunctionalTest {
         long start = System.nanoTime();
         var r = data.update(id, UserRole.ADMIN, body);
         long end = System.nanoTime();
-        assertThat(r.statusCode()).isEqualTo(200);
-        return new long[]{start, end};
+        assertThat(r.statusCode()).isIn(200, 409);
+        if (r.statusCode() == 409) {
+            assertThat(r.jsonPath().getString("errors[0].messages[0]"))
+                    .contains("Дані змінив інший користувач");
+        }
+        return new long[]{start, end, r.statusCode()};
     }
 
     @Test @TestCaseId("TC-RES-SERVICE-API-007")

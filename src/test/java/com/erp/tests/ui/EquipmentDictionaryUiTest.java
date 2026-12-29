@@ -19,6 +19,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 
 @Epic("Master Data")
 @Feature("Довідники — Обладнання")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class EquipmentDictionaryUiTest extends BaseUITest {
     private EquipmentDictionaryFixture fixture;
 
@@ -35,11 +36,12 @@ public class EquipmentDictionaryUiTest extends BaseUITest {
 
     @Test
     @TestCaseId("TC-EQD-UI-001")
-    @Description("Довідники ресурсів → вкладка Обладнання відкриває /equipment-models, а не журнал одиниць /equipment.")
+    @Description("Майно → Моделі майна відкриває /equipment-models і показує створені моделі.")
     public void opensEquipmentTabFromResourceDictionaries() {
         page.navigate(ConfigProvider.getBaseUrl() + "/resources");
         var dictionary = new EquipmentDictionaryPage(page);
-        dictionary.awaitData(() -> new AppSidebarPage(page).openPageTab("Майно"));
+        var sidebar = new AppSidebarPage(page).waitForSidebarLoaded().openGroup(AppSidebarPage.GROUP_EQUIPMENT);
+        dictionary.awaitData(() -> sidebar.openPageTab(AppSidebarPage.TAB_EQUIPMENT_MODELS));
         assertThat(page).hasURL(java.util.regex.Pattern.compile(".*/equipment-models(?:\\?.*)?$"));
         dictionary.search(fixture.marker);
         dictionary.expectNames(fixture.ascendingNames());
@@ -114,7 +116,7 @@ public class EquipmentDictionaryUiTest extends BaseUITest {
         dictionary.expectNames(List.of(fixture.alpha));
         dictionary.search(fixture.marker.toUpperCase(Locale.ROOT)).expectNames(fixture.ascendingNames());
         dictionary.search(fixture.marker + "-missing").expectNames(List.of());
-        assertThat(page.getByText("Немає записів", new com.microsoft.playwright.Page.GetByTextOptions().setExact(true))).isVisible();
+        assertThat(page.getByTestId("equipment-models-empty")).isVisible();
         dictionary.search("");
         assertThat(dictionary.rows()).not().hasCount(0);
         dictionary.search(fixture.marker).expectNames(fixture.ascendingNames());

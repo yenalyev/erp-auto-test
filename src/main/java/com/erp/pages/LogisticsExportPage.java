@@ -19,7 +19,7 @@ public class LogisticsExportPage extends BasePage {
     @Step("Відкрити Логістику")
     public LogisticsExportPage open() {
         navigateTo(ConfigProvider.getBaseUrl() + "/logistics", "Логістика");
-        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Журнал переміщень")).waitFor();
+        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Логістика")).waitFor();
         return this;
     }
 

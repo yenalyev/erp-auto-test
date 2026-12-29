@@ -79,7 +79,7 @@ public class RelocationFiltersUiTest extends BaseUITest {
         journal.type("EQUIPMENT");
         assertThat(journal.hasField("Категорія")).isFalse();
         assertThat(journal.hasField("Виріб")).isFalse();
-        assertThat(journal.hasField("Обладнання")).isTrue();
+        assertThat(journal.hasField("Майно")).isTrue();
         journal.equipment(data.modelNameA, data.modelA);
         int count = data.expectedEquipmentIds(tab).size();
         Map<String, Integer> equipment = new LinkedHashMap<>(resourceNames(0, 0, 0));

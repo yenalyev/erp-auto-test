@@ -5,6 +5,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# A Java child process on Windows can otherwise decode UTF-8 git blobs using the OEM code page.
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $migration = git -C $BackendRepo show "${Revision}:src/main/resources/db/migration/V228__equipment_history_assignments.sql"
 if ($LASTEXITCODE -ne 0) { throw "Cannot read V228 from $Revision" }
 $fixture = Get-Content (Join-Path $PSScriptRoot 'equipment-assignment-backfill-fixture.sql') -Encoding UTF8
@@ -35,12 +37,12 @@ try {
     @($fixture; 'BEGIN;'; $migration; 'COMMIT;'; $verify;
         'CREATE TEMP TABLE first_assignment_events AS SELECT * FROM actual_assignment_events;';
         'BEGIN;'; $migration; 'COMMIT;'; $verify; $assert) |
-        docker run --rm --network none --pull never -i postgres:17.0 bash -euc '
+        docker run --rm --network none --pull never -i postgres:17.0 bash -euc ('
             install -o postgres -g postgres -d /tmp/equipment-pg
             gosu postgres initdb -D /tmp/equipment-pg --no-locale --encoding=UTF8 --auth=trust >/dev/null
             gosu postgres pg_ctl -D /tmp/equipment-pg -o "-k /tmp -c listen_addresses=" -l /tmp/equipment-pg.log -w start >/dev/null
             psql -h /tmp -U postgres -X -v ON_ERROR_STOP=1
-        '
+        '.Replace("`r", ""))
     $migrationExit = $LASTEXITCODE
 } finally {
     $OutputEncoding = $originalEncoding

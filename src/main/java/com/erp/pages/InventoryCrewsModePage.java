@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 public class InventoryCrewsModePage extends BasePage {
 
     private static final String PATH = "/inventory";
-    private static final String PAGE_TITLE_TEXT = "Управління запасами";
+    private static final String PAGE_TITLE_TEXT = "Залишки";
     private static final String CREWS_MODE_LABEL = "Запаси екіпажів";
     private static final String OPEN_INVENTORY_BUTTON = "Відкрити інвентаризацію";
     private static final String CLOSE_INVENTORY_BUTTON = "Закрити інвентаризацію";
@@ -48,7 +48,7 @@ public class InventoryCrewsModePage extends BasePage {
 
     public InventoryCrewsModePage waitForLoaded() {
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-        page.getByText(PAGE_TITLE_TEXT)
+        page.locator("h1").filter(new Locator.FilterOptions().setHasText(PAGE_TITLE_TEXT))
                 .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }

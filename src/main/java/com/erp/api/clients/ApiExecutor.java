@@ -254,6 +254,14 @@ public class ApiExecutor {
     }
 
     @Step("API Request: PUT /relocations/equipment/{id}/receive as {role}")
+    public Response attachEquipmentReceiptFile(Long id, Long storageId, EquipmentRelocationReceiveEditRequest request,
+                                               UserRole role, SessionClient.UploadFile file) {
+        var endpoint = ApiEndpointDefinition.EQUIPMENT_RELOCATION_PUT_UPDATE_RECEIVE;
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartFiles(
+                endpoint.getHttpMethod(), endpoint.getPath(id, storageId), cookies, request, "files", java.util.List.of(file)));
+    }
+
+    @Step("API Request: PUT /relocations/equipment/{relocationId}/receive as {role}")
     public Response executeEquipmentRelocationUpdateReceive(Long relocationId,
                                                             Long storageId,
                                                             EquipmentRelocationReceiveEditRequest request,
@@ -341,7 +349,16 @@ public class ApiExecutor {
     public Response executeSupplierInvoiceCreate(UserRole role, Object request, byte[] file) {
         return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartJsonFilePost(
                 ApiEndpointDefinition.SUPPLIER_INVOICE_CREATE.getPath(), cookies,
-                request, "files", file, "invoice.png", "image/png"));
+                request, "files", file, "invoice.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+    }
+
+    @Step("API: отримати майно з Excel накладною як {role}")
+    public Response executeEquipmentReceipt(Map<String, Object> request, UserRole role, byte[] invoice) {
+        return executeWithSessionRetry(role, cookies -> apiClient.executeMultipartJsonFilePost(
+                ApiEndpointDefinition.EQUIPMENT_POST_RECEIPTS.getPath(), cookies,
+                request, "files", invoice, "invoice.xlsx",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
     }
 
     @Step("API: upload tech map attachment as {role}")

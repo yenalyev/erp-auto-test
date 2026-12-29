@@ -1,7 +1,11 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.enums.BusinessRole;
 import com.erp.enums.RelocationState;
+import com.erp.fixtures.AccessFixture;
+import com.erp.fixtures.UserFixture;
+import com.erp.models.access.GrantScopeKind;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.CrewRegionFixture;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
@@ -26,6 +30,7 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -40,6 +45,8 @@ public class CrewIssuanceUITest extends BaseUITest {
     private static final String ISSUER_NAME = "UI Тест Видав";
     private static final String ISSUER_RANK = "Сержант";
 
+    private UserFixture users;
+    private UserFixture.BusinessActor issuer;
     private CrewRegionFixture crewFixture;
     private RelocationFixture relocationFixture;
     private ResourceFixture resourceFixture;
@@ -75,6 +82,15 @@ public class CrewIssuanceUITest extends BaseUITest {
         hierarchyScenario = crewFixture.prepareHierarchyScenario("ui-crew-hier-");
         attachedScenario = crewFixture.prepareAttachedCrewScenario("ui-crew-label-");
 
+        users = new UserFixture(testContext, apiExecutor);
+        issuer = users.createBusinessActor(getPlaywrightSessionProvider(), BusinessRole.BUSINESS_UNIT_OWNER,
+                List.of(storageFixture.getById(UserRole.ADMIN, memberStorageId)));
+        AccessFixture access = new AccessFixture(testContext, apiExecutor);
+        for (CrewRegionScenario scenario : List.of(flatScenario, hierarchyScenario, attachedScenario)) {
+            access.ensureGrants(issuer.userId(), List.of(UserFixture.CREW_READ_ROLE_NAME), List.of(),
+                    GrantScopeKind.SUBTREE, scenario.unit().getId());
+        }
+
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         resourceId = resource.getId();
         resourceName = resource.getName().trim();
@@ -82,6 +98,7 @@ public class CrewIssuanceUITest extends BaseUITest {
 
     @AfterClass(alwaysRun = true)
     public void cleanupCrewIssuanceArtifacts() {
+        if (users != null) users.deactivateTrackedUsers();
         TestArtifactCleanup.cleanupRegionsAndStorages(regionFixture, storageFixture);
     }
 
@@ -95,9 +112,15 @@ public class CrewIssuanceUITest extends BaseUITest {
     @TestCaseId("TC-UI-CREW-001")
     @Story("Issue to crew button visibility")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Керівник створеної локації-учасника області CREWS бачить кнопку «Видати на екіпаж».")
+    @Description("Керівник локації-учасника з правом перегляду екіпажів у підрозділі бачить кнопку «Видати на екіпаж».")
     public void testIssueToCrewButtonVisible() {
-        RelocationPage relocationPage = new RelocationPage(page).open();
+        // Creation options depend on crews.read, separate from the location owner role.
+        // Record the owner-only response before checking the same issuer as the submit flow.
+        var ownerOptions = page.waitForResponse(r -> r.url().contains("/relocations/creation-options"),
+                () -> new RelocationPage(page).open());
+        Allure.addAttachment("Owner-only creation options", ownerOptions.status() + " " + ownerOptions.text());
+        RelocationPage relocationPage = openIssuerJournal();
+        PlaywrightAssertions.assertThat(page.getByTestId("relocation-create-more")).isVisible();
         assertThat(relocationPage.isIssueToCrewButtonVisible())
                 .as("Кнопка «Видати на екіпаж» має бути видимою")
                 .isTrue();
@@ -108,11 +131,11 @@ public class CrewIssuanceUITest extends BaseUITest {
     @TestCaseId("TC-UI-CREW-002")
     @Story("Happy path crew issuance")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Плоска ієрархія: підрозділ → екіпаж → ресурс → submit → «В дорозі»; finish відправником → «Видано»")
+    @Description("Плоска ієрархія: підрозділ → екіпаж → ресурс → submit → «В дорозі»; приймання через API (ADMIN) → «Видано» у відправника")
     public void testHappyPathCrewIssuance() {
+        RelocationPage relocationPage = new RelocationPage(page);
         String marker = "TC-UI-CREW-002-" + System.currentTimeMillis();
-        RelocationPage relocationPage = new RelocationPage(page).open();
-        RelocationCreateOutputCrewPage crewForm = relocationPage.clickIssueToCrew();
+        RelocationCreateOutputCrewPage crewForm = openIssuanceForm();
 
         crewForm.selectUnitByName(flatScenario.unit().getName())
                 .selectCrewByName(flatScenario.crew().getName())
@@ -135,14 +158,16 @@ public class CrewIssuanceUITest extends BaseUITest {
         RelocationResponse inTransit = relocationFixture.findInTransitByDescription(
                 UserRole.PRIMARY_LOCATION_OWNER, memberStorageId, marker);
         assertThat(inTransit).isNotNull();
+        // Acceptance belongs to the receiving crew. The sender stays signed in for both UI checks.
         relocationFixture.resolve(
-                UserRole.PRIMARY_LOCATION_OWNER, inTransit.getId(), memberStorageId, RelocationState.FINISHED);
+                UserRole.ADMIN, inTransit.getId(), flatScenario.crew().getId(), RelocationState.FINISHED);
 
         page.reload();
         relocationPage.waitForLoaded();
         relocationPage.openSentTab();
 
-        assertThat(relocationPage.isRowWithTextVisible(resourceName)).isTrue();
+        PlaywrightAssertions.assertThat(page.getByTestId("relocation-row-" + inTransit.getId()))
+                .containsText(resourceName);
         assertThat(relocationPage.getDisplayedJournalRows())
                 .as("У «Видано» колонка «До» має містити назву екіпажу, не «_приховано_»")
                 .anySatisfy(row -> {
@@ -178,8 +203,7 @@ public class CrewIssuanceUITest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Обрати батьківський UNIT-A → екіпаж не порожній")
     public void testParentUnitPopulatesCrewCombobox() {
-        RelocationPage relocationPage = new RelocationPage(page).open();
-        RelocationCreateOutputCrewPage crewForm = relocationPage.clickIssueToCrew();
+        RelocationCreateOutputCrewPage crewForm = openIssuanceForm();
 
         crewForm.selectUnitByName(hierarchyScenario.unit().getName());
         assertThat(crewForm.isCrewComboboxEmpty())
@@ -192,14 +216,13 @@ public class CrewIssuanceUITest extends BaseUITest {
     @TestCaseId("TC-UI-CREW-026")
     @Story("Fly point in product list label")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Після вибору attached CREW заголовок показує «Список продукції (точка вильоту - {назва})»")
+    @Description("Після вибору attached CREW заголовок показує «Список продукції — (точка вильоту - {назва})»")
     public void testProductListLabelShowsFlyPointForAttachedCrew() {
-        RelocationCreateOutputCrewPage crewForm = new RelocationPage(page).open()
-                .clickIssueToCrew()
+        RelocationCreateOutputCrewPage crewForm = openIssuanceForm()
                 .selectUnitByName(attachedScenario.unit().getName())
                 .selectCrewByName(attachedScenario.crew().getName());
 
-        String expected = "Список продукції (точка вильоту - "
+        String expected = "Список продукції — (точка вильоту - "
                 + attachedScenario.flyPoint().getName() + ")";
         crewForm.attachScreenshot("TC-UI-CREW-026 — attached crew fly point label");
         assertThat(crewForm.getProductListLabel())
@@ -211,17 +234,16 @@ public class CrewIssuanceUITest extends BaseUITest {
     @TestCaseId("TC-UI-CREW-027")
     @Story("No fly point in product list label")
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Після вибору unattached CREW заголовок показує «Список продукції (точки вильоту немає)»")
+    @Description("Після вибору unattached CREW заголовок показує «Список продукції — (точки вильоту немає)»")
     public void testProductListLabelShowsNoFlyPointForUnattachedCrew() {
-        RelocationCreateOutputCrewPage crewForm = new RelocationPage(page).open()
-                .clickIssueToCrew()
+        RelocationCreateOutputCrewPage crewForm = openIssuanceForm()
                 .selectUnitByName(flatScenario.unit().getName())
                 .selectCrewByName(flatScenario.crew().getName());
 
         crewForm.attachScreenshot("TC-UI-CREW-027 — unattached crew label");
         assertThat(crewForm.getProductListLabel())
                 .as("Заголовок списку продукції для екіпажу без точки вильоту")
-                .isEqualTo("Список продукції (точки вильоту немає)");
+                .isEqualTo("Список продукції — (точки вильоту немає)");
     }
 
     @Test(priority = 47)
@@ -230,8 +252,7 @@ public class CrewIssuanceUITest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Після зміни attached CREW на unattached заголовок оновлюється і не містить стару точку вильоту")
     public void testProductListLabelUpdatesWhenCrewChanges() {
-        RelocationCreateOutputCrewPage crewForm = new RelocationPage(page).open()
-                .clickIssueToCrew()
+        RelocationCreateOutputCrewPage crewForm = openIssuanceForm()
                 .selectUnitByName(attachedScenario.unit().getName())
                 .selectCrewByName(attachedScenario.crew().getName());
 
@@ -244,7 +265,7 @@ public class CrewIssuanceUITest extends BaseUITest {
         crewForm.attachScreenshot("TC-UI-CREW-028 — label after crew change");
         assertThat(crewForm.getProductListLabel())
                 .as("Після зміни екіпажу заголовок не повинен містити стару точку")
-                .isEqualTo("Список продукції (точки вильоту немає)")
+                .isEqualTo("Список продукції — (точки вильоту немає)")
                 .doesNotContain(attachedScenario.flyPoint().getName());
     }
 
@@ -323,8 +344,7 @@ public class CrewIssuanceUITest extends BaseUITest {
     @Severity(SeverityLevel.CRITICAL)
     @Description("Кількість > stock → submit disabled; допустима кількість → submit enabled")
     public void testStockValidationBlocksExcessiveAmount() {
-        RelocationPage relocationPage = new RelocationPage(page).open();
-        RelocationCreateOutputCrewPage crewForm = relocationPage.clickIssueToCrew();
+        RelocationCreateOutputCrewPage crewForm = openIssuanceForm();
 
         crewForm.selectUnitByName(flatScenario.unit().getName())
                 .selectCrewByName(flatScenario.crew().getName())
@@ -348,7 +368,7 @@ public class CrewIssuanceUITest extends BaseUITest {
     @Severity(SeverityLevel.NORMAL)
     @Description("API setup createSend → UI /history картка «Видано» delta")
     public void testIssuedSummaryCardAfterCrewSend() {
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 memberStorageId,
                 flatScenario.crew().getId(),
@@ -361,6 +381,17 @@ public class CrewIssuanceUITest extends BaseUITest {
         double amount = historyPage.getSummaryCardAmountForResource("Видано", resourceName);
         assertThat(amount).isGreaterThanOrEqualTo(ISSUE_AMOUNT - 0.01);
         historyPage.attachScreenshot("TC-UI-CREW-009 — issued summary card");
+    }
+
+    private RelocationPage openIssuerJournal() {
+        page.context().clearCookies();
+        injectSessionCookies(authService.getSessionForUser(issuer.username(), issuer.password()), sessionCookieDomain());
+        injectWorkspaceView(issuer.username(), memberStorageId);
+        return new RelocationPage(page).open();
+    }
+
+    private RelocationCreateOutputCrewPage openIssuanceForm() {
+        return openIssuerJournal().clickIssueToCrew();
     }
 
     private void injectRoleSession(UserRole role, long selectedStorageId) {

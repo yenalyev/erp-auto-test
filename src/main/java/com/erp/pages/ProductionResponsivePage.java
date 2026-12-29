@@ -14,8 +14,7 @@ public class ProductionResponsivePage extends BasePage {
 
     @Step("Обрати тип робіт «Розбір» у журналі")
     public void selectDisassemble() {
-        page.getByText("Тип робіт", new Page.GetByTextOptions().setExact(true))
-                .locator("xpath=following-sibling::button[1]").click();
+        page.getByTestId("production-filter-type").click();
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("Розбір").setExact(true)).click();
     }
 

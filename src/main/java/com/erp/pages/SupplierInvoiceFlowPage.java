@@ -56,6 +56,16 @@ public class SupplierInvoiceFlowPage extends BasePage {
         field("form-supplier").click(); field("form-supplier").fill(name);
         field("form-supplier-"+id).click();
     }
+    @Step("Обрати лише службу {id} для накладної")
+    public void selectOnlyService(long id) {
+        Locator target = field("form-service-" + id);
+        target.check();
+        for (Locator checked : page.locator("[data-testid^='supplier-invoice-form-service-'][aria-checked='true']").all()) {
+            if (!checked.getAttribute("data-testid").equals(target.getAttribute("data-testid"))) checked.uncheck();
+        }
+        assertThat(target).isChecked();
+    }
+
     @Step("UI: choose Create model for {name} in {linePrefix}")
     public void createModel(String linePrefix,String name) {
         field(linePrefix+"-item").getByRole(com.microsoft.playwright.options.AriaRole.COMBOBOX).click();

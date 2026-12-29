@@ -2,6 +2,11 @@ package com.erp.tests.rbac;
 
 import com.erp.annotations.TestCaseId;
 import com.erp.data.RbacAccessMatrix;
+import com.erp.data.RequestBodyFactory;
+import com.erp.fixtures.InventoryFixture;
+import com.erp.models.request.PlanRequest;
+import com.erp.utils.config.ConfigProvider;
+import java.time.YearMonth;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.RbacFixture;
 import com.erp.models.rbac.EndpointAccessRule;
@@ -87,14 +92,9 @@ public class RbacAccessMatrixTest extends BaseRbacTest {
 
         // === EXECUTION ===
         addAllureParameters(rule, role, expectedStatusCode, accessType);
-        attachRequestDetails(rule, role);
-
-        // Використовуємо ApiExecutor, який успадкований від BaseTest
-        Response response = executeRequestAsRole(
-                rule,
-                role,
-                rule.getRequestBody()
-        );
+        Object body = requestForActor(rule, role);
+        attachRequestDetails(rule, role, body);
+        Response response = executeWithPreconditions(rule, role, body);
 
         attachResponseDetails(response);
 
@@ -128,22 +128,91 @@ public class RbacAccessMatrixTest extends BaseRbacTest {
     private void validateAllowedAccess(EndpointAccessRule rule, Response response, UserRole role) {
         boolean allowsEmptyBody = rule.getHttpMethod() == Method.DELETE
                 || response.statusCode() == 204
+                || "STORAGE_PUT_UNARCHIVE".equals(rule.getEndpointName())
+                || "STORAGE_PUT_ADD_LOCATION_LINKS".equals(rule.getEndpointName())
+                || "USER_POST_RESET_MFA".equals(rule.getEndpointName())
                 || "INCIDENT_POST_CREATE".equals(rule.getEndpointName())
                 || "INCIDENT_DELETE_BY_RELOCATION".equals(rule.getEndpointName());
         if (!allowsEmptyBody) {
             assertThat(response.body().asString()).isNotEmpty();
         }
 
+        validateScope(rule, response, role);
         if (rule.hasSchema()) {
             attachSchemaValidationInfo(rule, response);
             SchemaRegistry.validateIfSuccess(response, rule);
         }
     }
 
+    private void validateScope(EndpointAccessRule rule, Response response, UserRole role) {
+        var endpoint = rule.getEndpointDefinition();
+        if (rule.getContextKey() == ContextKey.OWNER_INCORRECT_STORAGE_ID) {
+            switch (endpoint) {
+                case PRODUCTION_GET_ALL_BY_STORE_ID, RELOCATION_GET_ALL_BY_STORE_ID ->
+                        assertThat(response.jsonPath().getList("content")).as("Unknown location").isEmpty();
+                case ASSEMBLY_READINESS_GET_BY_STORAGE ->
+                        assertThat(response.jsonPath().getList("$")).as("Unknown location").isEmpty();
+                default -> { }
+            }
+        }
+        if (role != UserRole.PRIMARY_LOCATION_OWNER && role != UserRole.SECONDARY_LOCATION_OWNER) return;
+        switch (endpoint) {
+            case PLAN_GET_ALL_ADMIN -> {
+                Long location = role == UserRole.PRIMARY_LOCATION_OWNER
+                        ? ConfigProvider.getPrimaryTestLocationId() : ConfigProvider.getSecondaryTestLocationId();
+                var ids = response.jsonPath().getList("storage.id", Long.class);
+                if (role == UserRole.PRIMARY_LOCATION_OWNER) assertThat(ids).isNotEmpty();
+                assertThat(ids).as("Plans must be limited to the actor's location").allMatch(location::equals);
+            }
+            case PLAN_POST_CREATE -> testContext.set(ContextKey.RBAC_OWNER_PLAN_ID, response.jsonPath().getLong("id"));
+            case STORAGE_GET_CREW_UNITS, STORAGE_GET_CREW_NAMES ->
+                    assertThat(response.jsonPath().getList("$")).as("No crews.read grant").isEmpty();
+            case RELOCATION_GET_CREATION_OPTIONS ->
+                    assertThat(response.jsonPath().getBoolean("hasCrews")).isFalse();
+            default -> { }
+        }
+    }
+
+    private Object requestForActor(EndpointAccessRule rule, UserRole role) {
+        // A successful POST consumes the unique name, serial or month before the next actor.
+        return switch (rule.getEndpointDefinition()) {
+            case TECH_MAP_CREATE, PROJECT_PRODUCTION_POST_CREATE, PROJECT_PRODUCTION_TEMPLATE_POST_CREATE ->
+                    RequestBodyFactory.generate(rule.getEndpointDefinition(), testContext);
+            case PLAN_POST_CREATE -> {
+                var plan = (PlanRequest) rule.getRequestBody();
+                var month = YearMonth.of(plan.getYear(), plan.getMonth());
+                if (role == UserRole.PRIMARY_LOCATION_OWNER) month = month.plusMonths(3);
+                yield plan.toBuilder().year(month.getYear()).month(month.getMonthValue()).build();
+            }
+            default -> rule.getRequestBody();
+        };
+    }
+
+    private Response executeWithPreconditions(EndpointAccessRule rule, UserRole role, Object body) {
+        var endpoint = rule.getEndpointDefinition();
+        if (endpoint != com.erp.api.endpoints.ApiEndpointDefinition.STORAGE_INVENTORY_STATUS_PUT
+                && endpoint != com.erp.api.endpoints.ApiEndpointDefinition.STORAGE_INVENTORY_PUT) {
+            return executeRequestAsRole(rule, role, body);
+        }
+        var inventory = new InventoryFixture(testContext, apiExecutor);
+        long location = ConfigProvider.getPrimaryTestLocationId();
+        inventory.ensureClosed(location);
+        try {
+            if (endpoint == com.erp.api.endpoints.ApiEndpointDefinition.STORAGE_INVENTORY_STATUS_PUT) {
+                inventory.requestInventory(location, UserRole.ADMIN, "RBAC inventory approval");
+            } else {
+                inventory.openSession(location);
+            }
+            return executeRequestAsRole(rule, role, body);
+        } finally {
+            inventory.ensureClosed(location);
+        }
+    }
+
     @Step("Attach Details")
-    private void attachRequestDetails(EndpointAccessRule rule, UserRole role) {
+    private void attachRequestDetails(EndpointAccessRule rule, UserRole role, Object body) {
         String details = String.format("Endpoint: %s\nMethod: %s\nRole: %s\nBody: %s",
-                rule.getFullPath(), rule.getHttpMethod(), role, rule.getRequestBody());
+                rule.getFullPath(), rule.getHttpMethod(), role, body);
         Allure.addAttachment("Request Info", details);
     }
 

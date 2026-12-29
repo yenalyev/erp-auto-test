@@ -48,7 +48,7 @@ public class RelocationSupplierFiltersPage extends RelocationFiltersPage {
             page.keyboard().press("Escape");
             page.waitForCondition(() -> !"true".equals(input.getAttribute("aria-expanded")));
         }
-        field("Дата відправки").locator("label").click();
+        input.blur();
     }
 
     public void selectSupplier(String supplier) {
@@ -56,14 +56,31 @@ public class RelocationSupplierFiltersPage extends RelocationFiltersPage {
         selected.add(supplier);
         supplierAction(selected, () -> page.getByRole(AriaRole.OPTION,
                 new Page.GetByRoleOptions().setName(supplier).setExact(true)).click());
-        page.waitForCondition(() -> new HashSet<>(chips()).equals(new HashSet<>(selected)));
         closeSuppliers();
-        assertThat(chips()).containsExactlyInAnyOrderElementsOf(selected);
+        verifySelectedSuppliers();
     }
 
     public List<String> chips() {
         return field("Постачальник").locator("[data-slot='combobox-chip']").allInnerTexts()
                 .stream().map(String::trim).toList();
+    }
+
+    private void verifySelectedSuppliers() {
+        var field = field("Постачальник");
+        var more = field.getByTestId("relocation-list-filter-supplier-more");
+        if (selected.size() <= 1) {
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(more).hasCount(0);
+            assertThat(chips()).containsExactlyElementsOf(selected);
+            return;
+        }
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(more)
+                .hasText("+" + (selected.size() - 1));
+        assertThat(chips().getFirst()).isEqualTo(selected.getFirst());
+        more.hover();
+        var hidden = page.locator("[data-slot='tooltip-content']:visible > div");
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(hidden).hasCount(selected.size() - 1);
+        assertThat(hidden.allInnerTexts()).containsExactlyInAnyOrderElementsOf(selected.subList(1, selected.size()));
+        page.keyboard().press("Escape");
     }
 
     public void assertVisibleTotal(String unit, int amount) {
@@ -84,9 +101,19 @@ public class RelocationSupplierFiltersPage extends RelocationFiltersPage {
         Locator chip = field("Постачальник").locator("[data-slot='combobox-chip']")
                 .filter(new Locator.FilterOptions().setHasText(supplier));
         selected.remove(supplier);
-        supplierAction(selected, () -> chip.locator("[data-slot='combobox-chip-remove']").click());
+        if (chip.isVisible()) {
+            supplierAction(selected, () -> chip.locator("[data-slot='combobox-chip-remove']").click());
+        } else {
+            // Only the first selection has a remove button. Toggle a collapsed option in the list.
+            searchSuppliers("");
+            var option = page.getByRole(AriaRole.OPTION,
+                    new Page.GetByRoleOptions().setName(supplier).setExact(true));
+            com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(option)
+                    .hasAttribute("aria-selected", "true");
+            supplierAction(selected, option::click);
+        }
         closeSuppliers();
-        assertThat(chips()).containsExactlyInAnyOrderElementsOf(selected);
+        verifySelectedSuppliers();
     }
 
     @Override

@@ -62,7 +62,7 @@ public class TechMapCukrarniaEditUiTest extends BaseUITest {
         var form = openFromWorkspace(true, "TC-TM-CUK-UI-002");
         form.fillInputAmount(0, "3");
         form.attachScreenshot("TC-TM-CUK-UI-002 — нова норма");
-        var updated = save();
+        var updated = verifySave(form.saveNewVersion(data.source.getId(), "Зміна норми ресурсу"));
         assertThat(updated.getId()).isNotEqualTo(data.source.getId());
         assertThat(updated.getVersion()).isEqualTo(data.source.getVersion() + 1);
         assertThat(updated.getGroupId()).isEqualTo(data.source.getGroupId());
@@ -206,6 +206,10 @@ public class TechMapCukrarniaEditUiTest extends BaseUITest {
         Response response = page.waitForResponse(r -> r.request().method().equals("PUT")
                         && URI.create(r.url()).getPath().endsWith("/api/v1/technological-maps/" + data.source.getId()),
                 () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Зберегти").setExact(true)).click());
+        return verifySave(response);
+    }
+
+    private TechnologicalMapResponse verifySave(Response response) {
         if (response.status() == 200) data.track(io.restassured.path.json.JsonPath.from(response.text()).getLong("id"),
                 data.grandchild.getId());
         assertThat(response.status()).as(response.text()).isEqualTo(200);

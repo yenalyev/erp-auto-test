@@ -741,7 +741,7 @@ public enum ApiEndpointDefinition {
     RESOURCE_GET_ALL(
             "/api/v1/resources",
             Method.GET,
-            "schemas/resource-list-schema.json",
+            "schemas/resource-page-schema.json",
             "Get all resources - ",
             null,  // no request body
             new TypeReference<List<ResourceResponse>>() {},  // ✅ Type-safe List
@@ -2434,6 +2434,10 @@ public enum ApiEndpointDefinition {
             new TypeReference<List<StorageItemResponse>>() {},
             null
     ),
+
+    STORAGE_INVENTORY_STOCK_HISTORY(
+            "/api/v1/storages/{id}/inventory/history", Method.GET, null,
+            "Opening stock intervals and corrections", null, new TypeReference<List<Map<String, Object>>>() {}, null),
 
     STORAGE_INVENTORY_GET_TRACKED(
             "/api/v1/storages/{id}/inventory?size=50",

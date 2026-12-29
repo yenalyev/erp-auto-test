@@ -91,7 +91,7 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
         journal.changeFilters(filters(), journal::clear);
         verify(journal, filters(), "TC-NSP-XLSX-UI-002 — очищено всі фільтри",
                 fixture.alpha, fixture.both, fixture.decoy, fixture.noResources, fixture.older);
-        assertThat(page.getByPlaceholder("Назва продукту...")).hasValue("");
+        assertThat(page.getByTestId("non-series-production-product-search")).hasValue("");
         assertThat(journal.resourceSearchInput()).hasValue("");
     }
 
@@ -120,7 +120,7 @@ public class NonSeriesExcelExportUiTest extends BaseUITest {
         page.getByRole(AriaRole.COMBOBOX).last().click();
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("25").setExact(true)).click();
         assertThat(page.getByText("Сторінка 1 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Далі").setExact(true)).click();
+        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Наступна сторінка").setExact(true)).click();
         assertThat(page.getByText("Сторінка 2 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
         assertThat(page.locator("tbody tr")).hasCount(1);
         journal.waitForDisplayedTotalVolume(BigDecimal.valueOf(49));

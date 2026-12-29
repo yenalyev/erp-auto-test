@@ -4,6 +4,7 @@ import com.erp.utils.config.ConfigProvider;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.PlaywrightException;
+import com.microsoft.playwright.Response;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -97,7 +98,7 @@ public class TechnologicalMapFormPage extends BasePage {
         page.waitForURL("**/technological-maps/update/**",
                 new Page.WaitForURLOptions().setTimeout(uiTimeoutMs()));
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Створіть нову версію тех. карти"))
+        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Редагування тех. карти"))
                 .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         // First paint is an empty form (loading starts false). Wait until GET fills the type
         // or the fetch error banner appears — otherwise input comboboxes stay disabled.
@@ -271,6 +272,48 @@ public class TechnologicalMapFormPage extends BasePage {
         return this;
     }
 
+    public Response saveNewVersion(long techMapId, String comment) {
+        requestStructuralUpdateConfirmation(techMapId);
+        return confirmNewVersion(techMapId, comment);
+    }
+
+    public TechnologicalMapFormPage requestStructuralUpdateConfirmation(long techMapId) {
+        String path = "/api/v1/technological-maps/" + techMapId;
+        var preview = page.waitForResponse(
+                response -> "POST".equals(response.request().method())
+                        && java.net.URI.create(response.url()).getPath().equals(path + "/changes-preview"),
+                new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
+                () -> page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
+                        .setName(SUBMIT_BUTTON_TEXT).setExact(true)).click());
+        if (!preview.ok()) {
+            throw new AssertionError("Tech map changes preview failed with HTTP " + preview.status());
+        }
+
+        saveDialog().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        return this;
+    }
+
+    public Response confirmNewVersion(long techMapId, String comment) {
+        var saved = submitNewVersion(techMapId, comment);
+        if (!saved.ok()) {
+            throw new AssertionError("Tech map version update failed with HTTP " + saved.status());
+        }
+        return saved;
+    }
+
+    public Response submitNewVersion(long techMapId, String comment) {
+        String path = "/api/v1/technological-maps/" + techMapId;
+        Locator dialog = saveDialog();
+        dialog.getByTestId("technological-map-save-mode-major").click();
+        dialog.getByTestId("technological-map-save-comment").fill(comment);
+        var saved = page.waitForResponse(
+                response -> "PUT".equals(response.request().method())
+                        && java.net.URI.create(response.url()).getPath().equals(path),
+                new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
+                () -> dialog.getByTestId("technological-map-save-submit").click());
+        return saved;
+    }
+
     public TechnologicalMapFormPage waitForLiveGlobalPlanWarning(String planDescription) {
         liveGlobalPlanWarning()
                 .filter(new Locator.FilterOptions().setHasText(planDescription))
@@ -286,74 +329,38 @@ public class TechnologicalMapFormPage extends BasePage {
         return liveGlobalPlanWarning().isVisible();
     }
 
-    /** Save may either open the permission-gated modal or send PUT immediately. */
-    public void saveAndWaitForConfirmationOrUpdate() {
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
-                .setName(SUBMIT_BUTTON_TEXT).setExact(true)).click();
-        page.waitForCondition(() -> isReassignConfirmationVisible()
-                        || !page.url().contains("/technological-maps/update/"),
-                new Page.WaitForConditionOptions().setTimeout(uiTimeoutMs()));
-    }
-
     public String getGlobalPlanLinkHref(long globalPlanId) {
         return liveGlobalPlanWarning()
                 .locator("a[href='/global-plans/" + globalPlanId + "']")
                 .getAttribute("href");
     }
 
-    public TechnologicalMapFormPage requestStructuralUpdateConfirmation() {
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(SUBMIT_BUTTON_TEXT).setExact(true))
-                .click();
-        reassignConfirmation().waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
-        return this;
-    }
-
     public boolean isReassignConfirmationVisible() {
-        return reassignConfirmation().isVisible();
+        return planWarningInDialog().isVisible();
     }
 
     public String getReassignConfirmationText() {
-        return reassignConfirmation().innerText().trim();
+        return saveDialog().innerText().trim();
     }
 
     public String getReassignConfirmationTitle() {
-        return reassignConfirmation().locator("[data-slot='alert-dialog-title']").innerText().trim();
+        return saveDialog().getByRole(AriaRole.HEADING).innerText().trim();
     }
 
     public String getReassignConfirmationDescription() {
-        return reassignConfirmation().locator("[data-slot='alert-dialog-description']").innerText().trim();
+        return planWarningInDialog().innerText().trim();
     }
 
     public boolean isReassignConfirmationButtonVisible(String label) {
-        return reassignConfirmation()
-                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(label).setExact(true))
-                .isVisible();
+        return saveDialog().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions()
+                .setName(label).setExact(true)).isVisible();
     }
 
-    public TechnologicalMapFormPage dismissReassignConfirmation() {
-        reassignConfirmation()
-                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Скасувати").setExact(true))
-                .click();
-        reassignConfirmation().waitFor(new Locator.WaitForOptions()
+    public void dismissReassignConfirmation() {
+        saveDialog().getByTestId("technological-map-save-back").click();
+        saveDialog().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.HIDDEN)
                 .setTimeout(uiTimeoutMs()));
-        return this;
-    }
-
-    public int confirmReassignAndSubmit() {
-        try {
-            var response = page.waitForResponse(
-                    candidate -> candidate.url().contains("/api/v1/technological-maps/")
-                            && "PUT".equals(candidate.request().method()),
-                    new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
-                    () -> reassignConfirmation()
-                            .getByRole(AriaRole.BUTTON,
-                                    new Locator.GetByRoleOptions().setName(SUBMIT_BUTTON_TEXT).setExact(true))
-                            .click());
-            return response.status();
-        } catch (Exception e) {
-            throw new AssertionError("Structural tech-map update did not complete after confirmation", e);
-        }
     }
 
     private Locator typeCombobox() {
@@ -367,10 +374,12 @@ public class TechnologicalMapFormPage extends BasePage {
                 .first();
     }
 
-    private Locator reassignConfirmation() {
-        return page.locator("[role='alertdialog']")
-                .filter(new Locator.FilterOptions().setHasText("Створити нову версію техкарти?"))
-                .first();
+    private Locator saveDialog() {
+        return page.getByTestId("technological-map-save-dialog");
+    }
+
+    private Locator planWarningInDialog() {
+        return saveDialog().getByText("Розподіл у глобальних планах");
     }
 
     private boolean isTypeValueLoaded() {
@@ -384,19 +393,23 @@ public class TechnologicalMapFormPage extends BasePage {
         return type.count() == 0 ? "" : type.first().innerText().trim().replace('\n', ' ');
     }
 
+    private Locator errorMessage() {
+        return page.locator(".bg-red-50 span").or(saveDialog().locator(".text-red-600")).first();
+    }
+
     public boolean isErrorVisible() {
-        return page.locator(".bg-red-50").isVisible();
+        return errorMessage().isVisible();
     }
 
     public TechnologicalMapFormPage waitForErrorVisible() {
-        page.locator(".bg-red-50").first().waitFor(new Locator.WaitForOptions()
+        errorMessage().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
         return this;
     }
 
     public String getErrorText() {
-        return page.locator(".bg-red-50 span").innerText().trim();
+        return errorMessage().innerText().trim();
     }
 
     public boolean isOnCreatePage() {

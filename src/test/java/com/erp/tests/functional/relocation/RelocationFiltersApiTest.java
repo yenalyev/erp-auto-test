@@ -202,7 +202,21 @@ public class RelocationFiltersApiTest extends BaseFunctionalTest {
                 if (!sender) query.put(key, List.of(original));
                 List<Long> remaining = !sender && (tab.equals("sent") || tab.equals("received"))
                         ? List.of(data.siblingRelocationId) : List.of();
-                assertRows(query, remaining, remaining.isEmpty() ? List.of() : List.of(data.first));
+                try {
+                    assertRows(query, remaining, remaining.isEmpty() ? List.of() : List.of(data.first));
+                } catch (AssertionError mismatch) {
+                    // AC-06 applies to the first read. Diagnose cache lag without replacing that result.
+                    long start = System.nanoTime();
+                    try {
+                        PollUtils.waitUntil(() -> data.rows(query).stream().map(RelocationResponse::getId).sorted().toList(),
+                                ids -> ids.equals(remaining.stream().sorted().toList()), 5000, "Old parent after move");
+                        Allure.addAttachment("Hierarchy convergence after stale read",
+                                tab + " ms=" + (System.nanoTime() - start) / 1_000_000);
+                    } catch (RuntimeException | AssertionError probe) {
+                        mismatch.addSuppressed(probe);
+                    }
+                    throw mismatch;
+                }
                 assertResourceExcel(query, remaining.isEmpty() ? Map.of() : Map.of(data.first.getName(), 1));
                 query.put(key, List.of(data.alternateParent.getId()));
                 assertRows(query, data.expectedIds(tab), List.of(data.first));

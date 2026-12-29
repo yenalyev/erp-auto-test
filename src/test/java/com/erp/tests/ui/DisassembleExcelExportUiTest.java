@@ -14,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Epic("Production")
 @Feature("Розбір — експорт в Excel")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class DisassembleExcelExportUiTest extends BaseUITest {
     private DisassembleExcelExportFixture fixture;
 
@@ -34,7 +35,7 @@ public class DisassembleExcelExportUiTest extends BaseUITest {
             + "Перевірка реального журналу на власній динамічній локації.")
     public void exportIsAvailableForDisassemble() {
         var journal = new DisassembleExcelExportPage(page).open()
-                .search(fixture.input.getName(), fixture.first.getBatchNumber());
+                .search(fixture.input.getName(), fixture.first.getOutputs().getFirst().getBatchNumber());
         journal.attachScreenshot("TC-DIS-XLSX-UI-001 — Розбір перед експортом");
         journal.expectExportAvailable();
     }
@@ -47,7 +48,7 @@ public class DisassembleExcelExportUiTest extends BaseUITest {
     public void downloadedWorkbookContainsDisassembleRecords() throws Exception {
         var before = fixture.snapshot();
         var journal = new DisassembleExcelExportPage(page).open()
-                .search(fixture.input.getName(), fixture.first.getBatchNumber());
+                .search(fixture.input.getName(), fixture.first.getOutputs().getFirst().getBatchNumber());
         journal.attachScreenshot("TC-DIS-XLSX-UI-002 — фільтр ресурсу та локація");
         DisassembleExportAssertions.assertRecords(journal.download(),
                 List.of(fixture.first, fixture.second), fixture.input.getCategory().getName());

@@ -38,24 +38,21 @@ public class DefectExcelExportPage extends DefectsPage {
     }
 
     public DefectExcelExportPage toggleType(String label) {
-        page.locator("label").filter(new Locator.FilterOptions().setHasText("Тип браку"))
-                .locator("..").locator("button[aria-haspopup='dialog']").click();
-        reload(() -> page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.BUTTON,
+        page.getByTestId("defects-filter-type").click();
+        reload(() -> page.getByRole(AriaRole.DIALOG).getByRole(AriaRole.OPTION,
                 new Locator.GetByRoleOptions().setName(label).setExact(true)).click());
         page.keyboard().press("Escape");
         return this;
     }
 
     public DefectExcelExportPage clearFilters() {
-        // Current SUT renders an icon-only FilterX button without an accessible name.
-        reload(() -> page.getByRole(AriaRole.BUTTON).filter(new Locator.FilterOptions()
-                .setHas(page.locator("svg.lucide-funnel-x, svg.lucide-filter-x"))).click());
+        reload(() -> page.getByTestId("defects-filter-reset").click());
         return this;
     }
 
     public DefectExcelExportPage expectRows(List<DefectResponse> expected) {
         if (expected.isEmpty()) {
-            assertThat(page.getByText("Записів не знайдено", new Page.GetByTextOptions().setExact(true))).isVisible();
+            assertThat(page.getByTestId("defects-empty")).isVisible();
             return this;
         }
         assertThat(page.locator("table tbody tr")).hasCount(expected.size());
@@ -75,7 +72,7 @@ public class DefectExcelExportPage extends DefectsPage {
         }
         assertThat(page.getByText("Сторінка 1 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
         reload(() -> page.getByRole(AriaRole.BUTTON,
-                new Page.GetByRoleOptions().setName("Далі").setExact(true)).click());
+                new Page.GetByRoleOptions().setName("Наступна сторінка").setExact(true)).click());
         assertThat(page.getByText("Сторінка 2 з 2", new Page.GetByTextOptions().setExact(true))).isVisible();
         assertThat(page.locator("table tbody tr")).hasCount(1);
         return this;

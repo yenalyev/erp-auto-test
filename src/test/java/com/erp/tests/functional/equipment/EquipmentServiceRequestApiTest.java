@@ -318,7 +318,7 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
         assertThat(f.read(req).get("status")).isEqualTo("CANCELLED");f.assertMarkOnly(id,before,null);
         var softly=new org.assertj.core.api.SoftAssertions();
         for(var role:List.of(a,colleague)){
-            com.erp.fixtures.EquipmentServiceNotificationProbe.delivery(softly,created,role,req,"просить позначити",true);
+            com.erp.fixtures.EquipmentServiceNotificationProbe.delivery(softly,created,role,req,"просить закріпити майно за службою",true);
             com.erp.fixtures.EquipmentServiceNotificationProbe.delivery(softly,cancelled,role,req,"скасувала запит",true);
         }
         for(var role:List.of(creator,other)){
@@ -342,8 +342,10 @@ public class EquipmentServiceRequestApiTest extends BaseFunctionalTest {
         f.equipment.assertUnchanged(Map.of(ids.get(1),before.get(ids.get(1)),ids.get(2),before.get(ids.get(2))));
         var softly=new org.assertj.core.api.SoftAssertions();
         for(var pair:List.of(Map.entry(accepted,requests.get(0)),Map.entry(rejected,requests.get(1)))){
-            com.erp.fixtures.EquipmentServiceNotificationProbe.delivery(softly,pair.getKey(),creator,pair.getValue(),"розглянула запит",true);
-            for(var role:List.of(a,other))com.erp.fixtures.EquipmentServiceNotificationProbe.delivery(softly,pair.getKey(),role,pair.getValue(),"розглянула запит",false);
+            String decisionText = pair.getValue().equals(requests.get(0))
+                    ? "прийняла майно" : "відхилила запит: not our service";
+            com.erp.fixtures.EquipmentServiceNotificationProbe.delivery(softly,pair.getKey(),creator,pair.getValue(),decisionText,true);
+            for(var role:List.of(a,other))com.erp.fixtures.EquipmentServiceNotificationProbe.delivery(softly,pair.getKey(),role,pair.getValue(),"",false);
         }
         softly.assertAll();
     }

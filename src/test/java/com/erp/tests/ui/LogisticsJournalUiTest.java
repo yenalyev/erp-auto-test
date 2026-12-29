@@ -136,7 +136,7 @@ public class LogisticsJournalUiTest extends BaseUITest {
         waitForJournal(journal::clearFilters);
         Response empty = waitForJournal(() -> journal.selectProduct(UNUSED_PRODUCT));
         assertThat(query(empty.url())).containsEntry("productIds", List.of(String.valueOf(UNUSED_PRODUCT_ID)));
-        page.getByText("Немає записів").waitFor();
+        page.getByTestId("logistics-list-empty").waitFor();
 
         Response cleared = waitForJournal(journal::clearFilters);
         assertThat(query(cleared.url())).doesNotContainKey("productIds");
@@ -427,7 +427,11 @@ public class LogisticsJournalUiTest extends BaseUITest {
         row.put("date", date + "T12:00:00Z");
         row.put("receivedAt", date + "T13:00:00Z");
         row.put("canGenerateInvoice", false);
-        row.put("hasExternalInvoicePhoto", false);
+        // ReceiptDocumentsButton reads files.length even for a transfer without documents.
+        row.put("files", List.of());
+        row.put("version", 0);
+        row.put("createdAt", date + "T12:00:00Z");
+        row.put("updatedAt", date + "T13:00:00Z");
         row.put("isPaidByCash", false);
         row.put("paidAmount", 0);
         row.put("testProductId", productId);

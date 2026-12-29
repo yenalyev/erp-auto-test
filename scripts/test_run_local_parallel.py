@@ -13,6 +13,45 @@ from run_local_parallel import (REPOSITORY, REGRESSION_SUITE, Run, allow_nameles
                                 historical_class_durations, main, plan_regression, write_json)
 
 
+class BackendReadinessTest(unittest.TestCase):
+    def test_two_workers_wait_for_migrations_but_reject_unhealthy_backend(self):
+        run = Run.__new__(Run)
+        run.args = SimpleNamespace(workers=2)
+        run.wait = Mock(return_value={"status": "DOWN"})
+        with self.assertRaisesRegex(RuntimeError, "ERP backend health is not UP"):
+            run.verify_products({}, "unused", "unused")
+        run.wait.assert_called_once()
+        self.assertEqual(run.wait.call_args.args[0], "ERP backend")
+        self.assertGreaterEqual(run.wait.call_args.kwargs["seconds"], 300)
+
+
+class EquipmentMigrationTest(unittest.TestCase):
+    def test_isolated_migrations_use_manifest_commit_and_keep_failures(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            worker = {"folder": root}
+            run = Run.__new__(Run)
+            run.check_cancel = Mock()
+            run.args = SimpleNamespace(equipment_backend_repo=root)
+            run.manifest = {"aut": {"backend": {"commit": "a" * 40}}}
+            xml = root / "job.xml"
+            with patch("run_local_parallel.subprocess.run") as execute:
+                for body in ("<suite/>", "<suite>FixtureDryRunListener EquipmentAssignmentMigrationTest</suite>"):
+                    xml.write_text(body, encoding="utf-8")
+                    self.assertEqual(run.equipment_migrations(xml, worker, 1), [])
+                execute.assert_not_called()
+                xml.write_text('<class name="com.erp.tests.functional.equipment.EquipmentAssignmentMigrationTest"/>',
+                               encoding="utf-8")
+                execute.return_value.returncode = 1
+                args = run.equipment_migrations(xml, worker, 2)
+                self.assertEqual(execute.call_count, 3)
+                for call in execute.call_args_list:
+                    self.assertEqual(call.args[0][-2:], ["-Revision", "a" * 40])
+                self.assertIn("-Dequipment.migration.results=/artifacts/equipment-migrations-2", args)
+                self.assertEqual((root / "equipment-migrations-2" /
+                                  "test-equipment-assignment-backfill.ps1.exit").read_text(), "1")
+
+
 class WorkerPreparationTest(unittest.TestCase):
     def test_worker_user_profile_preserves_custom_fields_and_verification(self):
         provider_type = "org.keycloak.userprofile.UserProfileProvider"
@@ -67,19 +106,51 @@ class WorkerPreparationTest(unittest.TestCase):
                      "--cache-db-seed", "--restore-jobs", "2", "--manifest", "manifest.json",
                      "--dump", "dev.dump", "--realm", "realm.json", "--output", "target/run"]
         with (patch("run_local_parallel.sys.argv", arguments), patch("run_local_parallel.signal.signal"),
-              patch("run_local_parallel.Run") as runner):
+              patch("erp_resources.managed_run"), patch("run_local_parallel.Run") as runner):
             main()
             self.assertTrue(runner.call_args.args[0].cache_database_seed)
             self.assertEqual(runner.call_args.args[0].restore_jobs, 2)
 
-    def make_run(self, startup_workers=2, keep_workers=False, dynamic_dispatch=False):
+    def test_regression_worker_count_and_nonempty_assignments(self):
+        for count in (1, 4, 12, 2**31-1):
+            with self.subTest(count=count):
+                run = self.make_run(workers=count, startup_workers=10)
+                run.snapshot()
+                data = json.loads((run.output / "progress.json").read_text(encoding="utf-8"))
+                self.assertEqual(data["requestedWorkers"], count)
+                blocks = run.regression_plan["testBlocks"]
+                self.assertEqual(data["plannedWorkers"], min(count, blocks))
+                self.assertEqual(len(run.workers), min(count, blocks))
+                self.assertEqual(run.startup_concurrency, min(10, count, blocks))
+                self.assertTrue(all(w["testBlocks"] for w in run.workers))
+                self.assertEqual(sum(len(w["testBlocks"]) for w in run.workers), blocks)
+        for count in (0, -1):
+            with self.assertRaises(ValueError):
+                plan_regression(REPOSITORY, count)
+
+    def test_cli_only_accepts_positive_regression_worker_counts(self):
+        base = ["parallel", "--manifest", "manifest", "--dump", "dump", "--realm", "realm", "--output", "out"]
+        with (patch("run_local_parallel.signal.signal"), patch("erp_resources.managed_run"),
+              patch("run_local_parallel.Run") as runner):
+            with patch("run_local_parallel.sys.argv", base + ["--workers", "12", "--startup-workers", "6"]):
+                main()
+                self.assertEqual(runner.call_args.args[0].workers, 12)
+                self.assertEqual(runner.call_args.args[0].suite, "regression")
+            for option in (["--workers","0"], ["--workers","-1"], ["--workers","1.5"], ["--suite","pilot"]):
+                with patch("run_local_parallel.sys.argv", base + option), patch("sys.stderr"), self.assertRaises(SystemExit):
+                    main()
+            runner.assert_called_once()
+
+    def make_run(self, startup_workers=2, keep_workers=False, dynamic_dispatch=False, workers=3):
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         root = Path(folder.name)
+        (root / "test-cache").mkdir()
+        self.enterContext(patch("erp_resources.ROOT", root / "test-cache"))
         manifest = root / "manifest.json"
         manifest.write_text('{"aut": {}}', encoding="utf-8")
         run = Run(SimpleNamespace(
-            workers=3, startup_workers=startup_workers, suite="regression", run_id=str(uuid.uuid4()),
+            workers=workers, startup_workers=startup_workers, suite="regression", run_id=str(uuid.uuid4()),
             timeout=30, keep_workers_on_cancel=keep_workers, output=root / "run", manifest=manifest,
             dynamic_dispatch=dynamic_dispatch,
         ))
@@ -274,7 +345,7 @@ class WorkerPreparationTest(unittest.TestCase):
         run.prepare_database_seed()
         self.assertEqual(run.database_seed_state, "CACHE_BUILT")
 
-        with patch("run_local_parallel.docker", return_value=volume):
+        with patch("run_local_parallel.docker", side_effect=[volume,"ready"]):
             run.prepare_database_seed()
 
         self.assertEqual(run.database_seed_state, "CACHE_HIT")
@@ -346,9 +417,10 @@ class WorkerPreparationTest(unittest.TestCase):
         self.assertTrue(all(worker["preparationSeconds"] is not None for worker in summary["workers"]))
 
     def test_failure_and_cancellation_drain_active_workers_before_cleanup(self):
-        for cancelled in (False, True):
-            with self.subTest(cancelled=cancelled):
+        for cancelled, enabled in ((False, False), (False, True), (True, False), (True, True)):
+            with self.subTest(cancelled=cancelled, maintenance=enabled):
                 run = self.make_run(keep_workers=True)
+                write_json(run.output.parent / "test-cache" / "policy.json", {"enabled": enabled})
                 first_pair = Barrier(2, timeout=5)
                 peer_finished = Event()
 
@@ -377,7 +449,7 @@ class WorkerPreparationTest(unittest.TestCase):
                 self.assertEqual(run.prepare.call_count, 2)
                 run.verify_isolation.assert_not_called()
                 run.tests.assert_not_called()
-                run.cleanup.assert_called_once_with(preserve=cancelled)
+                run.cleanup.assert_called_once_with(preserve=cancelled or enabled)
                 self.assertEqual(run.workers[2]["state"], "CANCELLED" if cancelled else "ABORTED")
 
 

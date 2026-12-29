@@ -107,9 +107,10 @@ public final class ProductionShiftExportFixture {
 
     private DisassembleItemResponse disassemble(String suffix, LocalDate day, ShiftSnapshotRequest snapshot, int runs) {
         var outputs = disassemblyMap.getOutput().stream().map(line -> new ProcessResourceOutputRequest(
-                line.getResource().getId(), line.getAmount(), runs * line.getAmount())).toList();
+                line.getResource().getId(), line.getAmount(), runs * line.getAmount(),
+                stock.marker + "-dis-" + suffix + "-" + line.getResource().getId())).toList();
         var item = DisassembleItemRequest.builder().techMapId(disassemblyMap.getId())
-                .disassembledItemId(stock.raw.getId()).batchNumber(stock.marker + "-dis-" + suffix)
+                .disassembledItemId(stock.raw.getId())
                 .date(day).amount((double) runs).outputs(outputs)
                 .inputs(List.of(new ResourceUsageRequest(stock.raw.getId(), 1.0))).build();
         var response = api.execute(DISASSEMBLE_POST_CREATE, ADMIN,

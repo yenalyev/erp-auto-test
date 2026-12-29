@@ -1,6 +1,8 @@
 package com.erp.tests.functional.relocation;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.fixtures.DefectAttachmentFixture;
+import com.erp.fixtures.ReceiptDocumentsFixture;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.relocation.RelocationDataFactory;
 import com.erp.enums.RelocationState;
@@ -380,19 +382,22 @@ public class RelocationExtendedTest extends BaseFunctionalTest {
 
     @Test(priority = 53)
     @TestCaseId("TC-REL-053")
-    @Story("Edit receive removeInvoiceFile flag")
+    @Story("Remove a stored invoice document from a resource receipt")
     public void testEditReceiveRemoveInvoiceFileFlag() {
         String batchNumber = RelocationDataFactory.uniqueBatchNumber();
         RelocationResponse created = fixture.createExternalReceive(
                 UserRole.PRIMARY_LOCATION_OWNER, primaryTestLocation, resourceId, 7.0, batchNumber);
 
         RelocationInputEditRequest edit = RelocationDataFactory.buildReceiveEditRequest(
-                resourceId, 7.0, batchNumber, "remove file flag").toBuilder()
-                .removeInvoiceFile(true)
-                .build();
-        RelocationResponse updated = fixture.editExternalReceive(
-                UserRole.ADMIN, created.getId(), primaryTestLocation, edit);
-        assertThat(updated.getHasExternalInvoicePhoto()).isFalse();
+                resourceId, 7.0, batchNumber, "remove receipt document");
+        var file = DefectAttachmentFixture.pdf("invoice.pdf", 4096);
+        ReceiptDocumentsFixture.ok(apiExecutor.executeReceiptDocuments(created.getId(), primaryTestLocation, edit,
+                UserRole.ADMIN, java.util.List.of(file), false));
+        var ids = ReceiptDocumentsFixture.attachmentIds(apiExecutor, primaryTestLocation, created.getId());
+        assertThat(ids).hasSize(1);
+        fixture.editExternalReceive(UserRole.ADMIN, created.getId(), primaryTestLocation,
+                edit.toBuilder().removedFileIds(ids).build());
+        assertThat(ReceiptDocumentsFixture.attachmentIds(apiExecutor, primaryTestLocation, created.getId())).isEmpty();
     }
 
     @Test(priority = 54)

@@ -449,6 +449,13 @@ public class CrewInventoryAccessUiTest extends BaseUITest {
         inventory.approveInventory(id, UserRole.ADMIN, "Погоджено UI перевірку");
         Scenario ui = new Scenario(s.root(), s.target(), s.control(), s.changed(), s.unchanged(),
                 s.actor(), uiRequested.getId());
+        page.onPageError(error -> Allure.addAttachment("Inventory browser exception", error));
+        page.onResponse(response -> {
+            if (response.url().contains("/api/") && response.status() >= 400) {
+                Allure.addAttachment("Inventory browser response", response.status() + " " +
+                        java.net.URI.create(response.url()).getPath());
+            }
+        });
         UnitManagementPage stock = openStock(id).waitForConductButtonEnabled();
         assertThat(stock.isConductInventoryButtonEnabled()).isTrue();
         attachScreenshot("Combined roles — inventory action available");
@@ -480,11 +487,12 @@ public class CrewInventoryAccessUiTest extends BaseUITest {
     }
 
     private UnitManagementPage openStock(long id) {
-        page.navigate(ConfigProvider.getBaseUrl() + "/inventory?storageId=" + id);
-        page.waitForCondition(() -> page.getByTestId("inventory-start").isVisible()
-                || page.getByTestId("inventory-request-open").isVisible()
-                || page.getByText(AccessForbiddenPage.FORBIDDEN_MESSAGE).isVisible()
-                || page.url().contains("/analytics/") || page.url().contains("/production"));
+        // A closed inventory need not offer a new request to a user with conduct permissions.
+        var state = page.waitForResponse(r -> "GET".equals(r.request().method())
+                        && java.net.URI.create(r.url()).getPath().endsWith("/storages/" + id + "/inventory/state"),
+                () -> page.navigate(ConfigProvider.getBaseUrl() + "/inventory?storageId=" + id));
+        assertThat(state.status()).as("Inventory state of the target storage").isEqualTo(200);
+        state.finished();
         assertThat(page.url()).as("Authorized inventory deep link must not redirect to an unrelated page")
                 .contains("/inventory");
         assertThat(page.getByText(AccessForbiddenPage.FORBIDDEN_MESSAGE).isVisible())

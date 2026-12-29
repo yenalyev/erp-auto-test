@@ -35,7 +35,7 @@ public class RelocationRecordCountPage extends BasePage {
         page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(String.valueOf(size)).setExact(true)).click();
     }
 
-    public void next() { panel().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Наступна").setExact(true)).click(); }
+    public void next() { panel().getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Наступна сторінка").setExact(true)).click(); }
 
     public void expectRows(String marker, int expected) {
         assertThat(panel().locator("tbody tr").filter(new Locator.FilterOptions().setHasText(marker))).hasCount(expected);

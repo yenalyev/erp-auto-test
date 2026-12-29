@@ -45,6 +45,22 @@ public class LocationProfileFixture extends BaseFixture {
         return new LocationSet(profile, parent, List.copyOf(locations));
     }
 
+    private Long viewerRootId;
+
+    @Step("FIXTURE: окремий отримувач поза деревом Цукрарні")
+    public StorageResponse createViewerReceiver() {
+        // The order availability root can be the Cukrarnia root. A receiver below it
+        // is excluded by the viewer even when receiverIds names it explicitly.
+        if (viewerRootId == null) {
+            viewerRootId = storageFixture.createRootStorage("viewer-recipient-root-").getId();
+            createdLocationIds.add(viewerRootId);
+        }
+        var profile = LocationProfileCatalog.definition(LocationProfile.BATTALION_UNIT);
+        StorageResponse location = storageFixture.createStorage(buildRequest(profile, viewerRootId));
+        createdLocationIds.add(location.getId());
+        return location;
+    }
+
     public static StorageRequest buildRequest(
             LocationProfileCatalog.Definition definition,
             long parentId) {
@@ -60,6 +76,7 @@ public class LocationProfileFixture extends BaseFixture {
 
     @Step("FIXTURE: cleanup локацій, створених із location profile")
     public void cleanup() {
+        viewerRootId = null;
         for (int index = createdLocationIds.size() - 1; index >= 0; index--) {
             Long locationId = createdLocationIds.get(index);
             if (storageFixture.archiveStorage(UserRole.ADMIN, locationId)) {

@@ -82,7 +82,7 @@ public class TechMapPdfApiTest extends BaseFunctionalTest {
     public void pdfSurvivesStructuralVersionChange() {
         var map = pdf.createMap();
         var file = pdf.attach(map, CONTENT);
-        var request = TechnologicalMapDataFactory.fromExisting(map).build();
+        var request = TechnologicalMapDataFactory.fromExisting(map).saveMode("MINOR").build();
         request.setInput(new ArrayList<>(request.getInput()));
         request.getInput().set(0, new ResourceUsageRequest(map.getInput().getFirst().getResource().getId(),
                 map.getInput().getFirst().getAmount() + 1));

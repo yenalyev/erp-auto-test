@@ -3,6 +3,7 @@ package com.erp.fixtures;
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.endpoints.ApiEndpointDefinition;
 import com.erp.data.factories.relocation.RelocationStockSeeder;
+import com.erp.enums.EquipmentProvider;
 import com.erp.enums.EquipmentStatus;
 import com.erp.enums.UserRole;
 import com.erp.models.request.EquipmentAssignmentRequest;
@@ -102,6 +103,7 @@ public class EquipmentFixture extends BaseFixture {
                         .inventoryNumber(inv)
                         .serialNumber("SN-" + inv)
                         .description("erp-auto-test equipment group item")
+                        .provider(EquipmentProvider.VOLUNTEER)
                         .categoryId(categoryId)
                         .build())
                 .toList();
@@ -148,6 +150,7 @@ public class EquipmentFixture extends BaseFixture {
                         .inventoryNumber("INV-INVOPEN-" + suffix)
                         .serialNumber("SN-INVOPEN-" + suffix)
                         .description("erp-auto-test inventory equipment")
+                        .provider(EquipmentProvider.VOLUNTEER)
                         .categoryId(categoryId)
                         .build()))
                 .build();
@@ -169,6 +172,7 @@ public class EquipmentFixture extends BaseFixture {
                         .inventoryNumber("INV-ERP-" + suffix)
                         .serialNumber("SN-ERP-" + suffix)
                         .description("erp-auto-test equipment")
+                        .provider(EquipmentProvider.VOLUNTEER)
                         .categoryId(categoryId)
                         .build()))
                 .build();
@@ -243,6 +247,7 @@ public class EquipmentFixture extends BaseFixture {
                         .inventoryNumber("INV-SUP-" + suffix)
                         .serialNumber("SN-SUP-" + suffix)
                         .description("erp-auto-test supplier equipment")
+                        .provider(EquipmentProvider.VOLUNTEER)
                         .categoryId(categoryId)
                         .build()))
                 .build();

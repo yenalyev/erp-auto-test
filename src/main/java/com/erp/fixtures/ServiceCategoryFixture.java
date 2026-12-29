@@ -39,13 +39,13 @@ public class ServiceCategoryFixture extends BaseFixture {
         Map<String,Object> body=new LinkedHashMap<>();body.put("equipmentIds",ids);body.put("categoryId",category);
         var r=apiExecutor.execute(SERVICE_CATEGORY_ASSIGN,role,body,service());evidence("Category assignment",r);return r;
     }
-    @Step("GET verifies only serviceCategory changes, preserving global category, owner and write-off data")
+    @Step("GET verifies only the category changes, preserving the service, owner and write-off data")
     public void assertCategoryOnly(long id,Map<String,Object> before,Long category){
         var after=data.equipment.read(id);
-        if(category==null)assertThat(after.get("serviceCategory")).isNull();
-        else assertThat(((Number)((Map<?,?>)after.get("serviceCategory")).get("id")).longValue()).isEqualTo(category);
+        if(category==null)assertThat(after.get("category")).isNull();
+        else assertThat(((Number)((Map<?,?>)after.get("category")).get("id")).longValue()).isEqualTo(category);
         var expected=new LinkedHashMap<>(before);var actual=new LinkedHashMap<>(after);
-        for(var key:List.of("serviceCategory","version","updatedAt")){expected.remove(key);actual.remove(key);}
+        for(var key:List.of("category","version","updatedAt")){expected.remove(key);actual.remove(key);}
         assertThat(actual).as("All neighboring business fields stay unchanged").isEqualTo(expected);
         evidence("Persisted category and business fields",after);
     }

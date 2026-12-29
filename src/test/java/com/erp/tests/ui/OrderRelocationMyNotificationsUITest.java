@@ -32,7 +32,7 @@ public class OrderRelocationMyNotificationsUITest extends BaseUITest {
 
     private static final UserRole SINGLE_OWNER = UserRole.DYNAMIC_LOCATION_OWNER;
     private static final UserRole MULTI_OWNER = UserRole.LOCATION_MIXED;
-    private static final String DESCRIPTION = "Замовлення переміщення";
+    private static final String DESCRIPTION = "Нове завдання на переміщення";
 
     private NotificationFixture notifications;
     private StorageFixture storages;
@@ -67,10 +67,10 @@ public class OrderRelocationMyNotificationsUITest extends BaseUITest {
 
         templateCode = notifications.getMyConfiguration(MULTI_OWNER).getTemplates().values().stream()
                 .flatMap(List::stream)
-                .filter(t -> DESCRIPTION.equals(t.getDescription()))
+                .filter(t -> "delivery_task_created".equals(t.getCode()) && DESCRIPTION.equals(t.getDescription()))
                 .map(t -> t.getCode())
                 .findFirst()
-                .orElseThrow(() -> new AssertionError("Шаблон «Замовлення переміщення» відсутній"));
+                .orElseThrow(() -> new AssertionError("Шаблон delivery_task_created відсутній або має іншу назву"));
     }
 
     @AfterClass(alwaysRun = true)
@@ -93,13 +93,12 @@ public class OrderRelocationMyNotificationsUITest extends BaseUITest {
     @TestCaseId(value = "TC-NOTIF-UI-022", roles = BusinessRole.BUSINESS_UNIT_OWNER)
     @Test
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Керівник локації вибирає свою локацію в підписці на замовлення переміщення.")
+    @Description("Підписка на замовлення переміщення автоматично охоплює єдину локацію керівника.")
     public void singleOwnerSelectsOwnLocation() {
         loginAs(singleOwner);
         MyNotificationsPage settings = openSettings();
         assertThat(settings.isNotificationVisible(DESCRIPTION)).isTrue();
         settings.setNotificationEnabled(DESCRIPTION, true);
-        settings.selectLocation(DESCRIPTION, singleSource.getName());
         awaitSubscription(SINGLE_OWNER, List.of(singleSource.getId()));
         page.reload();
         settings.waitForLoaded();
@@ -115,21 +114,40 @@ public class OrderRelocationMyNotificationsUITest extends BaseUITest {
         MyNotificationsPage settings = openSettings();
         assertThat(settings.isNotificationVisible(DESCRIPTION)).isTrue();
         settings.setNotificationEnabled(DESCRIPTION, true);
-        settings.selectLocation(DESCRIPTION, parent.getName());
+        // The API expands the default selection to explicit accessible locations.
+        awaitAccessibleLocations();
+        page.reload();
+        settings.waitForLoaded();
+        settings.removeSelectedLocation(DESCRIPTION, otherAllowed.getName());
+        PollUtils.waitUntilTrue(() -> {
+            List<Long> ids = subscribedLocationIds(MULTI_OWNER);
+            return ids.contains(parent.getId()) && !ids.contains(otherAllowed.getId());
+        }, 15_000, "Remove the second location before continuing");
+        page.reload();
+        settings.waitForLoaded();
+        if (settings.isLocationSelected(DESCRIPTION, child.getName())) {
+            settings.removeSelectedLocation(DESCRIPTION, child.getName());
+        }
         awaitSubscription(MULTI_OWNER, List.of(parent.getId()));
         page.reload();
         settings.waitForLoaded();
         assertThat(settings.isLocationSelected(DESCRIPTION, parent.getName())).isTrue();
 
         settings.selectLocation(DESCRIPTION, "Всі");
+        awaitAccessibleLocations();
+        page.reload();
+        settings.waitForLoaded();
+        assertThat(settings.isLocationSelected(DESCRIPTION, parent.getName())).isTrue();
+        assertThat(settings.isLocationSelected(DESCRIPTION, otherAllowed.getName())).isTrue();
+        assertThat(settings.isLocationSelected(DESCRIPTION, foreign.getName())).isFalse();
+    }
+
+    private void awaitAccessibleLocations() {
         PollUtils.waitUntilTrue(() -> {
             List<Long> ids = subscribedLocationIds(MULTI_OWNER);
             return ids.containsAll(List.of(parent.getId(), otherAllowed.getId()))
                     && !ids.contains(foreign.getId());
         }, 15_000, "All accessible locations subscription");
-        page.reload();
-        settings.waitForLoaded();
-        assertThat(settings.isLocationSelected(DESCRIPTION, "Всі")).isTrue();
     }
 
     private void awaitSubscription(UserRole role, List<Long> expectedIds) {

@@ -1,5 +1,7 @@
 package com.erp.fixtures;
 
+import com.erp.utils.config.ConfigProvider;
+
 import com.erp.api.clients.ApiExecutor;
 import com.erp.api.clients.SessionClient.UploadFile;
 import com.erp.api.endpoints.ApiEndpointDefinition;
@@ -29,7 +31,8 @@ public class ReceiptDocumentsFixture {
     }
     @Step("Arrange own receipt hierarchy, supplier and resource")
     public void prepare() {
-        assertThat(System.getProperty("env","dev")).isEqualTo("dev");
+        assertThat("dev".equals(System.getProperty("env", "dev")) || ConfigProvider.isIsolatedLocalWorker())
+                .as("Fixture requires dev or an isolated local worker").isTrue();
         parent=own(storages.createRootStorage(marker+"-root"));
         recipient=own(storages.createChildStorage(parent.getId(),marker+"-recipient"));
         control=own(storages.createChildStorage(parent.getId(),marker+"-control"));
@@ -52,6 +55,16 @@ public class ReceiptDocumentsFixture {
         var r=save(null,body(),files);ok(r);return r.jsonPath().getLong("id");
     }
     public static Response ok(Response r) { assertThat(r.statusCode()).as(r.asString()).isIn(200,201);return r; }
+    @Step("Read persisted attachment IDs on receipt {id}")
+    public static List<Long> attachmentIds(ApiExecutor client, Long storageId, Long id) {
+        List<Map<String, Object>> rows = ok(client.executeWithQueryParams(ApiEndpointDefinition.RELOCATION_GET_PAGE,
+                UserRole.ADMIN, Map.of("receiverIds", storageId, "size", 500))).jsonPath().getList("content");
+        var row = rows.stream().filter(r -> id.equals(((Number) r.get("id")).longValue())).findFirst().orElseThrow();
+        assertThat(row.get("files")).as("Receipt files for %s", id).isInstanceOf(List.class);
+        return ((List<?>) row.get("files")).stream()
+                .map(file -> ((Number) ((Map<?, ?>) file).get("id")).longValue()).toList();
+    }
+
     public List<Map<String,Object>> rows() {
         return ok(api.executeWithQueryParams(ApiEndpointDefinition.RELOCATION_GET_PAGE,UserRole.ADMIN,
                 Map.of("receiverIds",recipient.getId(),"size",500))).jsonPath().getList("content");

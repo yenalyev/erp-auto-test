@@ -64,7 +64,7 @@ public class TechMapAdjacentApiTest extends BaseFunctionalTest {
         var outputB = new ResourceUsageRequest(data.second.getId(), 3.0);
         var outputC = new ResourceUsageRequest(data.bridge.getId(), 4.0);
         var original = data.create(data.mapRequest("three-outputs", data.raw, List.of(outputA, outputB, outputC)));
-        var change = TechnologicalMapDataFactory.fromExisting(original).build();
+        var change = TechnologicalMapDataFactory.fromExisting(original).saveMode("MINOR").build();
         change.setOutput(List.of(outputC, outputA, new ResourceUsageRequest(data.second.getId(), 5.0)));
         var updated = apiExecutor.execute(ApiEndpointDefinition.TECH_MAP_UPDATE_NAME, UserRole.ADMIN, change, original.getId());
         data.trackMap(updated);

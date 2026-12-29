@@ -27,6 +27,11 @@ public class TechnologicalMapRequest {
     private List<ResourceUsageRequest> output;
     private Set<Long> storageIds;
 
+    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    private String saveMode;
+    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    private String comment;
+
     @Builder.Default
     private List<TechnologicalMapAlternativeGroupRequest> groups = new ArrayList<>();
 

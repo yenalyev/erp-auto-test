@@ -369,10 +369,10 @@ public class DefectUITest extends BaseUITest {
     @Story("Write-off status filter on /defects")
     @Severity(SeverityLevel.CRITICAL)
     @Description("""
-            Селектор «Списання» на /defects (Всі / Списано / Не списано):
+            Селектор «Списання» на /defects (Усі / Списано / Не списано):
             • «Не списано» — лише Кількість > 0
             • «Списано» — лише Кількість = 0
-            • «Всі» — без додаткової фільтрації
+            • «Усі» — без додаткової фільтрації
             Дані готуються через API (STORAGE-брак + повне списання).
             Дефолт селектора — окремо в TC-UI-DEF-008.""")
     public void testWriteOffStatusFilter() {

@@ -62,8 +62,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         sidebar.openGroup(AppSidebarPage.GROUP_ORDERS);
         sidebar.openPageTab(AppSidebarPage.TAB_PRODUCTION_ORDERS);
-        assertThat(page.url()).contains("/production-orders");
-        page.locator("body").waitFor();
+        awaitPage("/production-orders", "TC-PO-UI-001");
     }
 
     @Test(priority = 20)
@@ -75,7 +74,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
         sidebar.openGroup(AppSidebarPage.GROUP_PRODUCTION);
         sidebar.openPageTab(AppSidebarPage.TAB_SHIFTS);
-        assertThat(page.url()).contains("/shifts");
+        awaitPage("/shifts", "TC-SHIFT-UI-001");
     }
 
     @Test(priority = 30)
@@ -96,7 +95,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
                                 && URI.create(reply.url()).getPath().endsWith("/api/v1/shifts/" + locationId),
                         () -> form.openForStorage(locationId));
                 assertThat(response.status()).as("HTTP GET %s", response.url()).isEqualTo(200);
-                PlaywrightAssertions.assertThat(page.locator("form label[data-required='true']")
+                PlaywrightAssertions.assertThat(page.locator("[data-slot='card-title']")
                         .filter(new Locator.FilterOptions().setHasText(Pattern.compile("^Зміна\\s*\\*\\s*$")))).isVisible();
                 PlaywrightAssertions.assertThat(form.selectedShift()).hasText(shift.getName());
                 attachScreenshot("TC-SHIFT-UI-002 — обов’язкова зміна створеної локації");
@@ -136,7 +135,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     public void pricesTabOpens() {
         openApp();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        sidebar.openGroup("Ресурси");
+        sidebar.openGroup(AppSidebarPage.GROUP_RESOURCES);
         sidebar.openPageTab(AppSidebarPage.TAB_PRICES);
         awaitPage("/resources-price", "TC-PRICE-UI-001");
     }
@@ -179,7 +178,7 @@ public class CoverageGapUiSmokeTest extends BaseUITest {
     public void auditLogOpens() {
         openApp();
         AppSidebarPage sidebar = new AppSidebarPage(page).waitForSidebarLoaded();
-        sidebar.openCollapsibleItem("Доступ", AppSidebarPage.GROUP_AUDIT);
+        sidebar.openCollapsiblePath(AppSidebarPage.GROUP_ACCESS, "/audit");
         awaitPage("/audit", "TC-ANL-UI-004");
     }
 

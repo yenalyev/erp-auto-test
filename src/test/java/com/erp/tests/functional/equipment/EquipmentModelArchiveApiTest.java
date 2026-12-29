@@ -111,7 +111,8 @@ public class EquipmentModelArchiveApiTest extends BaseFunctionalTest {
         assertThat(before.getEquipmentCount()).isEqualTo(1);
         var response = fixture.archive(sample);
         assertThat(response.statusCode()).isEqualTo(400);
-        assertThat(response.asString()).contains("Модель використовується обладнанням");
+        assertThat(response.jsonPath().getString("errors[0].messages[0]"))
+                .isEqualTo("Модель використовується майном — архівація неможлива.");
         assertThat(fixture.model(sample)).usingRecursiveComparison().isEqualTo(before);
         assertThat(fixture.equipment(sample)).usingRecursiveComparison().isEqualTo(item);
     }

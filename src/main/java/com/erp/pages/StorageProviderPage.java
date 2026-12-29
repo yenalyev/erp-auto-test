@@ -1,6 +1,7 @@
 package com.erp.pages;
 
 import com.erp.utils.config.ConfigProvider;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import io.qameta.allure.Step;
 
@@ -12,8 +13,15 @@ public class StorageProviderPage extends BasePage {
     @Step("UI: редагування джерела локації {id}")
     public StorageProviderPage open(long id) {
         navigateTo(ConfigProvider.getBaseUrl() + "/storage/update/" + id, "Редагування локації");
-        assertThat(page.getByTestId("storage-provider")).isVisible();
+        providerField();
         return this;
+    }
+
+    private Locator providerField() {
+        // Both opening and reloading the form first render a spinner while the storage is fetched.
+        Locator field = page.getByTestId("storage-provider");
+        field.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+        return field;
     }
 
     @Step("UI: обрати джерело {provider}")
@@ -29,7 +37,7 @@ public class StorageProviderPage extends BasePage {
         page.getByTestId("storage-provider").locator("[aria-label='Clear']").click();
     }
 
-    public void expectValue(String label) { assertThat(page.getByTestId("storage-provider")).containsText(label); }
+    public void expectValue(String label) { assertThat(providerField()).containsText(label); }
 
     @Step("UI: зберегти локацію {id}")
     public void save(long id) {

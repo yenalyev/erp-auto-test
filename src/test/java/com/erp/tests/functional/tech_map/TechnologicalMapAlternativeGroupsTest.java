@@ -315,7 +315,7 @@ public class TechnologicalMapAlternativeGroupsTest extends BaseFunctionalTest {
         });
 
         Allure.step("PUT with duplicate group names rejected", () -> {
-            TechnologicalMapRequest update = TechnologicalMapDataFactory.fromExisting(source).build();
+            TechnologicalMapRequest update = TechnologicalMapDataFactory.fromExisting(source).saveMode("MINOR").build();
             update.setGroups(List.of(
                     TechnologicalMapDataFactory.alternativeGroup("Клей",
                             TechnologicalMapDataFactory.alternativeResource(resources.get(1).getId(), 2.0, true)),

@@ -28,7 +28,7 @@ public class EquipmentRestoreHistoryUiTest extends BaseUITest {
         var controlHistory = fixture.history(control.getId());
         assertThat(fixture.status(item.getId(), EquipmentStatus.RETIRED, fixture.marker + " write-off").statusCode()).isEqualTo(200);
         var retired = fixture.item(item.getId()); var before = fixture.history(item.getId()); var global = fixture.operations(fixture.source);
-        new EquipmentListPage(page).openForStorage(fixture.source).includeStatus("Списане").openUnitDialog(item.getName());
+        new EquipmentListPage(page).openForStorage(fixture.source).includeStatus("Списано").openUnitDialog(item.getName());
         var restore = new EquipmentRestoreHistoryPage(page);
         restore.beginRestore(); restore.attachScreenshot("TC-EQRH-UI-001 — форма повернення зі списання");
         restore.cancelRestore();

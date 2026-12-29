@@ -25,4 +25,8 @@ public class InvoiceImportPage extends BasePage {
         var input=field("from"); input.click(); input.fill(name);
         page.locator("[data-slot='combobox-item']").filter(new Locator.FilterOptions().setHasText(name)).first().click();
     }
+
+    public void setInvoiceDate(java.time.LocalDate date) {
+        selectCalendarDate(page.getByTestId("relocation-input-invoice-date"), date);
+    }
 }

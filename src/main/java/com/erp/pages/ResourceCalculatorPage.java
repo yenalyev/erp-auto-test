@@ -30,7 +30,7 @@ public class ResourceCalculatorPage extends BasePage {
 
     public static final String PATH = "/technological-maps/resource-calculator";
     public static final String PAGE_TITLE = "Калькулятор розхідників";
-    public static final String ALL_LOCATIONS_BANNER = "Оберіть конкретну локацію для розрахунку";
+    public static final String ALL_LOCATIONS_BANNER = "Оберіть локацію";
     public static final String EMPTY_PROMPT = "Оберіть тех. карту та вкажіть кількість продукції";
     public static final String NO_INPUTS = "У тех. карти немає вхідних ресурсів";
     public static final String PENDING_BADGE = "не розкладено";
@@ -72,7 +72,7 @@ public class ResourceCalculatorPage extends BasePage {
     }
 
     public boolean isAllLocationsBannerVisible() {
-        Locator banner = page.getByText(ALL_LOCATIONS_BANNER);
+        Locator banner = page.getByTestId("location-required").getByText(ALL_LOCATIONS_BANNER, new Locator.GetByTextOptions().setExact(true));
         return banner.count() > 0 && banner.first().isVisible();
     }
 

@@ -18,9 +18,11 @@ public final class FlyPointHistorySnapshotFixture implements AutoCloseable {
     private LocalDate openingDay;
 
     public FlyPointHistorySnapshotFixture(long pointId, long resourceId) {
-        assertThat(System.getProperty("env")).isEqualTo("dev");
-        assertThat(ConfigProvider.getBaseUrl()).isEqualTo("https://dev.cukerochka.sbs");
-        assertThat(ConfigProvider.getDbUrl()).contains("candyshop-db.dev.cukerochka.sbs");
+        if (!ConfigProvider.isIsolatedLocalWorker()) {
+            assertThat(System.getProperty("env")).isEqualTo("dev");
+            assertThat(ConfigProvider.getBaseUrl()).isEqualTo("https://dev.cukerochka.sbs");
+            assertThat(ConfigProvider.getDbUrl()).contains("candyshop-db.dev.cukerochka.sbs");
+        }
         this.pointId = pointId;
         this.resourceId = resourceId;
         database = new DatabaseHelper();

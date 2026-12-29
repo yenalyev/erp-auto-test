@@ -45,7 +45,14 @@ public final class SafeHttpDiagnosticsFilter implements Filter {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         Response response = null;
         try (PrintStream stream = new PrintStream(buffer, true, StandardCharsets.UTF_8)) {
-            response = new RequestLoggingFilter(LogDetail.ALL, stream).filter(request, responseSpec, context);
+            // RestAssured formats every multipart byte before any log truncation can run.
+            if (request.getMultiPartParams().isEmpty()) {
+                response = new RequestLoggingFilter(LogDetail.ALL, stream).filter(request, responseSpec, context);
+            } else {
+                stream.printf("Request method: %s%nRequest URI: %s%nMultipart parts: %d (content omitted)%n",
+                        request.getMethod(), request.getURI(), request.getMultiPartParams().size());
+                response = context.next(request, responseSpec);
+            }
             return response;
         } finally {
             String requestText = HttpSecretRedactor.redact(buffer.toString(StandardCharsets.UTF_8));

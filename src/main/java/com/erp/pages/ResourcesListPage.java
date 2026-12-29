@@ -29,7 +29,6 @@ public class ResourcesListPage extends BasePage {
     private static final String PROPERTY_VALUE_PLACEHOLDER = "Виберіть значення";
     private static final String NEW_RESOURCE_BUTTON = "Новий ресурс";
     private static final String LOADING_TEXT = "Завантаження...";
-    private static final String EMPTY_STATE_TEXT = "Ресурсів не знайдено";
     private static final String NAME_COLUMN_HEADER = "Назва";
     private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
@@ -63,7 +62,7 @@ public class ResourcesListPage extends BasePage {
 
         Locator ready = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(NEW_RESOURCE_BUTTON))
                 .or(page.getByPlaceholder(SEARCH_PLACEHOLDER))
-                .or(page.getByText(EMPTY_STATE_TEXT));
+                .or(page.getByTestId("resources-empty"));
         ready.first().waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(uiTimeoutMs()));
@@ -200,7 +199,7 @@ public class ResourcesListPage extends BasePage {
     }
 
     public boolean isEmptyStateVisible() {
-        return page.getByText(EMPTY_STATE_TEXT).isVisible();
+        return page.getByTestId("resources-empty").isVisible();
     }
 
     public boolean isResourceRowVisible(String resourceName) {

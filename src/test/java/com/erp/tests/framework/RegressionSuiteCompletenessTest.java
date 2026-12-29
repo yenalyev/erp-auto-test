@@ -46,6 +46,16 @@ public class RegressionSuiteCompletenessTest {
                 .isEmpty();
     }
 
+    @Test
+    public void uiSuiteMatchesUiClassesInRegression() throws IOException {
+        Path suites = projectRoot().resolve("src/test/resources/suites");
+        Set<String> expected = registeredClasses(suites.resolve("regression.xml"));
+        expected.removeIf(name -> !name.startsWith("com.erp.tests.ui."));
+        assertThat(registeredClasses(suites.resolve("ui.xml")))
+                .as("UI suite must include every UI class in regression exactly once")
+                .isNotEmpty().containsExactlyInAnyOrderElementsOf(expected);
+    }
+
     private static void inspect(Path path, Set<String> registered, Set<String> missing) {
         try {
             String source = Files.readString(path);
@@ -70,7 +80,8 @@ public class RegressionSuiteCompletenessTest {
         Matcher matcher = SUITE_CLASS.matcher(Files.readString(suite));
         Set<String> classes = new HashSet<>();
         while (matcher.find()) {
-            classes.add(matcher.group(1));
+            String name = matcher.group(1);
+            assertThat(classes.add(name)).as("Duplicate class %s in %s", name, suite).isTrue();
         }
         return classes;
     }

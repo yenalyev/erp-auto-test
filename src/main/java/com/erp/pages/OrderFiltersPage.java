@@ -28,7 +28,9 @@ public class OrderFiltersPage extends OrderListPage {
         browserPage.getByRole(AriaRole.COMBOBOX)
                 .filter(new Locator.FilterOptions().setHasText("Отримувачі")).click();
         browserPage.getByPlaceholder("Пошук...", new Page.GetByPlaceholderOptions().setExact(true)).fill(name);
-        Locator option = browserPage.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(name).setExact(true));
+        Locator option = browserPage.locator("[data-radix-popper-content-wrapper] button[type='button']")
+                .filter(new Locator.FilterOptions().setHas(browserPage.getByText(name,
+                        new Page.GetByTextOptions().setExact(true))));
         Response response = browserPage.waitForResponse(this::isList, option::click);
         browserPage.keyboard().press("Escape");
         return response;

@@ -92,7 +92,7 @@ public class InventoryAdminUiTest extends BaseUITest {
     public void viewerSeesAllRequestRows() { assertRows(viewer, "TC-INV-ADMIN-UI-004"); }
 
     @Test @TestCaseId("TC-INV-ADMIN-UI-005")
-    @Description("Global → one location → global via workspace selector: parentStorageId is cleared and complete requested list returns after reload. Відомий дефект dev 27.10.2026: адміністратор після вибору A не надсилає очікуваний GET із parentStorageId=A; таблиця лишається глобальною. Очікується локальний список A та дочірніх локацій, потім відновлення всіх локацій.")
+    @Description("REQ-INV-ADMIN. Адміністратор бачить глобальну чергу після вибору локації та повернення до всіх локацій.")
     public void adminRestoresAllLocationsAfterSwitch() { assertSwitch(admin, "TC-INV-ADMIN-UI-005"); }
 
     @Test @TestCaseId("TC-INV-ADMIN-UI-006")
@@ -156,15 +156,30 @@ public class InventoryAdminUiTest extends BaseUITest {
         InventoryProcessesPage journal = allLocations(actor);
         AppSidebarPage sidebar = new AppSidebarPage(page);
         long locationId = fixture.locations().getFirst().getId();
-        var scopedIds = ids(fixture.requested(UserRole.ADMIN, locationId, 100));
-        var scopedResponse = page.waitForResponse(response -> isProcessResponseForScope(response, locationId),
-                () -> sidebar.selectWorkspaceByName(fixture.locations().getFirst().getName()));
-        scopedResponse.finished();
-        journal.waitForLoaded();
-        // Only A and its child exist in this isolated branch. Wait for React to commit the new rows.
-        journal.waitForRequestedRowCount(scopedIds.size());
-        assertThat(journal.allRequestedRows().keySet()).containsExactlyInAnyOrderElementsOf(scopedIds);
-        page.waitForResponse(response -> isProcessResponseForScope(response, null), sidebar::selectAllLocations).finished();
+        String name = fixture.locations().getFirst().getName();
+        if (actor == admin) {
+            // REQ-INV-ADMIN keeps the full administrator's queue global in every workspace.
+            var globalIds = ids(fixture.requested(UserRole.ADMIN, null, 100));
+            sidebar.selectWorkspaceByName(name);
+            page.waitForCondition(() -> String.valueOf(locationId).equals(
+                    page.evaluate("u => localStorage.getItem('selectedStorageId:'+u)", actor.username())));
+            journal.waitForLoaded();
+            assertThat(journal.allRequestedRows().keySet()).containsExactlyInAnyOrderElementsOf(globalIds);
+            page.waitForResponse(response -> isProcessResponseForScope(response, null), () -> page.reload()).finished();
+            journal.waitForLoaded();
+            assertThat(journal.allRequestedRows().keySet()).containsExactlyInAnyOrderElementsOf(globalIds);
+            sidebar.selectAllLocations();
+            page.waitForCondition(() -> "all".equals(
+                    page.evaluate("u => localStorage.getItem('selectedStorageId:'+u)", actor.username())));
+        } else {
+            var scopedIds = ids(fixture.requested(UserRole.ADMIN, locationId, 100));
+            page.waitForResponse(response -> isProcessResponseForScope(response, locationId),
+                    () -> sidebar.selectWorkspaceByName(name)).finished();
+            journal.waitForLoaded();
+            journal.waitForRequestedRowCount(scopedIds.size());
+            assertThat(journal.allRequestedRows().keySet()).containsExactlyInAnyOrderElementsOf(scopedIds);
+            page.waitForResponse(response -> isProcessResponseForScope(response, null), sidebar::selectAllLocations).finished();
+        }
         page.reload();
         journal.waitForLoaded();
         journal.attachScreenshot(id + " — restored global list");

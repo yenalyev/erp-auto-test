@@ -45,10 +45,6 @@ public class RelocationPage extends BasePage {
     private static final Pattern ACCEPT_ACTION = Pattern.compile("^Прийняти(?:$|\\s)");
     private static final Pattern CANCEL_ACTION = Pattern.compile("^Скасувати(?:$|\\s)");
     private static final String DELETE_INCIDENT_BUTTON = "Видалити інцидент";
-    private static final String CATEGORY_LABEL_TEXT = "Категорія";
-    private static final java.util.regex.Pattern PRODUCT_LABEL_TEXT =
-            java.util.regex.Pattern.compile("(?:Продукт|Виріб)");
-    private static final String EQUIPMENT_LABEL_TEXT = "Майно";
     private static final String LOADING_TEXT = "Завантаження...";
     private static final String TABLE_CONTAINER_SELECTOR = "[data-slot='table-container']";
     private static final String PAGE_SIZE_STORAGE_PREFIX = "pageSize_";
@@ -132,35 +128,53 @@ public class RelocationPage extends BasePage {
         return page.locator("input[placeholder='Всі локації...']").first();
     }
 
+    private Locator crewAction(String name) {
+        return page.getByRole(AriaRole.MENUITEM, new Page.GetByRoleOptions().setName(name).setExact(true));
+    }
+
+    private boolean hasCrewAction(String name) {
+        Locator more = page.getByTestId("relocation-create-more");
+        if (!more.isVisible()) return false;
+        more.click();
+        try {
+            page.getByRole(AriaRole.MENU).waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
+            return crewAction(name).isVisible();
+        } finally {
+            page.keyboard().press("Escape");
+            page.getByRole(AriaRole.MENU).waitFor(new Locator.WaitForOptions()
+                    .setState(WaitForSelectorState.HIDDEN).setTimeout(uiTimeoutMs()));
+        }
+    }
+
+    private void selectCrewAction(String name) {
+        page.getByTestId("relocation-create-more").click();
+        crewAction(name).click();
+    }
+
     public boolean isIssueToCrewButtonVisible() {
-        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(ISSUE_TO_CREW_BUTTON))
-                .isVisible();
+        return hasCrewAction(ISSUE_TO_CREW_BUTTON);
     }
 
     public RelocationCreateOutputCrewPage clickIssueToCrew() {
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(ISSUE_TO_CREW_BUTTON)).click();
+        selectCrewAction(ISSUE_TO_CREW_BUTTON);
         return new RelocationCreateOutputCrewPage(page).waitForLoaded();
     }
 
     public boolean isIssueBetweenFlyPointsButtonVisible() {
-        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(ISSUE_BETWEEN_FLY_POINTS_BUTTON))
-                .isVisible();
+        return hasCrewAction(ISSUE_BETWEEN_FLY_POINTS_BUTTON);
     }
 
     public RelocationCreateOutputFlyPointPage clickIssueBetweenFlyPoints() {
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName(ISSUE_BETWEEN_FLY_POINTS_BUTTON)).click();
+        selectCrewAction(ISSUE_BETWEEN_FLY_POINTS_BUTTON);
         return new RelocationCreateOutputFlyPointPage(page).waitForLoaded();
     }
 
     public boolean isReceiveFromCrewButtonVisible() {
-        return page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
-                        .setName(RECEIVE_FROM_CREW_BUTTON).setExact(true))
-                .isVisible();
+        return hasCrewAction(RECEIVE_FROM_CREW_BUTTON);
     }
 
     public RelocationCreateInputCrewPage clickReceiveFromCrew() {
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions()
-                .setName(RECEIVE_FROM_CREW_BUTTON).setExact(true)).click();
+        selectCrewAction(RECEIVE_FROM_CREW_BUTTON);
         return new RelocationCreateInputCrewPage(page).waitForLoaded();
     }
 
@@ -175,7 +189,7 @@ public class RelocationPage extends BasePage {
 
     public RelocationPage waitForJournalDataSettled() {
         page.waitForCondition(() -> {
-            if (isJournalLoadErrorVisible()) {
+            if (isJournalLoadErrorVisible() || page.getByTestId("relocation-list-empty").isVisible()) {
                 return true;
             }
             // The page can keep a separate "Завантаження..." label mounted after
@@ -205,9 +219,7 @@ public class RelocationPage extends BasePage {
     }
 
     public boolean isCategoryFilterVisible() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(CATEGORY_LABEL_TEXT))
-                .count() > 0;
+        return categoryTrigger().isVisible();
     }
 
     public boolean isJournalTableVisible() {
@@ -225,11 +237,14 @@ public class RelocationPage extends BasePage {
     }
 
     public List<RelocationJournalRow> getDisplayedJournalRows() {
-        Locator rows = journalTableWrapper().locator("tbody tr");
+        Locator table = journalTableWrapper();
+        List<String> headers = table.locator("thead th").allInnerTexts().stream()
+                .map(text -> text.lines().findFirst().orElse("").trim()).toList();
+        Locator rows = table.locator("tbody tr[data-testid^='relocation-row-']");
         int count = rows.count();
         List<RelocationJournalRow> result = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            result.add(parseJournalRow(rows.nth(i)));
+            result.add(parseJournalRow(rows.nth(i), headers));
         }
         return result;
     }
@@ -241,7 +256,7 @@ public class RelocationPage extends BasePage {
     public RelocationPage filterByCategory(String categoryName) {
         runJournalFilterAction(() -> {
             categoryTrigger().click();
-            page.locator("[data-radix-popper-content-wrapper] button, [role='dialog'] button, [role='menuitem']")
+            page.locator("[data-testid^='relocation-list-category-filter-item-']")
                     .filter(new Locator.FilterOptions().setHasText(categoryName))
                     .first()
                     .click();
@@ -257,11 +272,10 @@ public class RelocationPage extends BasePage {
     public RelocationPage filterByExactProduct(String productName) {
         runJournalFilterAction(() -> {
             productFilterTrigger().click();
-            Locator popup = page.locator("[data-radix-popper-content-wrapper] [data-state='open']")
-                    .filter(new Locator.FilterOptions().setHas(page.locator("[cmdk-input]")));
-            popup.getByPlaceholder("Пошук...").fill(productName);
-            popup.getByRole(AriaRole.OPTION,
-                    new Locator.GetByRoleOptions().setName(productName).setExact(true)).click();
+            page.getByTestId("relocation-list-filter-product-search").fill(productName);
+            page.locator("[data-testid^='relocation-list-filter-product-option-']")
+                    .and(page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(productName).setExact(true)))
+                    .click();
             page.keyboard().press("Escape");
         });
         return this;
@@ -273,15 +287,11 @@ public class RelocationPage extends BasePage {
     }
 
     public boolean isEquipmentFilterVisible() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(EQUIPMENT_LABEL_TEXT))
-                .count() > 0;
+        return equipmentFilterTrigger().isVisible();
     }
 
     public boolean isProductFilterVisible() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(PRODUCT_LABEL_TEXT))
-                .count() > 0;
+        return productFilterTrigger().isVisible();
     }
 
     /**
@@ -340,10 +350,9 @@ public class RelocationPage extends BasePage {
         String term = searchTerm == null ? "" : searchTerm.trim();
         String shortTerm = term.length() > 16 ? term.substring(0, 16) : term;
         trigger.click();
-        Locator searchInput = page.locator(
-                "[data-slot='command-input'], [cmdk-input], input[placeholder*='Оберіть'], input[placeholder*='Пошук']");
-        searchInput.first().fill(shortTerm);
-        Locator option = page.locator("[data-slot='command-item'], [cmdk-item], [role='option']")
+        String prefix = trigger.getAttribute("data-testid");
+        page.getByTestId(prefix + "-search").fill(shortTerm);
+        Locator option = page.locator("[data-testid^='" + prefix + "-option-']")
                 .filter(new Locator.FilterOptions().setHasText(shortTerm))
                 .first();
         option.waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
@@ -389,6 +398,13 @@ public class RelocationPage extends BasePage {
         if (!response.ok()) throw new AssertionError("Recipient sort failed: HTTP " + response.status());
         response.finished();
         return response;
+    }
+
+    public void expectTransferRow(long relocationId, String marker, String partyName) {
+        Locator row = page.getByRole(AriaRole.TABPANEL).getByTestId("relocation-row-" + relocationId);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).isVisible();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).containsText(marker);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(row).containsText(partyName);
     }
 
     public boolean isRowWithTextVisible(String text) {
@@ -776,8 +792,8 @@ public class RelocationPage extends BasePage {
     public String hoverDisabledAcceptTooltip(String rowText) {
         Locator btn = acceptButtonInRow(rowText);
         btn.locator("xpath=ancestor::span[1]").hover();
-        Locator tooltip = page.locator("[role='tooltip']")
-                .filter(new Locator.FilterOptions().setHasText("Оберіть конкретну локацію в бічній панелі"));
+        // The assertion in the test compares the actual tooltip with the required copy.
+        Locator tooltip = page.locator("[role='tooltip']").first();
         tooltip.waitFor(new Locator.WaitForOptions()
                 .setState(WaitForSelectorState.VISIBLE)
                 .setTimeout(5_000));
@@ -874,9 +890,9 @@ public class RelocationPage extends BasePage {
      * Recipient accepts an in-transit send with one click.
      */
     public RelocationPage acceptInTransitAsRecipient(String rowText) {
-        clickAcceptWithoutDateDialog(rowText);
-        if (hasAcceptDateDialog()) throw new AssertionError("Прийняття не повинно відкривати модалку вибору дати");
-        return waitForJournalDataSettled();
+        openAcceptDialog(rowText).confirmAcceptDialog();
+        rowContainingText(rowText).waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        return this;
     }
 
     /** Feature contract: a single click accepts immediately, without a receipt-date dialog. */
@@ -890,8 +906,7 @@ public class RelocationPage extends BasePage {
     }
 
     public boolean hasAcceptDateDialog() {
-        return page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions()
-                .setName("Підтвердити прийом?").setExact(true)).isVisible();
+        return page.getByTestId("relocation-receive-dialog").isVisible();
     }
 
     public RelocationPage openAcceptDialog(String rowText) {
@@ -901,59 +916,27 @@ public class RelocationPage extends BasePage {
                 .setTimeout(uiTimeoutMs()));
         row.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Прийняти")).click();
 
-        Locator dialog = cancelDialog();
-        dialog.getByRole(AriaRole.HEADING,
-                        new Locator.GetByRoleOptions().setName("Підтвердити прийом?"))
-                .waitFor(new Locator.WaitForOptions()
-                        .setState(WaitForSelectorState.VISIBLE)
-                        .setTimeout(uiTimeoutMs()));
-        return this;
-    }
-
-    public String acceptDateMin() {
-        return acceptDateInput().getAttribute("min");
-    }
-
-    public String acceptDateMax() {
-        return acceptDateInput().getAttribute("max");
-    }
-
-    public String acceptDateValue() {
-        return acceptDateInput().inputValue();
-    }
-
-    public String acceptDateInputType() {
-        return acceptDateInput().getAttribute("type");
-    }
-
-    public RelocationPage fillAcceptDate(String isoDate) {
-        acceptDateInput().fill(isoDate);
+        page.getByTestId("relocation-receive-dialog").waitFor();
         return this;
     }
 
     public boolean isAcceptConfirmationEnabled() {
-        return cancelDialog().getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName("Підтвердити")).isEnabled();
+        return page.getByTestId("relocation-receive-confirm").isEnabled();
     }
 
     public RelocationPage confirmAcceptDialog() {
-        Locator dialog = cancelDialog();
+        Locator dialog = page.getByTestId("relocation-receive-dialog");
         var response = page.waitForResponse(
                 r -> r.url().contains("/resolve") && "PUT".equals(r.request().method()),
                 new Page.WaitForResponseOptions().setTimeout(uiTimeoutMs()),
-                () -> dialog.getByRole(AriaRole.BUTTON,
-                        new Locator.GetByRoleOptions().setName("Підтвердити")).click());
+                () -> dialog.getByTestId("relocation-receive-confirm").click());
         if (response.status() < 200 || response.status() >= 300) {
             attachScreenshot("PUT resolve FINISHED failed — status " + response.status());
             throw new IllegalStateException(
                     "PUT /relocations/{id}/resolve failed with status " + response.status());
         }
-        waitForJournalDataSettled();
-        return this;
-    }
-
-    private Locator acceptDateInput() {
-        return cancelDialog().locator("input[type='date']");
+        dialog.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        return waitForJournalDataSettled();
     }
 
     /**
@@ -1053,24 +1036,15 @@ public class RelocationPage extends BasePage {
     }
 
     private Locator categoryTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(CATEGORY_LABEL_TEXT))
-                .locator("xpath=following::button[1]")
-                .first();
+        return page.getByTestId("relocation-list-category-filter");
     }
 
     private Locator productFilterTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(PRODUCT_LABEL_TEXT))
-                .locator("xpath=following::button[1]")
-                .first();
+        return page.getByTestId("relocation-list-filter-product");
     }
 
     private Locator equipmentFilterTrigger() {
-        return page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText(EQUIPMENT_LABEL_TEXT))
-                .locator("xpath=following::button[1]")
-                .first();
+        return page.getByTestId("relocation-list-filter-equipment");
     }
 
     private Locator pageSizeSelectTrigger() {
@@ -1079,16 +1053,26 @@ public class RelocationPage extends BasePage {
                 .locator("[data-slot='select-trigger']");
     }
 
-    /**
-     * Sent-tab columns: Дата, Від, До, Ресурси, № накладної, Статус, Примітки, [actions].
-     */
-    private RelocationJournalRow parseJournalRow(Locator row) {
-        Locator cells = row.locator("td");
+    /** On compact layouts the two counterparties share a single «Маршрут» cell. */
+    private RelocationJournalRow parseJournalRow(Locator row, List<String> headers) {
+        Locator cells = row.locator(":scope > td");
+        String route = cellText(cells, headers.indexOf("Маршрут"));
+        String sender;
+        String recipient;
+        if (route != null) {
+            String[] names = route.split("\\s*→\\s*", 2);
+            if (names.length != 2) throw new AssertionError("Incomplete relocation route: " + route);
+            sender = names[0];
+            recipient = names[1];
+        } else {
+            sender = cellText(cells, headers.indexOf("Від"));
+            recipient = cellText(cells, headers.indexOf("До"));
+        }
         return RelocationJournalRow.builder()
-                .senderName(cellText(cells, 1))
-                .recipientName(cellText(cells, 2))
-                .invoiceNumber(cellText(cells, 4))
-                .description(cellText(cells, 6))
+                .senderName(sender)
+                .recipientName(recipient)
+                .invoiceNumber(cellText(cells, headers.indexOf("№ накладної")))
+                .description(cellText(cells, headers.indexOf("Примітки")))
                 .build();
     }
 
@@ -1098,7 +1082,7 @@ public class RelocationPage extends BasePage {
     }
 
     private static String cellText(Locator cells, int index) {
-        if (cells.count() <= index) {
+        if (index < 0 || cells.count() <= index) {
             return null;
         }
         String text = cells.nth(index).innerText();

@@ -64,7 +64,7 @@ public final class CrewMovesPage extends BasePage {
                 picker.open();
                 selectCalendarDate(0, from);
                 selectCalendarDate(1, to);
-                page.getByTestId("date-range-picker-apply").click();
+                page.getByTestId("crew-moves-filter-period-apply").click();
             }
         });
         org.assertj.core.api.Assertions.assertThat(response.status()).isEqualTo(200);
@@ -93,7 +93,7 @@ public final class CrewMovesPage extends BasePage {
         picker.open();
         selectCalendarDate(0, from);
         selectCalendarDate(1, to);
-        assertThat(page.getByTestId("date-range-picker-apply")).isDisabled();
+        assertThat(page.getByTestId("crew-moves-filter-period-apply")).isDisabled();
         assertThat(page.getByText("Дата початку не може бути пізніше дати кінця", new Page.GetByTextOptions().setExact(true))).isVisible();
         attachScreenshot("TC-CMOV-UI-013 — reversed draft cannot be applied");
         page.keyboard().press("Escape");

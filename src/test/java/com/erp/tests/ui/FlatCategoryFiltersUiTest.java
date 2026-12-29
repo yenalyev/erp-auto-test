@@ -8,7 +8,7 @@ import io.qameta.allure.*;
 import org.testng.annotations.*;
 
 @Epic("Shared filters")
-@Feature("REQ-CATEGORY-FLAT — пласка структура категорій")
+@Feature("Ієрархія категорій у спільних фільтрах")
 @Severity(SeverityLevel.NORMAL)
 public class FlatCategoryFiltersUiTest extends BaseUITest {
     private FlatCategoryFilterFixture data;
@@ -32,24 +32,24 @@ public class FlatCategoryFiltersUiTest extends BaseUITest {
         return new Object[][]{{"active"}, {"sent"}, {"received"}, {"lost"}};
     }
 
-    private void flat(String screen, String testId) {
-        new FlatCategoryFilterPage(page, screen).open().assertFlat(data, testId);
+    private void hierarchy(String screen, String testId) {
+        new FlatCategoryFilterPage(page, screen).open().assertHierarchy(data, testId);
     }
     private void selection(String screen, String testId) {
         new FlatCategoryFilterPage(page, screen).open().assertSelection(data, testId);
     }
 
     @Test @TestCaseId("TC-CAT-FLAT-UI-001")
-    public void resourcesAreFlat() { flat("resources", "TC-CAT-FLAT-UI-001"); }
+    public void resourcesShowHierarchy() { hierarchy("resources", "TC-CAT-FLAT-UI-001"); }
 
     @Test @TestCaseId("TC-CAT-FLAT-UI-002")
-    public void techMapsAreFlat() { flat("technological-maps", "TC-CAT-FLAT-UI-002"); }
+    public void techMapsShowHierarchy() { hierarchy("technological-maps", "TC-CAT-FLAT-UI-002"); }
 
     @Test @TestCaseId("TC-CAT-FLAT-UI-003")
-    public void productionIsFlat() { flat("production", "TC-CAT-FLAT-UI-003"); }
+    public void productionShowsHierarchy() { hierarchy("production", "TC-CAT-FLAT-UI-003"); }
 
     @Test(dataProvider = "tabs") @TestCaseId("TC-CAT-FLAT-UI-004")
-    public void relocationsAreFlat(String tab) { flat("relocations:" + tab, "TC-CAT-FLAT-UI-004"); }
+    public void relocationsShowHierarchy(String tab) { hierarchy("relocations:" + tab, "TC-CAT-FLAT-UI-004"); }
 
     @Test @TestCaseId("TC-CAT-FLAT-UI-005")
     public void resourceSelection() { selection("resources", "TC-CAT-FLAT-UI-005"); }

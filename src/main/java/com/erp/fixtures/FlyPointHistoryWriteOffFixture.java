@@ -28,9 +28,11 @@ public final class FlyPointHistoryWriteOffFixture implements AutoCloseable {
     }
 
     public FlyPointHistoryWriteOffFixture(long storageId, long flyPointStorageId) {
-        assertThat(System.getProperty("env")).isEqualTo("dev");
-        assertThat(ConfigProvider.getBaseUrl()).isEqualTo("https://dev.cukerochka.sbs");
-        assertThat(ConfigProvider.getDbUrl()).contains("candyshop-db.dev.cukerochka.sbs");
+        if (!ConfigProvider.isIsolatedLocalWorker()) {
+            assertThat(System.getProperty("env")).isEqualTo("dev");
+            assertThat(ConfigProvider.getBaseUrl()).isEqualTo("https://dev.cukerochka.sbs");
+            assertThat(ConfigProvider.getDbUrl()).contains("candyshop-db.dev.cukerochka.sbs");
+        }
         this.storageId = storageId;
         this.flyPointStorageId = flyPointStorageId;
         database = new DatabaseHelper();

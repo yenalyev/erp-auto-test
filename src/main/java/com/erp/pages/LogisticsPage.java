@@ -33,7 +33,7 @@ public class LogisticsPage extends BasePage {
     }
 
     public LogisticsPage waitForLoaded() {
-        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Журнал переміщень"))
+        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Логістика"))
                 .waitFor(new Locator.WaitForOptions()
                         .setState(WaitForSelectorState.VISIBLE).setTimeout(uiTimeoutMs()));
         page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName("В дорозі"))
@@ -44,7 +44,7 @@ public class LogisticsPage extends BasePage {
 
     public LogisticsPage waitForTable() {
         Locator error = journalMessage("Не вдалося завантажити дані");
-        journalRows().or(journalMessage("Немає записів")).or(error).first()
+        journalRows().or(activePanel().getByTestId("logistics-list-empty")).or(error).first()
                 .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         if (error.isVisible()) {
             throw new AssertionError("Logistics journal could not load at " + page.url());
@@ -63,6 +63,12 @@ public class LogisticsPage extends BasePage {
     private LogisticsPage openTab(String label) {
         Locator tab = page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(label).setExact(true));
         tab.click();
+        var internalError = page.getByText("INTERNAL_SERVER_ERROR", new Page.GetByTextOptions().setExact(true));
+        page.waitForCondition(() -> internalError.isVisible() || (tab.isVisible()
+                && "true".equals(tab.getAttribute("aria-selected"))));
+        if (internalError.isVisible()) {
+            throw new AssertionError("ERP displayed INTERNAL_SERVER_ERROR after selecting " + label);
+        }
         PlaywrightAssertions.assertThat(tab).hasAttribute("aria-selected", "true");
         return waitForTable();
     }
@@ -77,21 +83,18 @@ public class LogisticsPage extends BasePage {
         control.click();
         Locator menu = page.locator("[id='" + control.getAttribute("aria-controls") + "']");
         menu.getByPlaceholder("Пошук...").fill(locationName);
-        menu
-                .getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions()
-                        .setName(locationName).setExact(true)).click();
+        menu.locator("button[type='button']").filter(new Locator.FilterOptions().setHas(
+                page.getByText(locationName, new Page.GetByTextOptions().setExact(true)))).click();
         page.keyboard().press("Escape");
         return waitForTable();
     }
 
     public String selectedLocation(String label) {
-        return locationControl(label).innerText().trim();
+        return locationControl(label).locator("span").last().innerText().trim();
     }
 
     public LogisticsPage selectProduct(String name) {
-        Locator control = page.getByText("Виріб", new Page.GetByTextOptions().setExact(true))
-                .and(page.locator("[data-slot='label']"))
-                .locator("..").getByRole(AriaRole.COMBOBOX);
+        Locator control = page.getByTestId("relocation-list-filter-product");
         control.click();
         Locator popup = page.locator("[id='" + control.getAttribute("aria-controls") + "']");
         popup.getByPlaceholder("Пошук...").fill(name);
@@ -101,7 +104,7 @@ public class LogisticsPage extends BasePage {
     }
 
     public LogisticsPage clearFilters() {
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Очистити"))
+        page.getByTestId("logistics-list-filter-reset")
                 .click();
         return waitForTable();
     }
@@ -121,7 +124,9 @@ public class LogisticsPage extends BasePage {
     }
 
     public boolean hasHeader(String label) {
+        // The invoice, payment and documents labels can share one multi-line header.
         return headers().allInnerTexts().stream()
+                .flatMap(String::lines)
                 .map(String::trim)
                 .anyMatch(label::equals);
     }
@@ -170,15 +175,11 @@ public class LogisticsPage extends BasePage {
     }
 
     private Locator locationControl(String label) {
-        String currentLabel = switch (label) {
-            case "Відправник" -> "Від кого";
-            case "Отримувач" -> "Кому";
-            default -> label;
+        return switch (label) {
+            case "Відправник", "Від кого" -> page.getByTestId("relocation-list-filter-from");
+            case "Отримувач", "Кому" -> page.getByTestId("relocation-list-filter-to");
+            default -> throw new IllegalArgumentException("Unknown location filter: " + label);
         };
-        return page.locator("div.space-y-1\\.5")
-                .filter(new Locator.FilterOptions().setHas(
-                        page.locator("label").getByText(currentLabel, new Locator.GetByTextOptions().setExact(true))))
-                .getByRole(AriaRole.COMBOBOX);
     }
 
     public record ExportedFile(String filename, long sizeBytes) {}

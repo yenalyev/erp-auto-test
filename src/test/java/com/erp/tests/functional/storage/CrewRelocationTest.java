@@ -81,15 +81,16 @@ public class CrewRelocationTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_CREW_REL_001)
     @Severity(SeverityLevel.CRITICAL)
     public void testSendToCrewCreatedThenFinishedBySender() {
+        UserRole issuer = bindCrewIssuer(scenario);
         ProductionStockAssertions.StockSnapshot beforeSender = RelocationStockAssertions.capture(
-                apiExecutor, scenario.memberStorageId(), UserRole.PRIMARY_LOCATION_OWNER,
+                apiExecutor, scenario.memberStorageId(), issuer,
                 Set.of(resourceId), "before send");
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, scenario.crew().getId(), CREW_STOCK_READER,
                 Set.of(resourceId), "crew before send");
 
         RelocationResponse sent = relocationFixture.createSend(
-                UserRole.PRIMARY_LOCATION_OWNER,
+                issuer,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resourceId,
@@ -99,7 +100,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
         assertThat(sent.getRecipient().getId()).isEqualTo(scenario.crew().getId());
 
         ProductionStockAssertions.StockSnapshot afterSendSender = RelocationStockAssertions.capture(
-                apiExecutor, scenario.memberStorageId(), UserRole.PRIMARY_LOCATION_OWNER,
+                apiExecutor, scenario.memberStorageId(), issuer,
                 Set.of(resourceId), "after send sender");
         ProductionStockAssertions.StockSnapshot afterSendCrew = RelocationStockAssertions.capture(
                 apiExecutor, scenario.crew().getId(), CREW_STOCK_READER,
@@ -113,7 +114,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
                 "поки CREATED — екіпаж без зарахування");
 
         RelocationResponse finished = relocationFixture.resolve(
-                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
+                issuer, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
 
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
 
@@ -146,7 +147,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
         assertThat(inTransit.getState()).isEqualTo(RelocationState.CREATED);
 
         relocationFixture.resolve(
-                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
+                UserRole.ADMIN, sent.getId(), scenario.crew().getId(), RelocationState.FINISHED);
 
         RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(scenario.memberStorageId())
                 .toBuilder()
@@ -197,6 +198,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_CREW_REL_004)
     @Severity(SeverityLevel.CRITICAL)
     public void testMultiResourceSendToCrewCreatedThenFinished() {
+        UserRole issuer = bindCrewIssuer(scenario);
         ResourceResponse resource2 = resourceFixture.createUniqueResource(RESOURCE_PREFIX + "b-");
         Long resourceId2 = resource2.getId();
         relocationFixture.ensureStock(scenario.memberStorageId(), resourceId2, 100.0);
@@ -205,7 +207,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
         double amount2 = 8.0;
 
         ProductionStockAssertions.StockSnapshot beforeSender = RelocationStockAssertions.capture(
-                apiExecutor, scenario.memberStorageId(), UserRole.PRIMARY_LOCATION_OWNER,
+                apiExecutor, scenario.memberStorageId(), issuer,
                 Set.of(resourceId, resourceId2), "before multi send");
         ProductionStockAssertions.StockSnapshot beforeCrew = RelocationStockAssertions.capture(
                 apiExecutor, scenario.crew().getId(), CREW_STOCK_READER,
@@ -216,14 +218,14 @@ public class CrewRelocationTest extends CrewApiTestBase {
                 RelocationDataFactory.usage(resourceId2, amount2));
         RelocationOutputRequest request = RelocationDataFactory.buildSendMultiItem(
                 scenario.memberStorageId(), scenario.crew().getId(), items);
-        Response sendResponse = relocationFixture.sendRaw(UserRole.PRIMARY_LOCATION_OWNER, request);
+        Response sendResponse = relocationFixture.sendRaw(issuer, request);
         assertThat(sendResponse.statusCode()).isBetween(200, 299);
         RelocationResponse sent = sendResponse.as(RelocationResponse.class);
 
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
 
         ProductionStockAssertions.StockSnapshot afterSendSender = RelocationStockAssertions.capture(
-                apiExecutor, scenario.memberStorageId(), UserRole.PRIMARY_LOCATION_OWNER,
+                apiExecutor, scenario.memberStorageId(), issuer,
                 Set.of(resourceId, resourceId2), "after multi send");
         ProductionStockAssertions.StockSnapshot afterSendCrew = RelocationStockAssertions.capture(
                 apiExecutor, scenario.crew().getId(), CREW_STOCK_READER,
@@ -243,7 +245,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
                 "multi send — crew без credit до finish (res2)");
 
         RelocationResponse finished = relocationFixture.resolve(
-                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
+                issuer, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
 
         ProductionStockAssertions.StockSnapshot afterFinishCrew = RelocationStockAssertions.capture(
@@ -346,7 +348,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_CREW_REL_007)
     @Severity(SeverityLevel.NORMAL)
     public void testCrewRelocationVisibleInRecipientJournal() {
-        RelocationResponse finished = relocationFixture.createSendAndFinishBySender(
+        RelocationResponse finished = relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
@@ -389,7 +391,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
         assertThat(sent.getState()).isEqualTo(RelocationState.CREATED);
 
         RelocationResponse finished = relocationFixture.resolve(
-                UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(), RelocationState.FINISHED);
+                UserRole.ADMIN, sent.getId(), scenario.crew().getId(), RelocationState.FINISHED);
         assertThat(finished.getState()).isEqualTo(RelocationState.FINISHED);
     }
 
@@ -398,17 +400,21 @@ public class CrewRelocationTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_CREW_REL_009)
     @Severity(SeverityLevel.NORMAL)
     public void testUnitToCrewRelocationHiddenFromAccountant() {
-        RelocationResponse finished = relocationFixture.createSendAndFinishBySender(
+        RelocationResponse finished = relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
                 resourceId,
                 ISSUE_AMOUNT);
 
-        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(scenario.unit().getId())
+        // The crew's parent is not the sender. The accountant is assigned to the issuing warehouse.
+        RelocationJournalQuery query = RelocationJournalQuery.sentHistoryUi(scenario.memberStorageId())
                 .toBuilder()
                 .pageSize(100)
                 .build();
+        assertThat(relocationFixture.getJournalPage(query, UserRole.ADMIN))
+                .as("Control: the issued transfer must be present in the selected journal")
+                .extracting(RelocationResponse::getId).contains(finished.getId());
 
         List<RelocationResponse> page = relocationFixture.getJournalPage(query, UserRole.ACCOUNTANT);
         assertThat(page.stream().map(RelocationResponse::getId))
@@ -421,6 +427,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
     @Description(StorageRegionsAllureDescriptions.TC_CREW_REL_010)
     @Severity(SeverityLevel.CRITICAL)
     public void testRecipientCannotFinishCrewRelocation() {
+        UserRole issuer = bindCrewIssuer(scenario);
         UserRole recipientRole = UserRole.DYNAMIC_LOCATION_OWNER;
         UserFixture users = new UserFixture(testContext, apiExecutor);
         try {
@@ -438,7 +445,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
             apiExecutor.setSessionForRole(recipientRole, recipient.username(), recipient.password());
 
             RelocationResponse sent = relocationFixture.createSend(
-                    UserRole.PRIMARY_LOCATION_OWNER,
+                    issuer,
                     scenario.memberStorageId(),
                     scenario.crew().getId(),
                     resourceId,
@@ -456,7 +463,7 @@ public class CrewRelocationTest extends CrewApiTestBase {
                         .isNotNull();
 
                 Response accepted = relocationFixture.resolveRaw(
-                        UserRole.PRIMARY_LOCATION_OWNER, sent.getId(), scenario.memberStorageId(),
+                        issuer, sent.getId(), scenario.memberStorageId(),
                         RelocationState.FINISHED);
                 assertThat(accepted.statusCode())
                         .as("Відправник підтверджує власну видачу на екіпаж: %s", accepted.asString())

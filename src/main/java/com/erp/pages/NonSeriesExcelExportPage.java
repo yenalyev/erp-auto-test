@@ -31,7 +31,7 @@ public class NonSeriesExcelExportPage extends NonSeriesProductionListPage {
         return this;
     }
 
-    public void product(String term) { exportPage.getByPlaceholder("Назва продукту...").fill(term); }
+    public void product(String term) { exportPage.getByTestId("non-series-production-product-search").fill(term); }
 
     public void status(String label) {
         exportPage.locator("label").filter(new com.microsoft.playwright.Locator.FilterOptions().setHasText("Статус"))
@@ -44,7 +44,7 @@ public class NonSeriesExcelExportPage extends NonSeriesProductionListPage {
     }
 
     public void clear() {
-        exportPage.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Очистити").setExact(true)).click();
+        exportPage.getByTestId("non-series-production-filter-reset").click();
     }
 
     public byte[] download(Map<String, Object> expected) throws Exception {

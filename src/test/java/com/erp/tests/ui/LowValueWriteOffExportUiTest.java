@@ -21,6 +21,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 @Epic("Inventory")
 @Feature("REQ-MSHP-EXCEL — Списання МШП, Excel")
 @Severity(SeverityLevel.CRITICAL)
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class LowValueWriteOffExportUiTest extends BaseUITest {
     private static final UserRole SLOT = UserRole.DYNAMIC_GLOBAL_ACTOR;
     private static final String CONTRACT = "Пошук, категорії й період із журналу та локації з робочого простору. "

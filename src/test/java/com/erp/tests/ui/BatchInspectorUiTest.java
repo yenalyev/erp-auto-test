@@ -163,7 +163,7 @@ public class BatchInspectorUiTest extends BaseUITest {
                         Map.entry("state", "FINISHED"),
                         Map.entry("invoiceNumber", invoice),
                         Map.entry("canGenerateInvoice", true),
-                        Map.entry("hasExternalInvoicePhoto", false),
+                        Map.entry("files", List.of()),
                         Map.entry("resource", Map.of("id", 42, "name", "Контрольний ресурс")),
                         Map.entry("amount", 2),
                         Map.entry("unit", "шт"))),

@@ -5,6 +5,7 @@ import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.data.factories.user.UserDataFactory;
 import com.erp.enums.LocationFeature;
 import com.erp.enums.UserRole;
+import com.erp.utils.config.ConfigProvider;
 import com.erp.models.access.GrantScopeKind;
 import com.erp.models.response.*;
 import com.erp.models.request.AccessGrantRequest;
@@ -109,7 +110,9 @@ public class ServiceAutoSubscriptionFixture extends BaseFixture {
                                                               Consumer<UserModelResponse> beforeLogin, boolean captureFirstLogin) {
         String suffix = UUID.randomUUID().toString();
         String password = "Auto1!" + UUID.randomUUID();
-        var request = UserDataFactory.testProfile("auto-sub-" + suffix).build();
+        // Local Keycloak requires profile completion for generated accounts.
+        String prefix = ConfigProvider.isIsolatedLocalWorker() ? "autotest-auto-sub-" : "auto-sub-";
+        var request = UserDataFactory.testProfile(prefix + suffix).build();
         var user = users.createLoginCapableTestUser(request, browser, password, created -> {
             actors.add(created.getId());
             rolesByLocation.forEach((id, names) -> names.forEach(name -> grant(created.getId(), name, id)));

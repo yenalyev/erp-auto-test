@@ -17,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 
 @Epic("Inventory") @Feature("REQ-WRITEOFF-UX — Уніфікація списань")
+@BrowserTimezone(BrowserTimezone.KYIV)
 public class WriteOffUxUiTest extends BaseUITest {
     private ExpenseWriteOffFixture e;
     private LowValueWriteOffExportFixture m;
@@ -56,7 +57,13 @@ public class WriteOffUxUiTest extends BaseUITest {
         for(boolean expense:List.of(true,false)) {
             if(!expense) {
                 page.getByRole(AriaRole.TAB,new Page.GetByRoleOptions().setName("Списання МШП").setExact(true)).click();
-                journal=new WriteOffJournalPage(page,false);assertThat(journal.text()).isVisible();
+                journal=new WriteOffJournalPage(page,false);
+                assertThat(journal.text()).isVisible();
+                // The tab preserves the expense workspace. Only the MShP fixture has a row
+                // for the second journal, and an empty journal renders no column headers.
+                new AppSidebarPage(page).selectWorkspaceByName(m.a.getName());
+                journal.open();
+                assertThat(page.getByTestId(journal.rowPrefix()+"-row-"+reason)).isVisible();
             }
             assertThat(journal.fieldStyles()).as("Same control geometry and styling").isEqualTo(styles);
             assertThat(journal.control("filter-resource-name")).hasAttribute("placeholder",resourcePlaceholder);

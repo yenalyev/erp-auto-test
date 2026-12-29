@@ -115,7 +115,8 @@ public class SystemAllResourcesRegionUiTest extends BaseUITest {
         page.waitForURL("**/storage-regions/" + systemRegion.getId());
         page.waitForLoadState(LoadState.NETWORKIDLE);
 
-        assertThat(page.locator("h1").textContent()).isEqualTo(SYSTEM_ALL_RESOURCES_REGION_NAME);
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.locator("h1"))
+                .hasText(SYSTEM_ALL_RESOURCES_REGION_NAME);
         assertThat(page.getByText("Учасники", new com.microsoft.playwright.Page.GetByTextOptions()
                 .setExact(false)).count()).isGreaterThanOrEqualTo(1);
         assertThat(page.getByText("Ресурси", new com.microsoft.playwright.Page.GetByTextOptions()

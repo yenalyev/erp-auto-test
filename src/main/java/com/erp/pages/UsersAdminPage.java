@@ -22,14 +22,14 @@ public class UsersAdminPage extends BasePage {
 
     public static final String LIST_PATH = "/users";
     public static final String CREATE_PATH = "/users/create";
-    public static final String PAGE_TITLE = "Доступ: Користувачі";
+    public static final String PAGE_TITLE = "Користувачі";
     public static final String CREATE_PAGE_TITLE = "Новий користувач";
     public static final String USERS_TAB = "Користувачі";
     public static final String ROLES_TAB = "Ролі";
     public static final String NEW_USER_BUTTON = "Новий користувач";
     public static final String SEARCH_PLACEHOLDER = "Пошук за логіном або ім'ям";
     public static final String STORAGE_FILTER_PLACEHOLDER = "Має доступ до локації…";
-    public static final String CLEAR_FILTERS_BUTTON = "Очистити";
+    public static final String CLEAR_FILTERS_BUTTON = "Скинути фільтри";
     public static final String CREATE_SUBMIT_BUTTON = "Створити";
     public static final String SAVE_BUTTON = "Зберегти";
     public static final String DONE_BUTTON = "Надати доступ";
@@ -312,7 +312,7 @@ public class UsersAdminPage extends BasePage {
     }
 
     public UsersAdminPage searchByUsername(String text) {
-        Locator input = page.getByPlaceholder(SEARCH_PLACEHOLDER);
+        Locator input = page.getByTestId("users-filter-search");
         input.click();
         input.fill(text);
         page.waitForTimeout(350);
@@ -498,8 +498,8 @@ public class UsersAdminPage extends BasePage {
     }
 
     public UsersAdminPage openRolesTab() {
-        navigateTo(ConfigProvider.getBaseUrl() + "/access/roles", "Доступ: Ролі");
-        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Доступ: Ролі"))
+        navigateTo(ConfigProvider.getBaseUrl() + "/access/roles", "Ролі");
+        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Ролі"))
                 .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE)
                         .setTimeout(uiTimeoutMs()));
         return this;
@@ -508,10 +508,10 @@ public class UsersAdminPage extends BasePage {
     public UsersAdminPage clickRoleName(String roleName) {
         page.locator("table tbody").getByRole(AriaRole.LINK,
                 new Locator.GetByRoleOptions().setName(roleName).setExact(true)).first().click();
-        page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName(roleName).setExact(true))
-                .waitFor(new Locator.WaitForOptions()
-                        .setState(WaitForSelectorState.VISIBLE)
-                        .setTimeout(uiTimeoutMs()));
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.locator("#role-name"))
+                .hasValue(roleName);
+        page.locator("[id^='role-permission-']").first()
+                .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
 

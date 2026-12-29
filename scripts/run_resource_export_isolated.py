@@ -49,6 +49,11 @@ def plan_evidence(log):
 
 
 class ResourceExportRun(pilot.Run):
+    suite_name = 'resource-excel-export'
+
+    def plan_workers(self):
+        return [dict(profile='mixed', suites=(self.suite_name,))], None
+
     def wait(self, description, operation, seconds=180):
         return super().wait(description, operation, seconds=300 if description=='ERP backend' else seconds)
 
@@ -147,9 +152,8 @@ def main():
         framework=framework,schemaVersion=int(seed['schemaVersion']),seedSha256=seed['seedSha256'],targetSuite='resource-excel-export')
     manifest_path=build/'manifest.json'
     pilot.write_json(manifest_path,manifest)
-    pilot.WORKER_ASSIGNMENTS[1]=(('mixed',('resource-excel-export',)),)
     run_args=argparse.Namespace(run_id=args.run_id,workers=1,startup_workers=1,cache_database_seed=False,
-        restore_jobs=2,worker_subnet_pool=None,suite='pilot',dynamic_dispatch=False,keep_workers_on_cancel=False,
+        restore_jobs=2,worker_subnet_pool=None,suite='resource-excel-export',dynamic_dispatch=False,keep_workers_on_cancel=False,
         reuse_workers_from=None,manifest=manifest_path,dump=build/'seed/dev.dump',realm=ROOT.parent/'tk/build/local-runtime/tk-realm.json',
         output=args.output.resolve(),logs_root='/var/runner/logs',volume=None,timeout=1800)
     print('Isolated resource export run',args.run_id,flush=True)

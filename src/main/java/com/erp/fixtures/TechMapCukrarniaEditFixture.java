@@ -74,7 +74,8 @@ public class TechMapCukrarniaEditFixture {
 
     /** Exact useTechnologicalMapForm payload: association row ids never leave the browser. */
     public static Map<String, Object> formPayload(TechnologicalMapRequest request) {
-        return Map.of("name", request.getName(), "type", request.getType(), "storageIds", request.getStorageIds(),
+        return Map.of("saveMode", java.util.Objects.requireNonNullElse(request.getSaveMode(), "MINOR"),
+                "name", request.getName(), "type", request.getType(), "storageIds", request.getStorageIds(),
                 "input", request.getInput().stream().map(r -> Map.of(
                         "resourceId", r.getResourceId(), "amount", r.getAmount(),
                         "adjustableAmount", "PRODUCTION".equals(request.getType())

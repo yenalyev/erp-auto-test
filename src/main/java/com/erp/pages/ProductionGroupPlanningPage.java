@@ -15,8 +15,12 @@ public class ProductionGroupPlanningPage {
     public Locator tab(String name) { return page.getByRole(AriaRole.TAB, new Page.GetByRoleOptions().setName(name).setExact(true)); }
     public void openOrder(long id) {
         page.navigate(ConfigProvider.getBaseUrl() + "/production-orders/" + id + "/edit");
-        assertThat(tab("2. Хто буде виробляти?")).isEnabled();
-        tab("2. Хто буде виробляти?").click();
+        // The order initially renders step 1 while the assignment plan is loading.
+        Locator assignments = tab("2. Хто буде виробляти?");
+        page.waitForCondition(() -> assignments.isVisible() && assignments.isEnabled(),
+                new Page.WaitForConditionOptions().setTimeout(ConfigProvider.getUiTimeoutSeconds() * 1000.0));
+        if (!"true".equals(assignments.getAttribute("aria-selected"))) assignments.click();
+        assertThat(assignments).hasAttribute("aria-selected", "true");
     }
     public void step4() {
         assertThat(tab("4. Завдання на локації")).isEnabled();

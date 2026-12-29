@@ -77,7 +77,7 @@ public class ForBossReportPage extends BasePage {
                 new Page.GetByRoleOptions().setName("Видача БЧ за типом дії").setExact(true)).locator("..");
         section.locator("table").waitFor();
         Locator next = section.getByRole(AriaRole.BUTTON,
-                new Locator.GetByRoleOptions().setName("Наступна").setExact(true));
+                new Locator.GetByRoleOptions().setName("Наступна сторінка").setExact(true));
         while (row.count() == 0 && next.count() > 0 && next.isEnabled()) next.click();
         return amount(row.locator("td").last());
     }

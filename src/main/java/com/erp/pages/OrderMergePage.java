@@ -17,7 +17,7 @@ public class OrderMergePage extends BasePage {
     public void assertDisabledTooltip() {
         assertThat(mergeButton()).isDisabled();
         page.mouse().move(5,5);
-        mergeButton().hover(new Locator.HoverOptions().setForce(true));
+        mergeButton().locator("..").hover();
         assertThat(page.getByRole(AriaRole.TOOLTIP)).containsText("Оберіть кілька замовлень для об'єднання");
     }
     @Step("Відкрити підтвердження об'єднання")

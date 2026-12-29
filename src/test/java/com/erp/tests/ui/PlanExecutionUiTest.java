@@ -205,7 +205,7 @@ public class PlanExecutionUiTest extends BaseUITest {
     @Description("""
             Arrange: свіжий дочірній склад PRIMARY_LOCATION_OWNER без плану і виробництва (не shared warehouse).
             Assert: summary-картки показують нульове виконання, показано порожній стан
-            «Дані про виконання плану за цей місяць відсутні».""")
+            «Даних про виконання плану за цей місяць ще немає».""")
     public void testOwnerNoPlanNoProduction() {
         StorageResponse isolated = storageFixture.createProductionStorage(ownerStorageId, "planexec-empty-owner-");
         currentStorageId = isolated.getId();
@@ -219,7 +219,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         assertThat(planPage.isTempoSummaryVisible()).isTrue();
         assertThat(planPage.getExecutionSummaryValue()).contains("0 %");
         assertThat(planPage.isEmptyStateVisible())
-                .as("Має відображатись порожній стан «Дані про виконання плану за цей місяць відсутні»")
+                .as("Має відображатись порожній стан «Даних про виконання плану за цей місяць ще немає»")
                 .isTrue();
         planPage.attachScreenshot("TC-UI-PLANEXEC-001 — empty plan with zero summary");
     }
@@ -771,7 +771,7 @@ public class PlanExecutionUiTest extends BaseUITest {
         assertThat(planPage.isTempoSummaryVisible()).isTrue();
         assertThat(planPage.getExecutionSummaryValue()).contains("0 %");
         assertThat(planPage.isEmptyStateVisible())
-                .as("Має відображатись порожній стан «Дані про виконання плану за цей місяць відсутні»")
+                .as("Має відображатись порожній стан «Даних про виконання плану за цей місяць ще немає»")
                 .isTrue();
         planPage.attachScreenshot("TC-UI-PLANEXEC-005 — Admin — empty plan with zero summary");
     }

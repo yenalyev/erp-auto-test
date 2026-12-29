@@ -127,11 +127,8 @@ public class DisassembleJournalUiTest extends BaseUITest {
     private void assertJournalShowsBatch(UserRole role, String batchNumber) {
         injectRoleSession(role);
         new ProductionPage(page).open();
-        page.locator("label")
-                .filter(new Locator.FilterOptions().setHasText("Тип робіт"))
-                .locator("xpath=following-sibling::button[1]").first().click();
-        page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName("Розбір")).click();
-        page.getByPlaceholder("Пошук...").fill(inputResourceName);
+        new com.erp.pages.ProductionResponsivePage(page).selectDisassemble();
+        page.getByLabel("Назва продукту").fill(inputResourceName);
 
         page.waitForCondition(() -> page.locator("tbody tr")
                         .filter(new Locator.FilterOptions().setHasText(batchNumber)).count() > 0,

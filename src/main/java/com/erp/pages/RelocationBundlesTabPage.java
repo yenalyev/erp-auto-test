@@ -17,7 +17,7 @@ public class RelocationBundlesTabPage extends BasePage {
     private static final String NAME_PLACEHOLDER = "Введіть назву...";
     private static final String RESOURCES_PLACEHOLDER = "Оберіть ресурси...";
     private static final String SEARCH_PLACEHOLDER = "Пошук...";
-    private static final String EMPTY_STATE = "Комплектів не знайдено";
+    private static final String EMPTY_STATE_ID = "relocation-bundles-empty";
     private static final String DUPLICATE_ERROR = "Комплект з такою назвою вже існує";
     private static final String COMBOBOX_ITEM = "[data-slot='command-item'], [cmdk-item]";
 
@@ -39,7 +39,7 @@ public class RelocationBundlesTabPage extends BasePage {
     }
 
     public boolean isEmptyStateVisible() {
-        return page.getByText(EMPTY_STATE).isVisible();
+        return page.getByTestId(EMPTY_STATE_ID).isVisible();
     }
 
     public boolean isBundleRowVisible(String bundleName) {
@@ -84,7 +84,7 @@ public class RelocationBundlesTabPage extends BasePage {
         search.waitFor();
         search.fill(searchTerm);
         page.waitForCondition(() -> page.locator(COMBOBOX_ITEM).count() > 0
-                || page.getByText("Нічого не знайдено.").isVisible());
+                || page.getByTestId("relocation-bundles-empty").isVisible());
         Locator match = page.locator(COMBOBOX_ITEM)
                 .filter(new Locator.FilterOptions().setHasText(resourceNamePart));
         if (match.count() == 0) {

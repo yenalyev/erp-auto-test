@@ -334,7 +334,7 @@ public class TechnologicalMapDataFactory {
             int groupIndex,
             int resourceIndex,
             double newAmount) {
-        TechnologicalMapRequest request = fromExisting(existing).build();
+        TechnologicalMapRequest request = fromExisting(existing).saveMode("MINOR").build();
         if (request.getGroups() == null || request.getGroups().size() <= groupIndex) {
             throw new IllegalStateException("Tech map has no group at index " + groupIndex);
         }
@@ -468,7 +468,7 @@ public class TechnologicalMapDataFactory {
      * Update request derived from existing map with output resourceId set to first input resource (overlap).
      */
     public static TechnologicalMapRequest withIntroducedOverlap(@NonNull TechnologicalMapResponse existing) {
-        TechnologicalMapRequest request = fromExisting(existing).build();
+        TechnologicalMapRequest request = fromExisting(existing).saveMode("MINOR").build();
         Long overlapResourceId = request.getInput().getFirst().getResourceId();
         request.getOutput().getFirst().setResourceId(overlapResourceId);
         return request;
@@ -478,7 +478,7 @@ public class TechnologicalMapDataFactory {
      * Swap which alternative resource is the default (for update / version bump tests).
      */
     public static TechnologicalMapRequest withSwappedDefault(@NonNull TechnologicalMapResponse existing) {
-        TechnologicalMapRequest request = fromExisting(existing).build();
+        TechnologicalMapRequest request = fromExisting(existing).saveMode("MINOR").build();
         if (request.getGroups() == null || request.getGroups().isEmpty()) {
             throw new IllegalStateException("Tech map has no alternative groups to swap");
         }
@@ -504,7 +504,7 @@ public class TechnologicalMapDataFactory {
      * Update request з новою назвою (input/output без змін) — не створює нову версію.
      */
     public static TechnologicalMapRequest withRenamed(@NonNull TechnologicalMapResponse source, String newName) {
-        return fromExisting(source).name(newName).build();
+        return fromExisting(source).name(newName).saveMode("MINOR").build();
     }
 
     /**
@@ -513,7 +513,7 @@ public class TechnologicalMapDataFactory {
     public static TechnologicalMapRequest withFirstInputAmount(
             @NonNull TechnologicalMapResponse existing,
             double newAmount) {
-        TechnologicalMapRequest request = fromExisting(existing).build();
+        TechnologicalMapRequest request = fromExisting(existing).saveMode("MINOR").build();
         if (request.getInput() == null || request.getInput().isEmpty()) {
             throw new IllegalStateException("Tech map has no input resources to modify");
         }

@@ -449,7 +449,8 @@ public class StorageFixture extends BaseFixture {
         // The backend refreshes its hierarchy asynchronously after each child archive.
         return PollUtils.waitUntil(() -> deactivate(role, storageId), response -> response.statusCode() != 400
                         || !response.asString().contains("існують активні дочірні локації"),
-                5_000, "Storage hierarchy to reflect archived children of " + storageId);
+                ConfigProvider.isIsolatedLocalWorker() ? 20_000 : 5_000,
+                "Storage hierarchy to reflect archived children of " + storageId);
     }
 
     @Step("API: PUT розархівувати локацію id={storageId}")

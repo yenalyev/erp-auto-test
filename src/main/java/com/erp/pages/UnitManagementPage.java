@@ -33,14 +33,12 @@ public class UnitManagementPage extends BasePage {
 
     private static final String PATH = "/inventory";
     private static final Pattern PAGE_TITLE_PATTERN =
-            Pattern.compile("^(Управління запасами|Ресурси та залишки)");
+            Pattern.compile("^Залишки$");
     private static final String OPEN_INVENTORY_BUTTON_TEXT = "Відкрити інвентаризацію";
     private static final String CLOSE_INVENTORY_BUTTON_TEXT = "Закрити інвентаризацію";
     private static final String EXPORT_TO_EXCEL_BUTTON_TEXT = "Експорт в Excel";
     private static final String COPY_BUTTON_TEXT = "Скопіювати";
     private static final String COPIED_FEEDBACK_TEXT = "Скопійовано";
-    private static final Pattern SEARCH_PLACEHOLDER_PATTERN =
-            Pattern.compile("^(Пошук\\.\\.\\.|Пошук по назві)$");
     /** Quantity column of the stock table — «Кількість» only labels the per-batch detail table. */
     private static final String AMOUNT_HEADER = "Всього";
     public static final String BADGE_ABSENT = "відсутній";
@@ -115,7 +113,7 @@ public class UnitManagementPage extends BasePage {
 
     public UnitManagementPage waitForLoaded() {
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-        page.getByText(PAGE_TITLE_PATTERN)
+        page.locator("h1, [data-slot='card-title']").filter(new Locator.FilterOptions().setHasText(PAGE_TITLE_PATTERN))
                 .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
@@ -124,7 +122,7 @@ public class UnitManagementPage extends BasePage {
     public UnitManagementPage refreshInventoryTable() {
         waitForInventoryTableDuring(() -> page.reload());
         page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-        page.getByText(PAGE_TITLE_PATTERN)
+        page.locator("h1, [data-slot='card-title']").filter(new Locator.FilterOptions().setHasText(PAGE_TITLE_PATTERN))
                 .waitFor(new Locator.WaitForOptions().setTimeout(uiTimeoutMs()));
         return this;
     }
@@ -462,9 +460,28 @@ public class UnitManagementPage extends BasePage {
     }
 
     public UnitManagementPage search(String query) {
-        Locator searchInput = page.getByPlaceholder(SEARCH_PLACEHOLDER_PATTERN).first();
+        Locator searchInput = page.getByTestId("inventory-filter-name");
         waitForInventoryTableDuring(() -> searchInput.fill(query));
         return this;
+    }
+
+    /** Ignore the initial inventory load and totals while the name field is debouncing. */
+    public UnitManagementPage searchExactStock(String resourceName, double expectedAmount) {
+        Locator input = page.getByTestId("inventory-filter-name");
+        if (!resourceName.equals(input.inputValue())) {
+            var response = page.waitForResponse(r -> {
+                var uri = java.net.URI.create(r.url());
+                return "GET".equals(r.request().method()) && uri.getPath().endsWith("/storages/inventory")
+                        && uri.getRawQuery() != null
+                        && java.util.Arrays.stream(uri.getRawQuery().split("&"))
+                                .map(value -> URLDecoder.decode(value, StandardCharsets.UTF_8))
+                                .anyMatch(("searchTerm=" + resourceName)::equals);
+            }, () -> input.fill(resourceName));
+            org.assertj.core.api.Assertions.assertThat(response.status()).as("Filtered inventory").isEqualTo(200);
+            response.finished();
+        }
+        PlaywrightAssertions.assertThat(input).hasValue(resourceName);
+        return assertExactResourceAmountVisible(resourceName, expectedAmount);
     }
 
     public UnitManagementPage waitForResourceInTable(String resourceName) {
@@ -495,11 +512,8 @@ public class UnitManagementPage extends BasePage {
     }
 
     public List<String> getVisibleResourceNames() {
-        Locator rows = stockTableBodyRows();
-        int count = rows.count();
         List<String> names = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
-            String text = rows.nth(i).locator("td:nth-child(2)").innerText();
+        for (String text : stockTableBodyRows().locator("td:nth-child(2)").allInnerTexts()) {
             if (text != null && !text.isBlank()) {
                 names.add(text.trim().replaceAll("\\s+", " "));
             }
@@ -532,8 +546,11 @@ public class UnitManagementPage extends BasePage {
     }
 
     public int indexOfResource(String resourceName) {
+        return indexOfResource(getVisibleResourceNames(), resourceName);
+    }
+
+    public static int indexOfResource(List<String> names, String resourceName) {
         String needle = rowFilterNeedle(resourceName);
-        List<String> names = getVisibleResourceNames();
         for (int i = 0; i < names.size(); i++) {
             if (names.get(i).contains(needle)) {
                 return i;

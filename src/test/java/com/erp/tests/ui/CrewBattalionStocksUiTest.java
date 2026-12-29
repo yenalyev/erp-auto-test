@@ -1,6 +1,7 @@
 package com.erp.tests.ui;
 
 import com.erp.annotations.TestCaseId;
+import com.erp.enums.MilUnitType;
 import com.erp.enums.UserRole;
 import com.erp.fixtures.CrewRegionFixture;
 import com.erp.fixtures.CrewRegionFixture.CrewRegionScenario;
@@ -11,7 +12,7 @@ import com.erp.fixtures.StorageRegionFixture;
 import com.erp.fixtures.TestArtifactCleanup;
 import com.erp.fixtures.UserFixture;
 import com.erp.models.response.ResourceResponse;
-import com.erp.pages.CrewAnalyticsPage;
+import com.erp.pages.FlyPointsPage;
 import com.erp.tests.functional.storage.StorageRegionsAllureDescriptions;
 import com.erp.utils.config.ConfigProvider;
 import io.qameta.allure.Description;
@@ -54,7 +55,7 @@ public class CrewBattalionStocksUiTest extends BaseUITest {
         super.baseTestClassSetup();
         storageFixture = new StorageFixture(testContext, apiExecutor);
         regionFixture = new StorageRegionFixture(testContext, apiExecutor);
-        crewFixture = new CrewRegionFixture(testContext, apiExecutor, storageFixture, regionFixture);
+        crewFixture = new CrewRegionFixture(testContext, apiExecutor, storageFixture, regionFixture, MilUnitType.BATALION);
         resourceFixture = new ResourceFixture(testContext, apiExecutor);
         relocationFixture = new RelocationFixture(testContext, apiExecutor);
         userFixture = new UserFixture(testContext, apiExecutor);
@@ -77,16 +78,16 @@ public class CrewBattalionStocksUiTest extends BaseUITest {
 
     @Test
     @TestCaseId("TC-UI-CREW-RBAC-001")
-    @Description(StorageRegionsAllureDescriptions.TC_UI_CREW_RBAC_001)
+    @Description("Роль Crew-Read бачить екіпаж батальйону та залишок підготовленого ресурсу в його картці.")
     @Severity(SeverityLevel.CRITICAL)
     public void crewReadUserSeesBattalionStocksInAnalytics() {
         long memberStorageId = ConfigProvider.getUnitStorageId();
-        CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenarioForMembers(
-                SCENARIO_PREFIX, memberStorageId);
+        CrewRegionScenario scenario = crewFixture.prepareSingleCrewScenarioUnder(
+                SCENARIO_PREFIX, memberStorageId, ConfigProvider.getPrimaryTestLocationId(), memberStorageId);
 
         ResourceResponse resource = resourceFixture.createUniqueResource(RESOURCE_PREFIX);
         relocationFixture.ensureStock(scenario.memberStorageId(), resource.getId(), 50.0);
-        relocationFixture.createSendAndFinishBySender(
+        relocationFixture.seedCrewStock(
                 UserRole.PRIMARY_LOCATION_OWNER,
                 scenario.memberStorageId(),
                 scenario.crew().getId(),
@@ -99,22 +100,33 @@ public class CrewBattalionStocksUiTest extends BaseUITest {
         injectSessionCookies(cachedSessionCookies(UserRole.CREW_READ), sessionCookieDomain());
         injectWorkspaceView(UserRole.CREW_READ, memberStorageId);
 
-        String unitName = scenario.unit().getName();
-        String crewName = scenario.crew().getName();
-        String resourceSearch = resource.getName().trim();
-
-        CrewAnalyticsPage analytics = new CrewAnalyticsPage(page).open()
-                .selectCrewLocationByName(unitName)
-                .openStocksTab();
-        analytics.filterByResourceName(resourceSearch);
-        analytics.attachScreenshot("TC-UI-CREW-RBAC-001 — stocks tab loaded");
-
-        assertThat(analytics.isCrewNameVisibleInStocksTable(crewName))
-                .as("Таблиця залишків містить екіпаж батальйону")
-                .isTrue();
-
-        assertThat(page.url())
-                .as("Crew-Read має доступ до /crew-analytics")
-                .contains("/crew-analytics");
+        long id = scenario.crew().getId();
+        var inventory = new com.erp.fixtures.InventoryFixture(testContext, apiExecutor);
+        var item = inventory.findItemIncludingZero(id, resource.getId(), UserRole.ADMIN);
+        assertThat(item).as("Seeded crew inventory before UI navigation").isNotNull();
+        assertThat(item.getAmount()).as("Quantity after FINISHED").isEqualTo(ISSUE_AMOUNT);
+        var reader = apiExecutor.execute(com.erp.api.endpoints.ApiEndpointDefinition.STORAGE_INVENTORY_GET,
+                UserRole.CREW_READ, String.valueOf(id));
+        io.qameta.allure.Allure.addAttachment("Crew reader inventory control",
+                "status=" + reader.statusCode() + ", resource=" + resource.getId()
+                        + ", present=" + reader.asString().contains(resource.getName().trim()));
+        var list = new FlyPointsPage(page).open().openUnassignedCrews();
+        list.expectCrewCard(id, true);
+        assertThat(list.crewCardText(id)).contains(scenario.crew().getName());
+        java.util.function.Consumer<com.microsoft.playwright.Response> audit = response -> {
+            String url = response.url();
+            if (url.contains("/api/") && (url.contains("inventory") || url.contains("stocks"))) {
+                io.qameta.allure.Allure.addAttachment("Crew UI inventory request",
+                        response.status() + " " + url.split("[?]")[0]);
+            }
+        };
+        page.onResponse(audit);
+        try {
+            var stocks = list.openCrewStocks(id);
+            stocks.searchExactStock(resource.getName().trim(), ISSUE_AMOUNT);
+            stocks.attachScreenshot("TC-UI-CREW-RBAC-001 — залишки екіпажу");
+        } finally {
+            page.offResponse(audit);
+        }
     }
 }

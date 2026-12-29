@@ -378,7 +378,8 @@ public class ResourceViewerUiTest extends BaseUITest {
         assertThat(query).contains("receiverIds=" + receiverParentId, "excludedReceiverIds=" + receiverUnitId);
         viewer.waitForJournalRowCount(product.getName(), 0);
         assertThat(viewer.summaryAmountForResource(alcohol.getName())).isNull();
-        assertThat(page.getByText("Немає даних", new Page.GetByTextOptions().setExact(true)).isVisible()).isTrue();
+        com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat(page.getByTestId("resource-viewer-empty"))
+                .containsText("Переміщень за обраний період немає");
         viewer.attachScreenshot("TC-UI-RVW-008 — descendant excluded");
 
         page.reload();

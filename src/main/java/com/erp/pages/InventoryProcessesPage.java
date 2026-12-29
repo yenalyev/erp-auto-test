@@ -40,12 +40,12 @@ public class InventoryProcessesPage extends BasePage {
     public java.util.Map<Long, String> allRequestedRows() {
         java.util.Map<Long, String> result = new java.util.LinkedHashMap<>();
         page.getByRole(AriaRole.TABLE).waitFor();
-        Locator first = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("На початок").setExact(true));
-        if (first.isVisible() && first.isEnabled()) {
+        Locator first = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Сторінка 1").setExact(true));
+        if (first.isVisible() && !"page".equals(first.getAttribute("aria-current"))) {
             page.waitForResponse(this::isProcessListResponse, first::click);
         }
         for (int index = 0; index < 10000; index++) {
-            Locator next = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Наступна").setExact(true));
+            Locator next = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Наступна сторінка").setExact(true));
             page.getByRole(AriaRole.TABLE).waitFor(); // ServerTable removes the table while fetching.
             Locator rows = page.locator("tr[data-testid^='inventory-process-row-']");
             for (Locator row : rows.all()) {
