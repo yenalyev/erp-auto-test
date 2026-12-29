@@ -34,6 +34,28 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Uses the real executor registration and fixture cleanup paths with an in-memory HTTP transport. */
 public class CleanupIsolationTest {
     @Test
+    public void hierarchyRegistrationWaitsForTheCreatedLocationWithoutClaimingIt() {
+        MemoryClient client = new MemoryClient() {
+            @Override public Response executeWithCookies(Method method, String path, Object body,
+                                                          Map<String, String> cookies) {
+                calls.add(method + " " + path);
+                return switch (calls.size()) {
+                    case 1 -> response(200, "{\"id\":71,\"milInfo\":null}");
+                    case 2 -> response(200, "{\"id\":71,\"milInfo\":{\"id\":72}}");
+                    case 3 -> response(200, "{\"id\":71,\"milInfo\":{\"id\":71},\"active\":true}");
+                    default -> throw new AssertionError("Polling continued after hierarchy registration");
+                };
+            }
+        };
+        ApiExecutor api = executor(client);
+        StorageFixture fixture = new StorageFixture(new GlobalTestContext(), api);
+        var snapshot = fixture.awaitHierarchyRegistration(UserRole.ADMIN, 71L);
+        assertThat(snapshot).containsEntry("active", true).containsEntry("milInfo", Map.of("id", 71));
+        assertThat(client.calls).hasSize(3).containsOnly("GET " + STORAGE_GET_BY_ID.getPath(71L));
+        assertThat(api.getArtifactRegistry().pendingIds(STORAGE)).isEmpty();
+    }
+
+    @Test
     public void onlySuccessfulCreatesConferOwnershipAcrossExecutors() {
         MemoryClient client = new MemoryClient();
         ApiExecutor first = executor(client);

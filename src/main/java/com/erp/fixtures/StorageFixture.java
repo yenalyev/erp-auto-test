@@ -304,6 +304,21 @@ public class StorageFixture extends BaseFixture {
         return response.as(StorageResponse.class);
     }
 
+    Map<String, Object> getByIdSnapshot(UserRole role, long storageId) {
+        Response response = apiExecutor.execute(ApiEndpointDefinition.STORAGE_GET_BY_ID, role, null, storageId);
+        assertThat(response.statusCode()).as("GET storage %s", storageId).isEqualTo(200);
+        return response.jsonPath().getMap("");
+    }
+
+    // StorageHierarchyHolder processes creation asynchronously. The location itself can already return 200.
+    @Step("Дочекатися реєстрації локації {storageId} в ієрархії")
+    public Map<String, Object> awaitHierarchyRegistration(UserRole role, long storageId) {
+        return PollUtils.waitUntil(() -> getByIdSnapshot(role, storageId),
+                state -> state.get("milInfo") instanceof Map<?, ?> view
+                        && view.get("id") instanceof Number id && id.longValue() == storageId,
+                30_000, "Storage hierarchy view " + storageId);
+    }
+
     @Step("API: PUT оновити локацію id={storageId}")
     public Response update(UserRole role, Long storageId, StorageRequest body) {
         return apiExecutor.execute(

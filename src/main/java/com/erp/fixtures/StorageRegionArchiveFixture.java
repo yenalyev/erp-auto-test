@@ -67,6 +67,7 @@ public class StorageRegionArchiveFixture extends BaseFixture {
     public StorageResponse root(String prefix) {
         StorageResponse result = storages.createRootStorage("ra-" + prefix);
         storageIds.add(result.getId());
+        storages.awaitHierarchyRegistration(UserRole.ADMIN, result.getId());
         return result;
     }
 
@@ -77,6 +78,7 @@ public class StorageRegionArchiveFixture extends BaseFixture {
             default -> storages.createChildStorage(parent, "ra-child-");
         };
         storageIds.add(result.getId());
+        storages.awaitHierarchyRegistration(UserRole.ADMIN, result.getId());
         return result;
     }
 

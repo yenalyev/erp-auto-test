@@ -6,7 +6,6 @@ import com.erp.data.factories.storage.StorageDataFactory;
 import com.erp.enums.UserRole;
 import com.erp.models.response.StorageResponse;
 import com.erp.test_context.TestContext;
-import com.erp.utils.helpers.PollUtils;
 import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
@@ -35,21 +34,13 @@ public class StorageProviderFixture {
         parent = owned(storages.createRootStorage("loc-provider-parent"));
         target = owned(storages.createChildStorage(parent.getId(), "loc-provider-target"));
         control = owned(storages.createChildStorage(parent.getId(), "loc-provider-control"));
-        // StorageFacade.milInfo is hydrated by StorageHierarchyHolder's asynchronous create event.
-        // Establish the read model before taking exact unchanged-state snapshots.
-        awaitHierarchy(target.getId());
-        controlBefore = awaitHierarchy(control.getId()); parentBefore = awaitHierarchy(parent.getId());
+        storages.awaitHierarchyRegistration(UserRole.ADMIN, target.getId());
+        controlBefore = storages.awaitHierarchyRegistration(UserRole.ADMIN, control.getId());
+        parentBefore = storages.awaitHierarchyRegistration(UserRole.ADMIN, parent.getId());
         Allure.addAttachment("Owned provider locations", ids.toString());
     }
 
     private StorageResponse owned(StorageResponse s) { ids.add(s.getId()); return s; }
-
-    @Step("Arrange: дочекатися асинхронного hierarchy view локації {id}")
-    private Map<String, Object> awaitHierarchy(long id) {
-        return PollUtils.waitUntil(() -> raw(id), state -> state.get("milInfo") instanceof Map<?, ?> view
-                && view.get("id") instanceof Number n && n.longValue() == id,
-                30_000, "Storage hierarchy view " + id);
-    }
 
     /** Successful raw POSTs use the same archive and readback lifecycle as fixture POSTs. */
     public void trackCreated(StorageResponse s) {
@@ -64,9 +55,7 @@ public class StorageProviderFixture {
 
     @Step("GET persisted location {id}")
     public Map<String, Object> raw(long id) {
-        Response r = api.execute(ApiEndpointDefinition.STORAGE_GET_BY_ID, UserRole.ADMIN, null, id);
-        assertThat(r.statusCode()).isEqualTo(200);
-        return r.jsonPath().getMap("");
+        return storages.getByIdSnapshot(UserRole.ADMIN, id);
     }
 
     /** Mirrors the current frontend's full PUT, retaining document flags and unrelated fields. */
