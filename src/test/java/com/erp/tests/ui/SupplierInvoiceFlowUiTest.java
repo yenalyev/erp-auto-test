@@ -570,12 +570,38 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
             +"модуль received=true, блок живлення received=false. Прийняти блок через надходження "
             +"та перевірити автоматичне закриття цієї накладної після повторного відкриття.")
     public void receivePlainKitAndCompleteInvoiceThroughUi() {
+        completePlainKitThroughUi("TC-SIF-UI-021");
+    }
+
+    @Test(groups={"supplier-invoice-kits","supplier-invoice-kits-ui","supplier-invoice-plain-kit-ui","supplier-invoice-late-date"})
+    @TestCaseId("TC-SIF-UI-022")
+    @Description("AC-05. Після приймання пізньої складової повторно відкрити документи надходження. "
+            +"Відомий дефект dev — між днем і місяцем відображаються час та Z. "
+            +"Очікується дата з форми у форматі ДД.ММ.РРРР у рядку прийнятого блока живлення.")
+    public void lateKitPartReceiptDateHasCalendarFormat() {
+        var completed=completePlainKitThroughUi("TC-SIF-UI-022");
+        Allure.step("Звірити дату в рядку пізньої складової за її серійним номером",()-> {
+            var details=completed.line().getByText("S/N "+d.marker()+"-LATE");
+            assertThat(details).hasCount(1);
+            String text=details.innerText().strip();
+            String actual=text.substring(text.lastIndexOf('·')+1).strip();
+            String expected=completed.formDate();
+            Allure.addAttachment("Late part date","Дата у формі — "+expected+"\nРядок — "+text+"\nДата у складі — "+actual);
+            org.assertj.core.api.Assertions.assertThat(expected).as("Дата у формі приймання").matches("\\d{2}\\.\\d{2}\\.\\d{4}");
+            org.assertj.core.api.Assertions.assertThat(actual)
+                    .as("Дата приймання блока живлення %s-LATE (ДД.ММ.РРРР)",d.marker()).isEqualTo(expected);
+        });
+    }
+
+    private record CompletedKit(com.microsoft.playwright.Locator line,String formDate) {}
+
+    private CompletedKit completePlainKitThroughUi(String testId) {
         var ui=arrange();
         String name=d.marker()+" комплект",serial=d.marker()+"-KIT",number=d.marker()+"-ui-equipment";
         long category=d.category();
         var form=new KitReceiptPage(page).importPlainKit(d.equipmentWorkbook(name,List.of(serial)),number,d.service,name,serial);
         form.agreedParts(d.marker(),category);
-        form.screenshot("TC-SIF-UI-021 — без шаблону, одна з двох складових прийнята");
+        form.screenshot(testId+" — без шаблону, одна з двох складових прийнята");
         var response=page.waitForResponse(r->"POST".equals(r.request().method())
                         && r.url().endsWith(ApiEndpointDefinition.EQUIPMENT_POST_RECEIPTS.getPath()),
                 ()->page.getByTestId("equipment-create-submit").click());
@@ -597,29 +623,31 @@ public class SupplierInvoiceFlowUiTest extends BaseUITest {
                 .filter(new com.microsoft.playwright.Locator.FilterOptions().setHasText(number));
         assertThat(heading).containsText("Внесено");
         assertThat(ui.field("review-KIT_INCOMPLETE")).isVisible();
-        ui.attachScreenshot("TC-SIF-UI-021 — відкрита накладна, неповний комплект");
+        ui.attachScreenshot(testId+" — відкрита накладна, неповний комплект");
         ui.field("source-receipt").click();
         var line=page.getByTestId("receipt-documents-line-"+kit);
         assertThat(line).containsText(d.marker()+"-MODULE");
         assertThat(line).containsText("Блок живлення");
         assertThat(line).containsText("Очікується");
-        ui.attachScreenshot("TC-SIF-UI-021 — погоджений склад до доукомплектування");
+        ui.attachScreenshot(testId+" — погоджений склад до доукомплектування");
         var accept=page.getByTestId("receipt-documents-line-"+kit+"-receive-part");
         accept.click();
-        receiveLatePart(ui,kit,"TC-SIF-UI-021");
+        String formDate=page.getByTestId("kit-pending-part-date").innerText().strip();
+        receiveLatePart(ui,kit,testId);
         assertThat(page.getByTestId("kit-pending-part-dialog")).isHidden();
         ui.card(invoice);
         assertThat(heading).containsText("Закрито");
         assertThat(ui.field("review-KIT_INCOMPLETE")).isHidden();
-        ui.attachScreenshot("TC-SIF-UI-021 — накладна автоматично закрита");
+        ui.attachScreenshot(testId+" — накладна автоматично закрита");
         ui.field("source-receipt").click();
         assertThat(line).containsText(d.marker()+"-MODULE");
         assertThat(line).containsText(d.marker()+"-LATE");
         assertThat(line.getByText("Прийнято",new com.microsoft.playwright.Locator.GetByTextOptions().setExact(true))).hasCount(2);
         assertThat(accept).isHidden();
-        ui.attachScreenshot("TC-SIF-UI-021 — обидві складові прийнято до того самого комплекту");
+        ui.attachScreenshot(testId+" — обидві складові прийнято до того самого комплекту");
         assertPlainKit(invoice,kit,module,true);
         d.isolation();
+        return new CompletedKit(line,formDate);
     }
 
     @Step("Звірити склад комплекту, початковий модуль і прив’язку накладної через GET")
